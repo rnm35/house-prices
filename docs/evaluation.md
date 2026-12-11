@@ -48,3 +48,21 @@ check. Typical miss; all scripts are in `spikes/model_search/`.
 | + a bigger model | 9.00% | 8.21% |
 
 Jul-Aug 2025 was used for choosing, so its score may be slightly kind.
+
+## scikit-learn or Keras?
+
+The rule was set before seeing any results: Keras had to cut the typical miss by at least 0.1 points on
+the older periods, and Jul-Aug 2026 had to agree. It did, so **Keras is now the main model**.
+
+| Model | Jul-Aug 2025 | Nov-Dec 2025 | Mar-Apr 2026 | Average | Check: Jul-Aug 2026 |
+|---|---:|---:|---:|---:|---:|
+| scikit-learn (gradient-boosted trees) | 8.92% | 9.15% | 8.93% | 9.00% | 8.21% |
+| **Keras** | **8.79%** | **8.92%** | **8.78%** | **8.83%** | **8.09%** |
+| Average of both | 8.74% | 8.94% | 8.76% | 8.81% | 8.04% |
+
+- In all four periods, the 95% interval for the difference between Keras and scikit-learn excludes zero. A
+  second random start gave the same answer in the two periods where it was tried.
+- Averaging both was 0.02 points better than Keras alone. Not worth running two models.
+- Eleven versions of Keras were tried on the older periods but only two sizes of scikit-learn model, so part of
+  the gap may be extra tuning. Jul-Aug 2026 wasn't used to pick a version.
+- What mattered most was limiting how much Keras memorises about each small area.

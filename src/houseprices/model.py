@@ -114,34 +114,47 @@ def groups(d: pl.DataFrame) -> list[tuple[str, bool]]:
 
 
 @dataclass
+class RangeSetter:
+    """Widens or narrows a model's ranges until they're right as often as they should be."""
+
+    stretches: dict[tuple[str, bool], float] = field(default_factory=dict)
+    usual: float = 0.0
+
+    def fit(self, d: pl.DataFrame, low: Array, mid: Array, high: Array) -> None:
+        actual, group = d["y"].to_numpy(), groups(d)
+        self.usual = stretch(low, high, actual)
+        for g in set(group):
+            m = np.array([other == g for other in group])
+            if m.sum() >= MIN_FOR_OWN_STRETCH:
+                self.stretches[g] = stretch(low[m], high[m], actual[m])
+
+    def apply(
+        self, d: pl.DataFrame, low: Array, mid: Array, high: Array
+    ) -> tuple[Array, Array, Array]:
+        s = np.array([self.stretches.get(g, self.usual) for g in groups(d)])
+        return np.minimum(low - s, mid), mid, np.maximum(high + s, mid)
+
+
+@dataclass
 class PriceModel:
     """Predicts log prices, by learning how far off a simple guess usually is."""
 
     features: list[str] = field(default_factory=lambda: list(FEATURES))
     settings: dict[str, Any] = field(default_factory=lambda: dict(SETTINGS))
     parts: dict[float, HistGradientBoostingRegressor] = field(default_factory=dict)
-    stretches: dict[tuple[str, bool], float] = field(default_factory=dict)
-    usual_stretch: float = 0.0
+    ranges: RangeSetter = field(default_factory=RangeSetter)
 
     def fit(self, learn: pl.DataFrame, adjust: pl.DataFrame) -> "PriceModel":
         x, y = matrix(learn, self.features), learn["y"].to_numpy() - simple_guess(learn)
         for q in QUANTILES:
             part = HistGradientBoostingRegressor(loss="quantile", quantile=q, **self.settings)
             self.parts[q] = part.fit(x, y)
-        low, _, high = self._raw(adjust)
-        actual, group = adjust["y"].to_numpy(), groups(adjust)
-        self.usual_stretch = stretch(low, high, actual)
-        for g in set(group):
-            m = np.array([other == g for other in group])
-            if m.sum() >= MIN_FOR_OWN_STRETCH:
-                self.stretches[g] = stretch(low[m], high[m], actual[m])
+        self.ranges.fit(adjust, *self._raw(adjust))
         return self
 
     def predict(self, d: pl.DataFrame) -> tuple[Array, Array, Array]:
         """Low, middle and high log price for each home."""
-        low, mid, high = self._raw(d)
-        s = np.array([self.stretches.get(g, self.usual_stretch) for g in groups(d)])
-        return np.minimum(low - s, mid), mid, np.maximum(high + s, mid)
+        return self.ranges.apply(d, *self._raw(d))
 
     def _raw(self, d: pl.DataFrame) -> tuple[Array, Array, Array]:
         x, guess = matrix(d, self.features), simple_guess(d)

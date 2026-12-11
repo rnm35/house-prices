@@ -1,7 +1,7 @@
 """Train on the past, then score on later sales."""
 
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Protocol
 
 import numpy as np
 import polars as pl
@@ -16,7 +16,7 @@ from .features import (
     nearby_pool,
     price_levels,
 )
-from .model import SETTINGS, PriceModel, own_averages, place_averages
+from .model import PriceModel, own_averages, place_averages
 from .months import month_index
 
 MIN_FOR_COUNTY = 500
@@ -68,6 +68,14 @@ def dataset(sales: pl.DataFrame, split: Split) -> dict[str, pl.DataFrame]:
     }
 
 
+class Model(Protocol):
+    """Anything that can be trained, then give a low, middle and high log price."""
+
+    def fit(self, learn: pl.DataFrame, adjust: pl.DataFrame) -> Any: ...
+
+    def predict(self, d: pl.DataFrame) -> tuple[Any, Any, Any]: ...
+
+
 def score(test: pl.DataFrame, low: Any, mid: Any, high: Any) -> dict[str, float]:
     y = test["y"].to_numpy()
     miss = np.abs(np.exp(mid - y) - 1)
@@ -84,18 +92,16 @@ def score(test: pl.DataFrame, low: Any, mid: Any, high: Any) -> dict[str, float]
 def evaluate(
     sales: pl.DataFrame,
     split: Split,
-    features: list[str] | None = None,
-    settings: dict[str, Any] | None = None,
+    model: Model | None = None,
     final: bool = False,
 ) -> dict[str, dict[str, float]]:
     """Score all homes together, then in smaller groups."""
     split.check(final)
     data = dataset(sales, split)
     test = data["test"]
-    model = PriceModel(settings=settings or SETTINGS)
-    if features:
-        model.features = features
-    low, mid, high = model.fit(data["learn"], data["adjust"]).predict(test)
+    model = model or PriceModel()
+    model.fit(data["learn"], data["adjust"])
+    low, mid, high = model.predict(test)
 
     before, kind = (test["earlier_sales"] > 0).to_numpy(), test["type"].to_numpy()
     estimate = np.exp(mid)

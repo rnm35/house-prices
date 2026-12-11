@@ -4,9 +4,18 @@ from pathlib import Path
 
 import polars as pl
 
-from .evaluate import DEVELOPMENT, evaluate
+from .evaluate import DEVELOPMENT, Model, evaluate
 from .location import add_location
+from .model import PriceModel
 from .sales import add_keys, prepare
+
+
+def make_model(name: str) -> Model:
+    if name == "trees":
+        return PriceModel()
+    from .neural import NeuralModel  # slow to import
+
+    return NeuralModel()
 
 
 def main() -> None:
@@ -18,6 +27,7 @@ def main() -> None:
     e = commands.add_parser("evaluate", help="train on the past and score later sales")
     e.add_argument("sales", type=Path)
     e.add_argument("postcodes", type=Path)
+    e.add_argument("--model", choices=["neural", "trees"], default="neural")
     e.add_argument("--save", type=Path, help="write the results as JSON")
     args = parser.parse_args()
 
@@ -27,7 +37,7 @@ def main() -> None:
     sales = add_location(add_keys(pl.read_parquet(args.sales)), pl.read_parquet(args.postcodes))
     saved = {}
     for period, split in DEVELOPMENT.items():
-        results = evaluate(sales, split)
+        results = evaluate(sales, split, make_model(args.model))
         saved[period] = {"split": vars(split), "results": results}
         print(f"\n{period}")
         for name, r in results.items():

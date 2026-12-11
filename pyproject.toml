@@ -15,6 +15,10 @@ houseprices = "houseprices.cli:main"
 
 [dependency-groups]
 dev = ["pyright>=1.1.390", "pytest>=8.3", "ruff>=0.9"]
+neural = [
+    "keras>=3.8",
+    "tensorflow>=2.18",
+]
 pipeline = [
     "dagster>=1.13.33",
     "dagster-dbt>=0.29.33",
@@ -32,7 +36,7 @@ build-backend = "hatchling.build"
 packages = ["src/houseprices"]
 
 [tool.uv]
-default-groups = ["dev", "pipeline"]
+default-groups = ["dev", "neural", "pipeline"]
 link-mode = "copy"
 
 [tool.ruff]

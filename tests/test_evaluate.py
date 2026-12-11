@@ -3,7 +3,7 @@ import polars as pl
 import pytest
 
 from houseprices.evaluate import DEVELOPMENT, FINAL_TEST_STARTS, Split, evaluate
-from houseprices.model import SETTINGS, stretch
+from houseprices.model import SETTINGS, PriceModel, stretch
 
 SPLIT = DEVELOPMENT["Jul-Aug 2026"]
 QUICK = SETTINGS | {"max_iter": 60, "learning_rate": 0.1, "max_leaf_nodes": 15}
@@ -12,14 +12,16 @@ QUICK = SETTINGS | {"max_iter": 60, "learning_rate": 0.1, "max_leaf_nodes": 15}
 def test_a_previous_price_helps(sales: pl.DataFrame) -> None:
     """A small version of the real result, on made-up sales where quality is hidden."""
     unlinked = sales.with_columns(pl.lit(None, pl.String).alias("home"))
-    without = evaluate(unlinked, SPLIT, settings=QUICK)["all homes"]
-    with_it = evaluate(sales, SPLIT, settings=QUICK)["sold before"]
+    without = evaluate(unlinked, SPLIT, PriceModel(settings=QUICK))["all homes"]
+    with_it = evaluate(sales, SPLIT, PriceModel(settings=QUICK))["sold before"]
     assert with_it["typical_miss"] < 0.6 * without["typical_miss"]
     assert 0.6 < with_it["range_right"] <= 1
 
 
 def test_the_result_is_repeatable(sales: pl.DataFrame) -> None:
-    assert evaluate(sales, SPLIT, settings=QUICK) == evaluate(sales, SPLIT, settings=QUICK)
+    assert evaluate(sales, SPLIT, PriceModel(settings=QUICK)) == evaluate(
+        sales, SPLIT, PriceModel(settings=QUICK)
+    )
 
 
 def test_stretching_gives_the_right_coverage() -> None:
