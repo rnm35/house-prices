@@ -12,6 +12,7 @@ Dagster runs it each morning. New files appear once a month, so most days it fin
 | `monthly_changes` | Loads that month's additions, changes and deletions | The old data stays |
 | dbt models | Builds clean tables and runs the data tests | Nothing is published |
 | `published_sales` | Replaces the file the price model reads | - |
+| `postcode_locations` | Downloads postcode positions, once | - |
 
 - **Running it twice changes nothing.** Each file is saved by release date and loaded in one transaction.
 - **A missed month is noticed.** Each monthly file covers only its own month, so a gap of over 45 days

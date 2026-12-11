@@ -1,6 +1,7 @@
 import csv
 import os
 import random
+import zipfile
 from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -158,6 +159,10 @@ class Pipeline:
         monkeypatch.setenv("HOUSEPRICES_WAREHOUSE", str(self.data / "w.duckdb"))
         monkeypatch.setattr(releases, "FULL_URL", (self.site / "full.csv").as_uri())
         monkeypatch.setattr(releases, "CHANGES_URL", (self.site / "changes.csv").as_uri())
+        self.site.mkdir(parents=True)
+        with zipfile.ZipFile(self.site / "codepo.zip", "w") as z:
+            z.writestr("Data/CSV/zz.csv", '"ZZ1 1AA",10,1000,2000\n"ZZ1 2AB",90,0,0\n')
+        monkeypatch.setattr(releases, "POSTCODES_URL", (self.site / "codepo.zip").as_uri())
         monkeypatch.setattr(load, "MIN_FULL_ROWS", 1)
         monkeypatch.setattr(load, "MIN_CHANGES", 1)
 
@@ -204,6 +209,8 @@ def test_monthly_updates_match_a_full_reload(make: Callable[[str], Pipeline]) ->
     assert_frame_equal(monthly, reload.sales())
     assert_frame_equal(published, reload.published())
     assert monthly.height == 400 + 30 - 10
+    # The postcode marked 90 has no known position.
+    assert pl.read_parquet(step.data / "postcodes.parquet").rows() == [("ZZ11AA", 1000.0, 2000.0)]
 
     # The SQL and Python versions of "an ordinary home sale" must agree.
     direct = reload.data / "direct.parquet"

@@ -1,34 +1,1062 @@
 {
-  "split": {
-    "learn_from": "2025-01",
-    "adjust_from": "2026-05",
-    "test_from": "2026-07",
-    "test_to": "2026-08"
+  "Jul-Aug 2025": {
+    "split": {
+      "learn_from": "2024-01",
+      "adjust_from": "2025-05",
+      "test_from": "2025-07",
+      "test_to": "2025-08"
+    },
+    "results": {
+      "all homes": {
+        "sales": 134710.0,
+        "typical_miss": 0.0890452632560369,
+        "within_10": 0.5434117734392399,
+        "within_20": 0.7988196867344667,
+        "range_right": 0.7981144681166952,
+        "range_width": 0.3778476474879897
+      },
+      "sold before": {
+        "sales": 98465.0,
+        "typical_miss": 0.07824077950907071,
+        "within_10": 0.5956532778144519,
+        "within_20": 0.8471842786777027,
+        "range_right": 0.7981008480170619,
+        "range_width": 0.3317562192798089
+      },
+      "no earlier sale found": {
+        "sales": 36245.0,
+        "typical_miss": 0.13084025987219006,
+        "within_10": 0.4014898606704373,
+        "within_20": 0.6674299903434957,
+        "range_right": 0.7981514691681612,
+        "range_width": 0.5521025507466947
+      },
+      "detached": {
+        "sales": 34035.0,
+        "typical_miss": 0.09979060870158385,
+        "within_10": 0.500661084178052,
+        "within_20": 0.7594535037461436,
+        "range_right": 0.7930953430292346,
+        "range_width": 0.4315907743964871
+      },
+      "semi-detached": {
+        "sales": 41407.0,
+        "typical_miss": 0.08370129850113384,
+        "within_10": 0.5679715990049992,
+        "within_20": 0.828024247107977,
+        "range_right": 0.8029318714227063,
+        "range_width": 0.363033290401798
+      },
+      "terraced": {
+        "sales": 38265.0,
+        "typical_miss": 0.08344024109382175,
+        "within_10": 0.5675421403371227,
+        "within_20": 0.8178492094603423,
+        "range_right": 0.7970207761662094,
+        "range_width": 0.35090354791930567
+      },
+      "flat": {
+        "sales": 21003.0,
+        "typical_miss": 0.09510497592222644,
+        "within_10": 0.5203066228634005,
+        "within_20": 0.7703661381707375,
+        "range_right": 0.7987430367090416,
+        "range_width": 0.3951812102525105
+      },
+      "estimate under 150k": {
+        "sales": 14954.0,
+        "typical_miss": 0.11719437437245012,
+        "within_10": 0.4404172796576167,
+        "within_20": 0.7094422896883776,
+        "range_right": 0.787548482011502,
+        "range_width": 0.49434388512802746
+      },
+      "estimate 150k-300k": {
+        "sales": 54321.0,
+        "typical_miss": 0.08465406081277838,
+        "within_10": 0.5636310082656799,
+        "within_20": 0.8162220872222529,
+        "range_right": 0.7987886820934813,
+        "range_width": 0.3649779965998795
+      },
+      "estimate 300k-600k": {
+        "sales": 49689.0,
+        "typical_miss": 0.08270807688053305,
+        "within_10": 0.5719173257662662,
+        "within_20": 0.8218519189357806,
+        "range_right": 0.8021493690756506,
+        "range_width": 0.34702992207396566
+      },
+      "estimate over 600k": {
+        "sales": 15746.0,
+        "typical_miss": 0.10462170038277818,
+        "within_10": 0.4815191159659596,
+        "within_20": 0.750984376984631,
+        "range_right": 0.7930903086498158,
+        "range_width": 0.42837188681725563
+      },
+      "county: BOURNEMOUTH, CHRISTCHURCH AND POOLE": {
+        "sales": 1042.0,
+        "typical_miss": 0.08665205275278132,
+        "within_10": 0.5470249520153551,
+        "within_20": 0.8051823416506718,
+        "range_right": 0.789827255278311,
+        "range_width": 0.36676298272824054
+      },
+      "county: BRIGHTON AND HOVE": {
+        "sales": 632.0,
+        "typical_miss": 0.10573696434539431,
+        "within_10": 0.4810126582278481,
+        "within_20": 0.7927215189873418,
+        "range_right": 0.7753164556962026,
+        "range_width": 0.3920134909966941
+      },
+      "county: BUCKINGHAMSHIRE": {
+        "sales": 1360.0,
+        "typical_miss": 0.07802315600716814,
+        "within_10": 0.5801470588235295,
+        "within_20": 0.8205882352941176,
+        "range_right": 0.825735294117647,
+        "range_width": 0.3590752042601539
+      },
+      "county: CAMBRIDGESHIRE": {
+        "sales": 1571.0,
+        "typical_miss": 0.08519959980510883,
+        "within_10": 0.5646085295989816,
+        "within_20": 0.8204964990451942,
+        "range_right": 0.8033099936346276,
+        "range_width": 0.36184834681437383
+      },
+      "county: CARDIFF": {
+        "sales": 839.0,
+        "typical_miss": 0.07885936864531962,
+        "within_10": 0.5864123957091776,
+        "within_20": 0.834326579261025,
+        "range_right": 0.798569725864124,
+        "range_width": 0.35048774866695775
+      },
+      "county: CENTRAL BEDFORDSHIRE": {
+        "sales": 816.0,
+        "typical_miss": 0.0684670551794404,
+        "within_10": 0.6323529411764706,
+        "within_20": 0.8480392156862745,
+        "range_right": 0.7965686274509803,
+        "range_width": 0.30522128851011787
+      },
+      "county: CHESHIRE EAST": {
+        "sales": 1205.0,
+        "typical_miss": 0.09276118785358367,
+        "within_10": 0.5327800829875519,
+        "within_20": 0.795850622406639,
+        "range_right": 0.7892116182572614,
+        "range_width": 0.3886975678484522
+      },
+      "county: CHESHIRE WEST AND CHESTER": {
+        "sales": 913.0,
+        "typical_miss": 0.0923122474220397,
+        "within_10": 0.5301204819277109,
+        "within_20": 0.8039430449069004,
+        "range_right": 0.7984665936473165,
+        "range_width": 0.3997129288503082
+      },
+      "county: CITY OF BRISTOL": {
+        "sales": 1057.0,
+        "typical_miss": 0.08269743390084106,
+        "within_10": 0.5799432355723746,
+        "within_20": 0.8325449385052034,
+        "range_right": 0.8032166508987701,
+        "range_width": 0.3457341324724784
+      },
+      "county: CITY OF PLYMOUTH": {
+        "sales": 692.0,
+        "typical_miss": 0.07347446576038069,
+        "within_10": 0.630057803468208,
+        "within_20": 0.8569364161849711,
+        "range_right": 0.8367052023121387,
+        "range_width": 0.3643950616311706
+      },
+      "county: CORNWALL": {
+        "sales": 1390.0,
+        "typical_miss": 0.10357708936554155,
+        "within_10": 0.4856115107913669,
+        "within_20": 0.7366906474820144,
+        "range_right": 0.7906474820143885,
+        "range_width": 0.4484105134697074
+      },
+      "county: COUNTY DURHAM": {
+        "sales": 1296.0,
+        "typical_miss": 0.11883860268621632,
+        "within_10": 0.44135802469135804,
+        "within_20": 0.6929012345679012,
+        "range_right": 0.7770061728395061,
+        "range_width": 0.505903477770097
+      },
+      "county: CUMBERLAND": {
+        "sales": 761.0,
+        "typical_miss": 0.11818898860319482,
+        "within_10": 0.44021024967148487,
+        "within_20": 0.695137976346912,
+        "range_right": 0.7871222076215506,
+        "range_width": 0.48124300330480685
+      },
+      "county: DERBYSHIRE": {
+        "sales": 2115.0,
+        "typical_miss": 0.08925097349208477,
+        "within_10": 0.5347517730496454,
+        "within_20": 0.7900709219858156,
+        "range_right": 0.7952718676122932,
+        "range_width": 0.38941795935304957
+      },
+      "county: DEVON": {
+        "sales": 2241.0,
+        "typical_miss": 0.09254728416367386,
+        "within_10": 0.5247657295850067,
+        "within_20": 0.785809906291834,
+        "range_right": 0.8023203926818384,
+        "range_width": 0.3771904703503556
+      },
+      "county: DORSET": {
+        "sales": 1095.0,
+        "typical_miss": 0.09408159098742164,
+        "within_10": 0.5232876712328767,
+        "within_20": 0.7881278538812785,
+        "range_right": 0.8054794520547945,
+        "range_width": 0.3764459091434633
+      },
+      "county: EAST RIDING OF YORKSHIRE": {
+        "sales": 1022.0,
+        "typical_miss": 0.09704235000276495,
+        "within_10": 0.5117416829745597,
+        "within_20": 0.7749510763209393,
+        "range_right": 0.7945205479452054,
+        "range_width": 0.401252910475915
+      },
+      "county: EAST SUSSEX": {
+        "sales": 1541.0,
+        "typical_miss": 0.08364147183698001,
+        "within_10": 0.5736534717715769,
+        "within_20": 0.8137573004542504,
+        "range_right": 0.7949383517196625,
+        "range_width": 0.352485239891023
+      },
+      "county: ESSEX": {
+        "sales": 3910.0,
+        "typical_miss": 0.07580940402222214,
+        "within_10": 0.6043478260869565,
+        "within_20": 0.8355498721227621,
+        "range_right": 0.8038363171355499,
+        "range_width": 0.3320251355236229
+      },
+      "county: GLOUCESTERSHIRE": {
+        "sales": 1858.0,
+        "typical_miss": 0.0882078679050382,
+        "within_10": 0.5446716899892358,
+        "within_20": 0.8083961248654468,
+        "range_right": 0.7825618945102261,
+        "range_width": 0.35612851505679394
+      },
+      "county: GREATER LONDON": {
+        "sales": 14395.0,
+        "typical_miss": 0.09221770839445986,
+        "within_10": 0.5315039944425147,
+        "within_20": 0.7939562348037513,
+        "range_right": 0.798888502952414,
+        "range_width": 0.37078364842111744
+      },
+      "county: GREATER MANCHESTER": {
+        "sales": 6011.0,
+        "typical_miss": 0.09222742503177472,
+        "within_10": 0.5305273664947596,
+        "within_20": 0.7942106138745633,
+        "range_right": 0.7970387622691731,
+        "range_width": 0.3988552809791428
+      },
+      "county: HAMPSHIRE": {
+        "sales": 3629.0,
+        "typical_miss": 0.07692948502842711,
+        "within_10": 0.599338660788096,
+        "within_20": 0.8418297051529346,
+        "range_right": 0.8087627445577295,
+        "range_width": 0.3296256465648534
+      },
+      "county: HERTFORDSHIRE": {
+        "sales": 2747.0,
+        "typical_miss": 0.07881693802811096,
+        "within_10": 0.5988350928285402,
+        "within_20": 0.8409173643975246,
+        "range_right": 0.8165271204950856,
+        "range_width": 0.3367478459075167
+      },
+      "county: KENT": {
+        "sales": 3875.0,
+        "typical_miss": 0.0844817391346444,
+        "within_10": 0.5628387096774193,
+        "within_20": 0.8129032258064516,
+        "range_right": 0.7865806451612903,
+        "range_width": 0.34826855301973225
+      },
+      "county: LANCASHIRE": {
+        "sales": 3277.0,
+        "typical_miss": 0.10046921460686054,
+        "within_10": 0.49954226426609705,
+        "within_20": 0.7616722612145255,
+        "range_right": 0.7799816905706439,
+        "range_width": 0.42008913704529605
+      },
+      "county: LEICESTERSHIRE": {
+        "sales": 1802.0,
+        "typical_miss": 0.08450060289046935,
+        "within_10": 0.5660377358490566,
+        "within_20": 0.8224195338512763,
+        "range_right": 0.806881243063263,
+        "range_width": 0.3495937503400234
+      },
+      "county: LINCOLNSHIRE": {
+        "sales": 2053.0,
+        "typical_miss": 0.09461699172497617,
+        "within_10": 0.5202143205065758,
+        "within_20": 0.7773989283974672,
+        "range_right": 0.7710667316122747,
+        "range_width": 0.3913306793704825
+      },
+      "county: MEDWAY": {
+        "sales": 642.0,
+        "typical_miss": 0.0716542233262536,
+        "within_10": 0.6448598130841121,
+        "within_20": 0.8613707165109035,
+        "range_right": 0.82398753894081,
+        "range_width": 0.31642644967320466
+      },
+      "county: MERSEYSIDE": {
+        "sales": 2957.0,
+        "typical_miss": 0.10275440203460684,
+        "within_10": 0.4927291173486642,
+        "within_20": 0.7747717281028069,
+        "range_right": 0.7903280351707812,
+        "range_width": 0.42162984043976726
+      },
+      "county: NORFOLK": {
+        "sales": 2370.0,
+        "typical_miss": 0.0898791083202991,
+        "within_10": 0.540506329113924,
+        "within_20": 0.7886075949367088,
+        "range_right": 0.8063291139240506,
+        "range_width": 0.3917030217053058
+      },
+      "county: NORTH NORTHAMPTONSHIRE": {
+        "sales": 867.0,
+        "typical_miss": 0.07607479680430251,
+        "within_10": 0.6205305651672434,
+        "within_20": 0.8535178777393311,
+        "range_right": 0.8200692041522492,
+        "range_width": 0.32747371432670114
+      },
+      "county: NORTH SOMERSET": {
+        "sales": 623.0,
+        "typical_miss": 0.07211749599989514,
+        "within_10": 0.6147672552166934,
+        "within_20": 0.841091492776886,
+        "range_right": 0.8025682182985554,
+        "range_width": 0.34139722741459577
+      },
+      "county: NORTH YORKSHIRE": {
+        "sales": 1777.0,
+        "typical_miss": 0.10632307020633891,
+        "within_10": 0.4772087788407428,
+        "within_20": 0.7366347777152504,
+        "range_right": 0.7687113111986494,
+        "range_width": 0.4131470898946571
+      },
+      "county: NORTHUMBERLAND": {
+        "sales": 907.0,
+        "typical_miss": 0.10416663938133608,
+        "within_10": 0.4862183020948181,
+        "within_20": 0.7640573318632855,
+        "range_right": 0.7850055126791621,
+        "range_width": 0.4617133938611876
+      },
+      "county: NOTTINGHAMSHIRE": {
+        "sales": 2065.0,
+        "typical_miss": 0.09134023573717553,
+        "within_10": 0.5326876513317191,
+        "within_20": 0.7990314769975787,
+        "range_right": 0.7849878934624698,
+        "range_width": 0.38265500110515116
+      },
+      "county: OXFORDSHIRE": {
+        "sales": 1731.0,
+        "typical_miss": 0.0771827015696307,
+        "within_10": 0.5909878682842288,
+        "within_20": 0.82842287694974,
+        "range_right": 0.8174465626805315,
+        "range_width": 0.34199906221224496
+      },
+      "county: RHONDDA CYNON TAFF": {
+        "sales": 532.0,
+        "typical_miss": 0.12250008571545434,
+        "within_10": 0.44360902255639095,
+        "within_20": 0.6973684210526315,
+        "range_right": 0.7631578947368421,
+        "range_width": 0.49607357184599354
+      },
+      "county: SHROPSHIRE": {
+        "sales": 747.0,
+        "typical_miss": 0.09138412519362693,
+        "within_10": 0.5287817938420348,
+        "within_20": 0.7884872824631861,
+        "range_right": 0.8139223560910308,
+        "range_width": 0.4061266413340888
+      },
+      "county: SOMERSET": {
+        "sales": 1582.0,
+        "typical_miss": 0.08257681670801709,
+        "within_10": 0.5606826801517067,
+        "within_20": 0.8015170670037927,
+        "range_right": 0.8034134007585335,
+        "range_width": 0.36683995855577395
+      },
+      "county: SOUTH GLOUCESTERSHIRE": {
+        "sales": 711.0,
+        "typical_miss": 0.06825925452114934,
+        "within_10": 0.6568213783403657,
+        "within_20": 0.8804500703234881,
+        "range_right": 0.8312236286919831,
+        "range_width": 0.32901425319046995
+      },
+      "county: SOUTH YORKSHIRE": {
+        "sales": 2876.0,
+        "typical_miss": 0.09569849978853184,
+        "within_10": 0.5159944367176634,
+        "within_20": 0.7899860917941586,
+        "range_right": 0.7927677329624478,
+        "range_width": 0.41394385497149877
+      },
+      "county: STAFFORDSHIRE": {
+        "sales": 2299.0,
+        "typical_miss": 0.08486639412971742,
+        "within_10": 0.5637233579817312,
+        "within_20": 0.8090474119182253,
+        "range_right": 0.8073075250108743,
+        "range_width": 0.3858447685126022
+      },
+      "county: STOKE-ON-TRENT": {
+        "sales": 509.0,
+        "typical_miss": 0.08295479214748513,
+        "within_10": 0.587426326129666,
+        "within_20": 0.831041257367387,
+        "range_right": 0.8408644400785854,
+        "range_width": 0.4267041052622266
+      },
+      "county: SUFFOLK": {
+        "sales": 1952.0,
+        "typical_miss": 0.08855803007248969,
+        "within_10": 0.5394467213114754,
+        "within_20": 0.7940573770491803,
+        "range_right": 0.7935450819672131,
+        "range_width": 0.36842840107211017
+      },
+      "county: SURREY": {
+        "sales": 3077.0,
+        "typical_miss": 0.08536265982681979,
+        "within_10": 0.5602859928501788,
+        "within_20": 0.8095547611309717,
+        "range_right": 0.79688007799805,
+        "range_width": 0.3537303113375909
+      },
+      "county: SWANSEA": {
+        "sales": 531.0,
+        "typical_miss": 0.1039650917327164,
+        "within_10": 0.4783427495291902,
+        "within_20": 0.7344632768361582,
+        "range_right": 0.7853107344632768,
+        "range_width": 0.45701257620991875
+      },
+      "county: SWINDON": {
+        "sales": 567.0,
+        "typical_miss": 0.06590497219524427,
+        "within_10": 0.6649029982363316,
+        "within_20": 0.8818342151675485,
+        "range_right": 0.8095238095238095,
+        "range_width": 0.29548490791026183
+      },
+      "county: TYNE AND WEAR": {
+        "sales": 2477.0,
+        "typical_miss": 0.09968086196581138,
+        "within_10": 0.5014129995962858,
+        "within_20": 0.7694792087202261,
+        "range_right": 0.8001614856681469,
+        "range_width": 0.4234150547937129
+      },
+      "county: WARRINGTON": {
+        "sales": 503.0,
+        "typical_miss": 0.08405914680365845,
+        "within_10": 0.5745526838966203,
+        "within_20": 0.8489065606361829,
+        "range_right": 0.827037773359841,
+        "range_width": 0.38474103514805347
+      },
+      "county: WARWICKSHIRE": {
+        "sales": 1572.0,
+        "typical_miss": 0.08346336272453642,
+        "within_10": 0.5731552162849872,
+        "within_20": 0.8314249363867684,
+        "range_right": 0.8002544529262087,
+        "range_width": 0.3553727028721015
+      },
+      "county: WEST MIDLANDS": {
+        "sales": 4842.0,
+        "typical_miss": 0.09054813625833585,
+        "within_10": 0.5388269310202396,
+        "within_20": 0.8035935563816605,
+        "range_right": 0.7924411400247832,
+        "range_width": 0.39246467494756354
+      },
+      "county: WEST NORTHAMPTONSHIRE": {
+        "sales": 1080.0,
+        "typical_miss": 0.06973414828402758,
+        "within_10": 0.6268518518518519,
+        "within_20": 0.8546296296296296,
+        "range_right": 0.8185185185185185,
+        "range_width": 0.32909108365151396
+      },
+      "county: WEST SUSSEX": {
+        "sales": 2288.0,
+        "typical_miss": 0.08012772437207555,
+        "within_10": 0.5865384615384616,
+        "within_20": 0.8343531468531469,
+        "range_right": 0.8063811188811189,
+        "range_width": 0.3366828021651986
+      },
+      "county: WEST YORKSHIRE": {
+        "sales": 5382.0,
+        "typical_miss": 0.09251799656943932,
+        "within_10": 0.5252694165737644,
+        "within_20": 0.7827945001858045,
+        "range_right": 0.7959866220735786,
+        "range_width": 0.41281026558528916
+      },
+      "county: WESTMORLAND AND FURNESS": {
+        "sales": 612.0,
+        "typical_miss": 0.11418388570144428,
+        "within_10": 0.46078431372549017,
+        "within_20": 0.6911764705882353,
+        "range_right": 0.8006535947712419,
+        "range_width": 0.46116793187670574
+      },
+      "county: WILTSHIRE": {
+        "sales": 1333.0,
+        "typical_miss": 0.08624372922012657,
+        "within_10": 0.5513878469617405,
+        "within_20": 0.7966991747936985,
+        "range_right": 0.7891972993248312,
+        "range_width": 0.35550637599625456
+      },
+      "county: WORCESTERSHIRE": {
+        "sales": 1591.0,
+        "typical_miss": 0.08270563818153343,
+        "within_10": 0.5650534255185418,
+        "within_20": 0.8265241986172219,
+        "range_right": 0.809553739786298,
+        "range_width": 0.3558136216387694
+      },
+      "county: YORK": {
+        "sales": 529.0,
+        "typical_miss": 0.08259993277988797,
+        "within_10": 0.5671077504725898,
+        "within_20": 0.8525519848771267,
+        "range_right": 0.8223062381852552,
+        "range_width": 0.37169692280989264
+      }
+    }
   },
-  "results": {
-    "all homes": {
-      "sales": 95528.0,
-      "typical_miss": 0.08662868729324968,
-      "within_10": 0.5546436646846997,
-      "within_20": 0.8138451553471233,
-      "range_right": 0.8051880077045473,
-      "range_width": 0.37307726273405944
+  "Jul-Aug 2026": {
+    "split": {
+      "learn_from": "2025-01",
+      "adjust_from": "2026-05",
+      "test_from": "2026-07",
+      "test_to": "2026-08"
     },
-    "sold before": {
-      "sales": 82605.0,
-      "typical_miss": 0.08125719047841984,
-      "within_10": 0.5815265419768779,
-      "within_20": 0.8380364384722474,
-      "range_right": 0.8053265540826826,
-      "range_width": 0.34785999052441063
-    },
-    "no earlier sale found": {
-      "sales": 12923.0,
-      "typical_miss": 0.13761929506957715,
-      "within_10": 0.38280585003482165,
-      "within_20": 0.6592122572158168,
-      "range_right": 0.8043024065619439,
-      "range_width": 0.5750924090115845
+    "results": {
+      "all homes": {
+        "sales": 95528.0,
+        "typical_miss": 0.08213890066270169,
+        "within_10": 0.5758207017837702,
+        "within_20": 0.8259986600787204,
+        "range_right": 0.8028640817351981,
+        "range_width": 0.3521870935386636
+      },
+      "sold before": {
+        "sales": 82605.0,
+        "typical_miss": 0.07680291857780774,
+        "within_10": 0.6044428303371466,
+        "within_20": 0.8505054173476182,
+        "range_right": 0.8028932873312753,
+        "range_width": 0.33040164141221984
+      },
+      "no earlier sale found": {
+        "sales": 12923.0,
+        "typical_miss": 0.13276214321388313,
+        "within_10": 0.3928654337228198,
+        "within_20": 0.6693492223167995,
+        "range_right": 0.8026773968892672,
+        "range_width": 0.5561175259402814
+      },
+      "detached": {
+        "sales": 23912.0,
+        "typical_miss": 0.08854639505025536,
+        "within_10": 0.5467129474740716,
+        "within_20": 0.7996403479424556,
+        "range_right": 0.803655068584811,
+        "range_width": 0.38020716488620576
+      },
+      "semi-detached": {
+        "sales": 29252.0,
+        "typical_miss": 0.07853182859636948,
+        "within_10": 0.5947969369615753,
+        "within_20": 0.8456515793791878,
+        "range_right": 0.8028510871051552,
+        "range_width": 0.34473341376207756
+      },
+      "terraced": {
+        "sales": 27524.0,
+        "typical_miss": 0.07757973498488863,
+        "within_10": 0.598677517802645,
+        "within_20": 0.8425737538148524,
+        "range_right": 0.8032989391076878,
+        "range_width": 0.3268815630594831
+      },
+      "flat": {
+        "sales": 14840.0,
+        "typical_miss": 0.08966027382385283,
+        "within_10": 0.5429245283018868,
+        "within_20": 0.798989218328841,
+        "range_right": 0.8008086253369272,
+        "range_width": 0.37404451194408384
+      },
+      "estimate under 150k": {
+        "sales": 10233.0,
+        "typical_miss": 0.11299322251389698,
+        "within_10": 0.4535326883611844,
+        "within_20": 0.7287208052379557,
+        "range_right": 0.7894068210690902,
+        "range_width": 0.47026368449723954
+      },
+      "estimate 150k-300k": {
+        "sales": 38913.0,
+        "typical_miss": 0.07806031178039041,
+        "within_10": 0.5969213373422764,
+        "within_20": 0.843060159843754,
+        "range_right": 0.8042813455657493,
+        "range_width": 0.34107673301633445
+      },
+      "estimate 300k-600k": {
+        "sales": 36442.0,
+        "typical_miss": 0.07710417461842262,
+        "within_10": 0.6011744690192635,
+        "within_20": 0.8454256078151583,
+        "range_right": 0.804621041655233,
+        "range_width": 0.32760593561696
+      },
+      "estimate over 600k": {
+        "sales": 9940.0,
+        "typical_miss": 0.09363785697605387,
+        "within_10": 0.5261569416498993,
+        "within_20": 0.7881287726358149,
+        "range_right": 0.8047283702213279,
+        "range_width": 0.39750171335751033
+      },
+      "county: BOURNEMOUTH, CHRISTCHURCH AND POOLE": {
+        "sales": 788.0,
+        "typical_miss": 0.0897864923105432,
+        "within_10": 0.5431472081218274,
+        "within_20": 0.7893401015228426,
+        "range_right": 0.7817258883248731,
+        "range_width": 0.3574473844101694
+      },
+      "county: BUCKINGHAMSHIRE": {
+        "sales": 889.0,
+        "typical_miss": 0.075344841145781,
+        "within_10": 0.6175478065241845,
+        "within_20": 0.8706411698537683,
+        "range_right": 0.8188976377952756,
+        "range_width": 0.326094582681386
+      },
+      "county: CAMBRIDGESHIRE": {
+        "sales": 1160.0,
+        "typical_miss": 0.08132534536654512,
+        "within_10": 0.5663793103448276,
+        "within_20": 0.8275862068965517,
+        "range_right": 0.7853448275862069,
+        "range_width": 0.3377702371945067
+      },
+      "county: CARDIFF": {
+        "sales": 566.0,
+        "typical_miss": 0.06907195481318795,
+        "within_10": 0.6236749116607774,
+        "within_20": 0.8515901060070671,
+        "range_right": 0.8144876325088339,
+        "range_width": 0.33370346619365554
+      },
+      "county: CENTRAL BEDFORDSHIRE": {
+        "sales": 578.0,
+        "typical_miss": 0.0622914579089181,
+        "within_10": 0.6643598615916955,
+        "within_20": 0.8754325259515571,
+        "range_right": 0.8096885813148789,
+        "range_width": 0.2757861976387958
+      },
+      "county: CHESHIRE EAST": {
+        "sales": 902.0,
+        "typical_miss": 0.08999553739780952,
+        "within_10": 0.5399113082039911,
+        "within_20": 0.7915742793791575,
+        "range_right": 0.7527716186252772,
+        "range_width": 0.36812846706051244
+      },
+      "county: CHESHIRE WEST AND CHESTER": {
+        "sales": 694.0,
+        "typical_miss": 0.08325244373550711,
+        "within_10": 0.5778097982708934,
+        "within_20": 0.8443804034582133,
+        "range_right": 0.80835734870317,
+        "range_width": 0.3730161026146845
+      },
+      "county: CITY OF BRISTOL": {
+        "sales": 879.0,
+        "typical_miss": 0.07770702445929967,
+        "within_10": 0.6154721274175199,
+        "within_20": 0.8373151308304891,
+        "range_right": 0.8088737201365188,
+        "range_width": 0.3313387319580331
+      },
+      "county: CITY OF PLYMOUTH": {
+        "sales": 526.0,
+        "typical_miss": 0.08062255852788885,
+        "within_10": 0.6007604562737643,
+        "within_20": 0.8517110266159695,
+        "range_right": 0.7832699619771863,
+        "range_width": 0.3383340844456713
+      },
+      "county: CORNWALL": {
+        "sales": 1010.0,
+        "typical_miss": 0.09887394789471748,
+        "within_10": 0.504950495049505,
+        "within_20": 0.7504950495049505,
+        "range_right": 0.7980198019801981,
+        "range_width": 0.4200021564367324
+      },
+      "county: COUNTY DURHAM": {
+        "sales": 872.0,
+        "typical_miss": 0.10940308086928474,
+        "within_10": 0.463302752293578,
+        "within_20": 0.7247706422018348,
+        "range_right": 0.7729357798165137,
+        "range_width": 0.4423780125364888
+      },
+      "county: CUMBERLAND": {
+        "sales": 520.0,
+        "typical_miss": 0.10235116295820801,
+        "within_10": 0.49038461538461536,
+        "within_20": 0.7788461538461539,
+        "range_right": 0.8173076923076923,
+        "range_width": 0.4209947475032314
+      },
+      "county: DERBYSHIRE": {
+        "sales": 1586.0,
+        "typical_miss": 0.07977438413275723,
+        "within_10": 0.5907944514501892,
+        "within_20": 0.8184110970996217,
+        "range_right": 0.7912988650693569,
+        "range_width": 0.35839824206633886
+      },
+      "county: DEVON": {
+        "sales": 1501.0,
+        "typical_miss": 0.09050972832359916,
+        "within_10": 0.5509660226515656,
+        "within_20": 0.8134576948700866,
+        "range_right": 0.7881412391738841,
+        "range_width": 0.36651230427973747
+      },
+      "county: DORSET": {
+        "sales": 823.0,
+        "typical_miss": 0.08777040811746817,
+        "within_10": 0.5577156743620899,
+        "within_20": 0.8335358444714459,
+        "range_right": 0.8092345078979344,
+        "range_width": 0.3540928175172896
+      },
+      "county: EAST RIDING OF YORKSHIRE": {
+        "sales": 825.0,
+        "typical_miss": 0.07948987953395537,
+        "within_10": 0.593939393939394,
+        "within_20": 0.8278787878787879,
+        "range_right": 0.8157575757575758,
+        "range_width": 0.36461823168600493
+      },
+      "county: EAST SUSSEX": {
+        "sales": 1128.0,
+        "typical_miss": 0.0838690368757562,
+        "within_10": 0.575354609929078,
+        "within_20": 0.8156028368794326,
+        "range_right": 0.7836879432624113,
+        "range_width": 0.3432025658985954
+      },
+      "county: ESSEX": {
+        "sales": 2751.0,
+        "typical_miss": 0.07228277548172102,
+        "within_10": 0.6201381315885133,
+        "within_20": 0.8625954198473282,
+        "range_right": 0.8106143220647037,
+        "range_width": 0.31590673097416755
+      },
+      "county: GLOUCESTERSHIRE": {
+        "sales": 1218.0,
+        "typical_miss": 0.07718619432451629,
+        "within_10": 0.6067323481116584,
+        "within_20": 0.8464696223316913,
+        "range_right": 0.8201970443349754,
+        "range_width": 0.3293218436523199
+      },
+      "county: GREATER LONDON": {
+        "sales": 9495.0,
+        "typical_miss": 0.08645836818989239,
+        "within_10": 0.5569246972090574,
+        "within_20": 0.816535018430753,
+        "range_right": 0.8021063717746182,
+        "range_width": 0.3572517098574505
+      },
+      "county: GREATER MANCHESTER": {
+        "sales": 4130.0,
+        "typical_miss": 0.08450329327744005,
+        "within_10": 0.5641646489104116,
+        "within_20": 0.8276029055690073,
+        "range_right": 0.7946731234866828,
+        "range_width": 0.36722631565440406
+      },
+      "county: HAMPSHIRE": {
+        "sales": 2702.0,
+        "typical_miss": 0.06820309676488229,
+        "within_10": 0.6417468541820873,
+        "within_20": 0.8819393042190969,
+        "range_right": 0.8197631384159881,
+        "range_width": 0.3104098130815894
+      },
+      "county: HERTFORDSHIRE": {
+        "sales": 1905.0,
+        "typical_miss": 0.07122980093362274,
+        "within_10": 0.6304461942257218,
+        "within_20": 0.8682414698162729,
+        "range_right": 0.815748031496063,
+        "range_width": 0.31754247622172727
+      },
+      "county: KENT": {
+        "sales": 2829.0,
+        "typical_miss": 0.07802335686085249,
+        "within_10": 0.6048073524213503,
+        "within_20": 0.8384588193708024,
+        "range_right": 0.8098267939201131,
+        "range_width": 0.3308649470927183
+      },
+      "county: LANCASHIRE": {
+        "sales": 2257.0,
+        "typical_miss": 0.09443881621245676,
+        "within_10": 0.5197164377492246,
+        "within_20": 0.791758972086841,
+        "range_right": 0.79441736818786,
+        "range_width": 0.3970931342925448
+      },
+      "county: LEICESTERSHIRE": {
+        "sales": 1406.0,
+        "typical_miss": 0.06670655460979547,
+        "within_10": 0.6443812233285917,
+        "within_20": 0.8648648648648649,
+        "range_right": 0.8321479374110953,
+        "range_width": 0.32419677677435194
+      },
+      "county: LINCOLNSHIRE": {
+        "sales": 1498.0,
+        "typical_miss": 0.0861751855522328,
+        "within_10": 0.5580774365821095,
+        "within_20": 0.8157543391188251,
+        "range_right": 0.7970627503337784,
+        "range_width": 0.35900355779965387
+      },
+      "county: MERSEYSIDE": {
+        "sales": 2114.0,
+        "typical_miss": 0.0970751113477949,
+        "within_10": 0.5165562913907285,
+        "within_20": 0.7866603595080416,
+        "range_right": 0.7899716177861873,
+        "range_width": 0.40486591421129875
+      },
+      "county: NORFOLK": {
+        "sales": 1827.0,
+        "typical_miss": 0.08121338768089226,
+        "within_10": 0.578544061302682,
+        "within_20": 0.8237547892720306,
+        "range_right": 0.8133552271483306,
+        "range_width": 0.3566210653551881
+      },
+      "county: NORTH NORTHAMPTONSHIRE": {
+        "sales": 649.0,
+        "typical_miss": 0.07117199869879931,
+        "within_10": 0.6394453004622496,
+        "within_20": 0.8813559322033898,
+        "range_right": 0.7873651771956857,
+        "range_width": 0.30423320875487514
+      },
+      "county: NORTH YORKSHIRE": {
+        "sales": 1350.0,
+        "typical_miss": 0.08543700077061439,
+        "within_10": 0.5555555555555556,
+        "within_20": 0.8022222222222222,
+        "range_right": 0.822962962962963,
+        "range_width": 0.39851115500407963
+      },
+      "county: NORTHUMBERLAND": {
+        "sales": 671.0,
+        "typical_miss": 0.10061631678253158,
+        "within_10": 0.4977645305514158,
+        "within_20": 0.7779433681073026,
+        "range_right": 0.7883755588673621,
+        "range_width": 0.4085427746469177
+      },
+      "county: NOTTINGHAMSHIRE": {
+        "sales": 1441.0,
+        "typical_miss": 0.08412782801118901,
+        "within_10": 0.5746009715475364,
+        "within_20": 0.8362248438584317,
+        "range_right": 0.813324080499653,
+        "range_width": 0.3523906822734152
+      },
+      "county: OXFORDSHIRE": {
+        "sales": 1149.0,
+        "typical_miss": 0.07439090115004854,
+        "within_10": 0.6153176675369887,
+        "within_20": 0.8511749347258486,
+        "range_right": 0.8207136640557006,
+        "range_width": 0.3231775029658166
+      },
+      "county: SHROPSHIRE": {
+        "sales": 619.0,
+        "typical_miss": 0.08391496361788064,
+        "within_10": 0.5605815831987075,
+        "within_20": 0.7915993537964459,
+        "range_right": 0.7657512116316639,
+        "range_width": 0.36397207096351814
+      },
+      "county: SOMERSET": {
+        "sales": 1177.0,
+        "typical_miss": 0.08027381923102772,
+        "within_10": 0.5828377230246389,
+        "within_20": 0.8334749362786746,
+        "range_right": 0.8045879354290569,
+        "range_width": 0.3429498939102751
+      },
+      "county: SOUTH GLOUCESTERSHIRE": {
+        "sales": 579.0,
+        "typical_miss": 0.06520617499711467,
+        "within_10": 0.6683937823834197,
+        "within_20": 0.8946459412780656,
+        "range_right": 0.8307426597582038,
+        "range_width": 0.2932903625066695
+      },
+      "county: SOUTH YORKSHIRE": {
+        "sales": 1902.0,
+        "typical_miss": 0.08706238300442948,
+        "within_10": 0.5494216614090431,
+        "within_20": 0.7933753943217665,
+        "range_right": 0.795478443743428,
+        "range_width": 0.38780909109462364
+      },
+      "county: STAFFORDSHIRE": {
+        "sales": 1574.0,
+        "typical_miss": 0.07627351298435836,
+        "within_10": 0.6099110546378653,
+        "within_20": 0.843710292249047,
+        "range_right": 0.8252858958068615,
+        "range_width": 0.35463255101266716
+      },
+      "county: SUFFOLK": {
+        "sales": 1531.0,
+        "typical_miss": 0.08528094551001453,
+        "within_10": 0.565643370346179,
+        "within_20": 0.8125408229915089,
+        "range_right": 0.7857609405617244,
+        "range_width": 0.3466799156502358
+      },
+      "county: SURREY": {
+        "sales": 2188.0,
+        "typical_miss": 0.0785927672178438,
+        "within_10": 0.5891224862888482,
+        "within_20": 0.8436928702010968,
+        "range_right": 0.8053016453382084,
+        "range_width": 0.3353768205572104
+      },
+      "county: TYNE AND WEAR": {
+        "sales": 1611.0,
+        "typical_miss": 0.08552342299643634,
+        "within_10": 0.5623836126629422,
+        "within_20": 0.8292985723153321,
+        "range_right": 0.8212290502793296,
+        "range_width": 0.38310595748734844
+      },
+      "county: WARWICKSHIRE": {
+        "sales": 1089.0,
+        "typical_miss": 0.07790722711051845,
+        "within_10": 0.5922865013774105,
+        "within_20": 0.8365472910927456,
+        "range_right": 0.7988980716253443,
+        "range_width": 0.33026200890406265
+      },
+      "county: WEST MIDLANDS": {
+        "sales": 3244.0,
+        "typical_miss": 0.0866108292510378,
+        "within_10": 0.5536374845869297,
+        "within_20": 0.8088779284833539,
+        "range_right": 0.782367447595561,
+        "range_width": 0.36473036821063004
+      },
+      "county: WEST NORTHAMPTONSHIRE": {
+        "sales": 792.0,
+        "typical_miss": 0.06821082525312605,
+        "within_10": 0.6527777777777778,
+        "within_20": 0.8863636363636364,
+        "range_right": 0.8169191919191919,
+        "range_width": 0.3036056299995769
+      },
+      "county: WEST SUSSEX": {
+        "sales": 1662.0,
+        "typical_miss": 0.07409666009571952,
+        "within_10": 0.6257521058965102,
+        "within_20": 0.8465703971119134,
+        "range_right": 0.8194945848375451,
+        "range_width": 0.32220224409407316
+      },
+      "county: WEST YORKSHIRE": {
+        "sales": 3697.0,
+        "typical_miss": 0.0890226205204867,
+        "within_10": 0.5455774952664323,
+        "within_20": 0.809845820935894,
+        "range_right": 0.7928049770083851,
+        "range_width": 0.38266548889164864
+      },
+      "county: WILTSHIRE": {
+        "sales": 979.0,
+        "typical_miss": 0.06888788153192693,
+        "within_10": 0.6312563840653729,
+        "within_20": 0.8447395301327886,
+        "range_right": 0.8375893769152196,
+        "range_width": 0.3342034224476166
+      },
+      "county: WORCESTERSHIRE": {
+        "sales": 1099.0,
+        "typical_miss": 0.0718579647925851,
+        "within_10": 0.6069153776160146,
+        "within_20": 0.8698817106460418,
+        "range_right": 0.8225659690627843,
+        "range_width": 0.32740598597036163
+      }
     }
   }
 }

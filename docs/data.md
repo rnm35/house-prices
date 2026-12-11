@@ -6,11 +6,10 @@ personal or non-commercial purposes, or to show residential price information.
 > Contains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under
 > the Open Government Licence v3.0.
 
-**ONS postcode products** (planned), Open Government Licence. Great Britain only; we don't use the
-Northern Ireland postcodes, which need a separate licence.
+**Ordnance Survey Code-Point Open** (postcode positions), Open Government Licence. Great Britain only.
 
-> Contains OS data © Crown copyright and database right [year]. Contains Royal Mail data © Royal Mail
-> copyright and database right [year]. Source: Office for National Statistics licensed under the Open
-> Government Licence v.3.0
+> Contains OS data © Crown copyright and database right 2026. Contains Royal Mail data © Royal Mail
+> copyright and database right 2026. Contains National Statistics data © Crown copyright and database
+> right 2026.
 
 Raw data is never committed.

@@ -7,15 +7,17 @@ import numpy as np
 import polars as pl
 from sklearn.ensemble import HistGradientBoostingRegressor
 
+from .features import NEARBY
 from .sales import HOME_TYPES
 
 Array = np.ndarray[Any, np.dtype[np.float64]]
 COVERAGE = 0.8
 QUANTILES = (0.1, 0.5, 0.9)
 FOLDS = 5
+MIN_FOR_OWN_STRETCH = 200
 SETTINGS: dict[str, Any] = {
-    "max_iter": 300, "learning_rate": 0.06, "max_leaf_nodes": 63, "min_samples_leaf": 50,
-    "random_state": 0, "categorical_features": [0],
+    "max_iter": 800, "learning_rate": 0.05, "max_leaf_nodes": 127, "min_samples_leaf": 50,
+    "l2_regularization": 5, "max_features": 0.5, "random_state": 0, "categorical_features": [0],
 }  # fmt: skip
 
 # Broad to narrow. The number is how strongly a small group is pulled towards the one above it.
@@ -37,7 +39,12 @@ PREVIOUS = [
     "updated_last", "updated_mean", "last_relative", "last_y", "years_since", "last_was_new",
     "earlier_sales",
 ]  # fmt: skip
-FEATURES = HOME + PLACE + NEIGHBOURS + PREVIOUS
+TREND = ["updated_outward", "updated_district"]
+FEATURES = HOME + PLACE + NEIGHBOURS + PREVIOUS + TREND + NEARBY + ["east", "north"]
+# Prices are given to the model as a difference from the simple guess.
+PRICES = {f"{p}_y" for p, _, _ in PLACES} | {
+    "level_now", "updated_last", "updated_mean", "near_10", "near_30", *TREND,
+}  # fmt: skip
 
 
 def place_averages(learn: pl.DataFrame, apply: pl.DataFrame) -> pl.DataFrame:
@@ -77,14 +84,22 @@ def own_averages(learn: pl.DataFrame) -> pl.DataFrame:
     return pl.concat(parts)
 
 
+def simple_guess(d: pl.DataFrame) -> Array:
+    """The home's last price brought up to date or, failing that, the local average."""
+    return d.select(pl.coalesce("updated_last", "postcode_kind_y")).to_numpy()[:, 0]
+
+
 def matrix(d: pl.DataFrame, features: list[str]) -> Array:
     codes = {home_type: float(i) for i, home_type in enumerate(HOME_TYPES)}
-    d = d.with_columns(
+    columns = d.with_columns(
         pl.col("type").replace_strict(codes, return_dtype=pl.Float64).alias("type_code"),
         (pl.col("tenure") == "F").alias("freehold"),
         (pl.col("saon").fill_null("") != "").alias("is_flat"),
     )
-    return d.select(pl.col(features).cast(pl.Float64)).to_numpy()
+    x = columns.select(pl.col(features).cast(pl.Float64)).to_numpy(writable=True)
+    is_price = [f in PRICES for f in features]
+    x[:, is_price] -= simple_guess(d)[:, None]
+    return x
 
 
 def stretch(low: Array, high: Array, actual: Array) -> float:
@@ -93,38 +108,42 @@ def stretch(low: Array, high: Array, actual: Array) -> float:
     return float(np.quantile(miss, min(1.0, COVERAGE * (1 + 1 / len(miss)))))
 
 
+def groups(d: pl.DataFrame) -> list[tuple[str, bool]]:
+    """Homes that share a range width: by type, and whether an earlier sale is known."""
+    return list(zip(d["type"], (d["earlier_sales"] > 0), strict=True))
+
+
 @dataclass
 class PriceModel:
-    """Predicts log prices. Ranges are set separately for homes with and without an earlier sale."""
+    """Predicts log prices, by learning how far off a simple guess usually is."""
 
     features: list[str] = field(default_factory=lambda: list(FEATURES))
+    settings: dict[str, Any] = field(default_factory=lambda: dict(SETTINGS))
     parts: dict[float, HistGradientBoostingRegressor] = field(default_factory=dict)
-    stretches: dict[bool, float] = field(default_factory=lambda: {True: 0.0, False: 0.0})
+    stretches: dict[tuple[str, bool], float] = field(default_factory=dict)
+    usual_stretch: float = 0.0
 
     def fit(self, learn: pl.DataFrame, adjust: pl.DataFrame) -> "PriceModel":
-        x, y = matrix(learn, self.features), learn["y"].to_numpy()
+        x, y = matrix(learn, self.features), learn["y"].to_numpy() - simple_guess(learn)
         for q in QUANTILES:
-            part = HistGradientBoostingRegressor(loss="quantile", quantile=q, **SETTINGS)
+            part = HistGradientBoostingRegressor(loss="quantile", quantile=q, **self.settings)
             self.parts[q] = part.fit(x, y)
         low, _, high = self._raw(adjust)
-        sold_before, actual = self._sold_before(adjust), adjust["y"].to_numpy()
-        for group in (True, False):
-            m = sold_before == group
-            if m.any():
-                self.stretches[group] = stretch(low[m], high[m], actual[m])
+        actual, group = adjust["y"].to_numpy(), groups(adjust)
+        self.usual_stretch = stretch(low, high, actual)
+        for g in set(group):
+            m = np.array([other == g for other in group])
+            if m.sum() >= MIN_FOR_OWN_STRETCH:
+                self.stretches[g] = stretch(low[m], high[m], actual[m])
         return self
 
     def predict(self, d: pl.DataFrame) -> tuple[Array, Array, Array]:
         """Low, middle and high log price for each home."""
         low, mid, high = self._raw(d)
-        s = np.where(self._sold_before(d), self.stretches[True], self.stretches[False])
+        s = np.array([self.stretches.get(g, self.usual_stretch) for g in groups(d)])
         return np.minimum(low - s, mid), mid, np.maximum(high + s, mid)
 
     def _raw(self, d: pl.DataFrame) -> tuple[Array, Array, Array]:
-        x = matrix(d, self.features)
-        low, mid, high = (np.asarray(self.parts[q].predict(x)) for q in QUANTILES)
+        x, guess = matrix(d, self.features), simple_guess(d)
+        low, mid, high = (np.asarray(self.parts[q].predict(x)) + guess for q in QUANTILES)
         return low, mid, high
-
-    @staticmethod
-    def _sold_before(d: pl.DataFrame) -> Any:
-        return (d["earlier_sales"] > 0).to_numpy()

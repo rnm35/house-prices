@@ -6,10 +6,20 @@ from typing import Any
 import numpy as np
 import polars as pl
 
-from .features import REGISTRATION_LAG, add_history, add_neighbours
-from .model import PriceModel, own_averages, place_averages
+from .features import (
+    NEARBY_MONTHS,
+    REGISTRATION_LAG,
+    add_history,
+    add_nearby,
+    add_neighbours,
+    add_trends,
+    nearby_pool,
+    price_levels,
+)
+from .model import SETTINGS, PriceModel, own_averages, place_averages
 from .months import month_index
 
+MIN_FOR_COUNTY = 500
 FINAL_TEST_STARTS = "2026-10"  # see docs/evaluation.md
 
 
@@ -30,7 +40,11 @@ class Split:
             raise ValueError(f"{FINAL_TEST_STARTS} onwards is kept for the final test")
 
 
-DEVELOPMENT = Split("2025-01", "2026-05", "2026-07", "2026-08")
+# The newest period is missing many sales that take longest to register, so also use an older one.
+DEVELOPMENT = {
+    "Jul-Aug 2025": Split("2024-01", "2025-05", "2025-07", "2025-08"),
+    "Jul-Aug 2026": Split("2025-01", "2026-05", "2026-07", "2026-08"),
+}
 
 
 def dataset(sales: pl.DataFrame, split: Split) -> dict[str, pl.DataFrame]:
@@ -41,6 +55,9 @@ def dataset(sales: pl.DataFrame, split: Split) -> dict[str, pl.DataFrame]:
     # The last whole quarter known to the very first training sale.
     neighbours_to = (a - REGISTRATION_LAG + 1) // 3 * 3 - 1
     homes = add_neighbours(homes, sales, neighbours_to)
+    homes = add_trends(homes, sales)
+    pool = nearby_pool(sales, since=a - REGISTRATION_LAG - NEARBY_MONTHS + 1)
+    homes = add_nearby(homes, pool, price_levels(sales))
     learn, adjust, test = (
         homes.filter(pl.col("month").is_between(x, y - 1)) for x, y in ((a, b), (b, c), (c, d + 1))
     )
@@ -66,23 +83,43 @@ def score(test: pl.DataFrame, low: Any, mid: Any, high: Any) -> dict[str, float]
 
 def evaluate(
     sales: pl.DataFrame,
-    split: Split = DEVELOPMENT,
+    split: Split,
     features: list[str] | None = None,
+    settings: dict[str, Any] | None = None,
     final: bool = False,
 ) -> dict[str, dict[str, float]]:
+    """Score all homes together, then in smaller groups."""
     split.check(final)
     data = dataset(sales, split)
-    model = PriceModel(features) if features else PriceModel()
-    model.fit(data["learn"], data["adjust"])
     test = data["test"]
-    predictions = model.predict(test)
-    sold_before = (test["earlier_sales"] > 0).to_numpy()
-    results = {}
-    for name, keep in (
-        ("all homes", np.ones(test.height, bool)),
-        ("sold before", sold_before),
-        ("no earlier sale found", ~sold_before),
-    ):
-        if keep.any():
-            results[name] = score(test.filter(pl.Series(keep)), *(p[keep] for p in predictions))
-    return results
+    model = PriceModel(settings=settings or SETTINGS)
+    if features:
+        model.features = features
+    low, mid, high = model.fit(data["learn"], data["adjust"]).predict(test)
+
+    before, kind = (test["earlier_sales"] > 0).to_numpy(), test["type"].to_numpy()
+    estimate = np.exp(mid)
+    keep = {
+        "all homes": np.ones(test.height, bool),
+        "sold before": before,
+        "no earlier sale found": ~before,
+        "detached": kind == "D",
+        "semi-detached": kind == "S",
+        "terraced": kind == "T",
+        "flat": kind == "F",
+        # By estimate, not real price: homes that sold for little are more often overestimated.
+        "estimate under 150k": estimate < 150_000,
+        "estimate 150k-300k": (estimate >= 150_000) & (estimate < 300_000),
+        "estimate 300k-600k": (estimate >= 300_000) & (estimate < 600_000),
+        "estimate over 600k": estimate >= 600_000,
+    }
+    counties = test["county"].fill_null("").to_numpy()
+    for county in sorted(set(counties)):
+        mine = counties == county
+        if mine.sum() >= MIN_FOR_COUNTY:
+            keep[f"county: {county}"] = mine
+    return {
+        name: score(test.filter(pl.Series(m)), low[m], mid[m], high[m])
+        for name, m in keep.items()
+        if m.any()
+    }

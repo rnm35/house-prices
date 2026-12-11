@@ -8,11 +8,25 @@ import pytest
 from polars.testing import assert_frame_equal
 
 from houseprices.evaluate import Split, dataset
-from houseprices.features import REGISTRATION_LAG, add_history, add_neighbours
-from houseprices.model import NEIGHBOURS, PLACE, PREVIOUS, own_averages
+from houseprices.features import (
+    NEARBY,
+    REGISTRATION_LAG,
+    add_history,
+    add_nearby,
+    add_neighbours,
+    add_trends,
+    nearby_pool,
+    price_levels,
+)
+from houseprices.model import NEIGHBOURS, PLACE, PREVIOUS, TREND, own_averages
 from houseprices.months import month_index
 
-HISTORY = ["level_now", *PREVIOUS]
+HISTORY = ["level_now", *PREVIOUS, *TREND, *NEARBY]
+
+
+def add_all(targets: pl.DataFrame, sales: pl.DataFrame, trained_to: int) -> pl.DataFrame:
+    homes = add_trends(add_history(targets, sales, trained_to), sales)
+    return add_nearby(homes, nearby_pool(sales, since=trained_to - 40), price_levels(sales))
 
 
 def spoil_after(sales: pl.DataFrame, month: int) -> pl.DataFrame:
@@ -28,9 +42,10 @@ def test_training_sales_cannot_see_the_future(sales: pl.DataFrame, sold_in: str)
     month = month_index(sold_in)
     known_to = month - REGISTRATION_LAG
     targets = sales.filter(pl.col("month") == month)
-    before = add_history(targets, sales, trained_to=month)
-    after = add_history(targets, spoil_after(sales, known_to), trained_to=month)
+    before = add_all(targets, sales, trained_to=month)
+    after = add_all(targets, spoil_after(sales, known_to), trained_to=month)
     assert before["earlier_sales"].sum() > 0
+    assert before["near_30"].is_not_null().any() and before["near_drift"].is_not_null().any()
     assert_frame_equal(before.select(HISTORY), after.select(HISTORY))
 
 
@@ -39,7 +54,7 @@ def test_test_sales_cannot_see_past_the_training_date(sales: pl.DataFrame) -> No
     trained_to = month_index("2026-04")
     before = dataset(sales, split)["test"]
     after = dataset(spoil_after(sales, trained_to), split)["test"]
-    features = [*PREVIOUS, *NEIGHBOURS, *PLACE]
+    features = [*PREVIOUS, *NEIGHBOURS, *PLACE, *TREND, *NEARBY]
     assert_frame_equal(before.select(features), after.select(features))
 
 
@@ -72,6 +87,7 @@ def test_the_check_itself_works(sales: pl.DataFrame) -> None:
     """Spoiling prices the estimate IS allowed to see must change it."""
     month = month_index("2025-07")
     targets = sales.filter(pl.col("month") == month)
-    before = add_history(targets, sales, trained_to=month)
-    after = add_history(targets, spoil_after(sales, month - 24), trained_to=month)
-    assert not before["updated_last"].equals(after["updated_last"])
+    before = add_all(targets, sales, trained_to=month)
+    after = add_all(targets, spoil_after(sales, month - 24), trained_to=month)
+    for name in ("updated_last", "updated_district", "near_30", "near_drift"):
+        assert not before[name].equals(after[name]), name

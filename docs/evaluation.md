@@ -10,6 +10,11 @@ using the Price Paid file released at the end of January 2027, so most will have
 code refuses to score these months unless told it's the final test. The chosen model's results are
 reported whatever they are.
 
+**Added 11 Dec 2026, before the final test.** Recent months flatter the results. In Jul-Aug 2025, 27% of
+homes had no earlier sale; in Jul-Aug 2026 it's 14% so far, because homes new to the register take longer to
+appear. So development now also scores **Jul-Aug 2025** (learning from Jan 2024-Apr 2025), which is the fairer
+headline. The final test goes ahead as planned, then is scored again six months later and both are reported.
+
 **Headline measures**
 
 - *Typical miss*: the middle error, as a share of the real price. Half of estimates are closer.
@@ -27,3 +32,19 @@ M-3, because sales take around two months to be registered, and never any after 
 - Local averages for *training* sales include other sales in the same period, some slightly later. Test
   sales never do.
 - Data holds sale prices, not asking prices, and says nothing about condition or size.
+
+## How the model was chosen
+
+Ideas were compared on three older periods (Jul-Aug 2025, Nov-Dec 2025, Mar-Apr 2026). Jul-Aug 2026 was the
+check. Typical miss; all scripts are in `spikes/model_search/`.
+
+| Model | Three older periods | Jul-Aug 2026 |
+|---|---:|---:|
+| First model | 9.49% | 8.66% |
+| + predict the gap from a simple guess | 9.38% | 8.57% |
+| + closer local price trends | 9.20% | 8.44% |
+| + what nearby homes sold for | 9.10% | 8.31% |
+| + position on the map | 9.08% | 8.27% |
+| + a bigger model | 9.00% | 8.21% |
+
+Jul-Aug 2025 was used for choosing, so its score may be slightly kind.

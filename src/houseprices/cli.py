@@ -5,6 +5,7 @@ from pathlib import Path
 import polars as pl
 
 from .evaluate import DEVELOPMENT, evaluate
+from .location import add_location
 from .sales import add_keys, prepare
 
 
@@ -16,19 +17,24 @@ def main() -> None:
     p.add_argument("target", type=Path)
     e = commands.add_parser("evaluate", help="train on the past and score later sales")
     e.add_argument("sales", type=Path)
+    e.add_argument("postcodes", type=Path)
     e.add_argument("--save", type=Path, help="write the results as JSON")
     args = parser.parse_args()
 
     if args.command == "prepare":
         prepare(args.source, args.target)
         return
-    results = evaluate(add_keys(pl.read_parquet(args.sales)))
-    for name, r in results.items():
-        print(
-            f"{name:22s} {r['sales']:>7,.0f} sales  typical miss {r['typical_miss']:.1%}  "
-            f"within 10% {r['within_10']:.0%}  range right {r['range_right']:.1%}  "
-            f"range width {r['range_width']:.0%}"
-        )
+    sales = add_location(add_keys(pl.read_parquet(args.sales)), pl.read_parquet(args.postcodes))
+    saved = {}
+    for period, split in DEVELOPMENT.items():
+        results = evaluate(sales, split)
+        saved[period] = {"split": vars(split), "results": results}
+        print(f"\n{period}")
+        for name, r in results.items():
+            print(
+                f"  {name:32s} {r['sales']:>7,.0f} sales  typical miss {r['typical_miss']:.1%}  "
+                f"within 10% {r['within_10']:.0%}  range right {r['range_right']:.1%}  "
+                f"range width {r['range_width']:.0%}"
+            )
     if args.save:
-        saved = {"split": vars(DEVELOPMENT), "results": results}
         args.save.write_text(json.dumps(saved, indent=2) + "\n", encoding="utf-8")

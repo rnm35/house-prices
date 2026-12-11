@@ -8,6 +8,7 @@ from typing import Any
 import dagster as dg
 from dagster_dbt import DbtCliResource, DbtProject, dbt_assets
 
+from ..location import read_postcodes
 from . import load, releases
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -65,6 +66,22 @@ def published_sales(context: dg.AssetExecutionContext) -> None:
     context.add_output_metadata({"rows": rows})
 
 
+@dg.asset(group_name="published", retry_policy=retry)
+def postcode_locations(context: dg.AssetExecutionContext) -> None:
+    """Where every postcode is. Delete the file to fetch a newer copy."""
+    target = DATA / "postcodes.parquet"
+    if target.exists():
+        return
+    source = DATA / "raw" / "postcodes" / "codepo.zip"
+    if not source.exists():
+        releases.fetch(releases.POSTCODES_URL, source)
+    postcodes = read_postcodes(source)
+    part = target.with_suffix(".part")
+    postcodes.write_parquet(part)
+    part.replace(target)
+    context.add_output_metadata({"postcodes": postcodes.height})
+
+
 # One step at a time: DuckDB allows a single writer.
 update = dg.define_asset_job(
     "update", selection=dg.AssetSelection.all(), executor_def=dg.in_process_executor
@@ -76,7 +93,7 @@ daily = dg.ScheduleDefinition(
 )
 
 defs = dg.Definitions(
-    assets=[full_history, monthly_changes, warehouse, published_sales],
+    assets=[full_history, monthly_changes, warehouse, published_sales, postcode_locations],
     jobs=[update],
     schedules=[daily],
     resources={"dbt": DbtCliResource(project_dir=project)},

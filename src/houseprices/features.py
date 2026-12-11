@@ -5,12 +5,17 @@ the model was trained. Sales take about two months to be registered, so this is 
 would really have known. `tests/test_leakage.py` checks it.
 """
 
+import numpy as np
 import polars as pl
+from scipy.spatial import KDTree
 
 from .months import last_full_quarter
 
 REGISTRATION_LAG = 3  # months
 MIN_SALES_FOR_LEVEL = 5
+MIN_SALES_FOR_TREND = 20
+NEARBY_MONTHS = 24
+NEARBY_SALES = 30
 MIN_DAYS_BETWEEN_SALES = 30  # closer pairs are usually one sale recorded twice
 
 
@@ -99,3 +104,104 @@ def add_neighbours(targets: pl.DataFrame, sales: pl.DataFrame, up_to: int) -> pl
         )
         targets = targets.join(nearby, on=[place, "type"], how="left", maintain_order="left")
     return targets
+
+
+def yearly_level(sales: pl.DataFrame, place: str) -> pl.DataFrame:
+    """Average log price over the four quarters ending at each quarter."""
+    c = pl.col
+    g = sales.group_by(place, "type", "quarter").agg(c("y").sum().alias("s"), pl.len().alias("n"))
+    g = pl.concat([g.with_columns(c("quarter") + k) for k in range(4)])
+    g = g.group_by(place, "type", "quarter").agg(c("s").sum(), c("n").sum())
+    g = g.filter(c("n") >= MIN_SALES_FOR_TREND)
+    return g.select(place, "type", "quarter", (c("s") / c("n")).alias("level"))
+
+
+def add_trends(targets: pl.DataFrame, sales: pl.DataFrame) -> pl.DataFrame:
+    """Bring each home's last price up to date using closer, slower-moving local trends.
+
+    Needs the columns added by `add_history`.
+    """
+    c = pl.col
+    last = (c("last_date").dt.year().cast(pl.Int32) * 4) + (c("last_date").dt.month() - 1) // 3
+    targets = targets.with_columns(
+        pl.min_horizontal(last, "known_quarter").cast(pl.Int32).alias("_last_quarter")
+    )
+    for place in ("outward", "district"):
+        level = yearly_level(sales, place).with_columns(c("quarter").cast(pl.Int32))
+        for name, quarter in (("_now", "known_quarter"), ("_then", "_last_quarter")):
+            targets = targets.with_columns(c(quarter).cast(pl.Int32)).join(
+                level.rename({"quarter": quarter, "level": name}),
+                on=[place, "type", quarter],
+                how="left",
+                maintain_order="left",
+            )
+        targets = targets.with_columns(
+            (c("last_y") + c("_now") - c("_then")).alias(f"updated_{place}")
+        ).drop("_now", "_then")
+    return targets.drop("_last_quarter")
+
+
+def nearby_pool(sales: pl.DataFrame, since: int) -> pl.DataFrame:
+    """Existing-home sales to compare with, and how each did against its own updated last price."""
+    recent = sales.filter(
+        (pl.col("month") >= since) & (pl.col("new") == "N") & pl.col("east").is_not_null()
+    )
+    newest = recent["month"].max()
+    assert isinstance(newest, int)
+    pool = add_history(recent, sales, trained_to=newest)
+    return pool.select(
+        "month", "quarter", "type", "area", "y", "east", "north",
+        (pl.col("y") - pl.col("updated_last")).alias("drift"),
+    )  # fmt: skip
+
+
+def add_nearby(targets: pl.DataFrame, pool: pl.DataFrame, levels: pl.DataFrame) -> pl.DataFrame:
+    """Add what the closest recent sales of the same type suggest. Needs `add_history` columns."""
+    c = pl.col
+    found = []
+    for (known_to, home_type), group in targets.group_by("known_to", "type"):
+        assert isinstance(known_to, int)
+        quarter = (known_to + 1) // 3 - 1
+        now = levels.filter(c("quarter") == quarter).select("area", "type", c("level").alias("now"))
+        near = (
+            pool.filter(
+                c("month").is_between(known_to - NEARBY_MONTHS + 1, known_to)
+                & (c("type") == home_type)
+            )
+            .with_columns(pl.min_horizontal("quarter", pl.lit(quarter)).alias("quarter"))
+            .join(levels, on=["area", "type", "quarter"])
+            .join(now, on=["area", "type"])
+            .with_columns((c("y") - c("level") + c("now")).alias("price_now"))
+            .sort("east", "north", "month", "y")
+        )
+        homes = group.filter(c("east").is_not_null())
+        if near.height < 100 or homes.is_empty():
+            continue
+        places = homes.select("east", "north").to_numpy()
+        metres, i = _closest(near, places)
+        price, weight = near["price_now"].to_numpy()[i], 1 / (metres + 50)
+        ten = slice(None), slice(10)
+        columns = {
+            "row": homes["row"],
+            "near_10": (price[ten] * weight[ten]).sum(1) / weight[ten].sum(1),
+            "near_30": (price * weight).sum(1) / weight.sum(1),
+            "near_spread": price.std(1),
+            "near_km": metres[:, 9] / 1000,
+        }
+        sold_before = near.filter(c("drift").is_not_null())
+        if sold_before.height >= 100:
+            _, i = _closest(sold_before, places)
+            columns["near_drift"] = np.median(sold_before["drift"].to_numpy()[i], axis=1)
+        found.append(pl.DataFrame(columns))
+    empty = pl.DataFrame(schema={"row": targets.schema["row"]} | dict.fromkeys(NEARBY, pl.Float64))
+    nearby = pl.concat([empty, *found], how="diagonal_relaxed")
+    return targets.join(nearby, on="row", how="left", maintain_order="left")
+
+
+NEARBY = ["near_10", "near_30", "near_spread", "near_km", "near_drift"]
+
+
+def _closest(sales: pl.DataFrame, places: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    tree = KDTree(sales.select("east", "north").to_numpy())
+    metres, i = tree.query(places, k=NEARBY_SALES, workers=-1)
+    return np.asarray(metres), np.asarray(i)
