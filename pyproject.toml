@@ -10,6 +10,14 @@ houseprices = "houseprices.cli:main"
 
 [dependency-groups]
 dev = ["pyright>=1.1.390", "pytest>=8.3", "ruff>=0.9"]
+pipeline = [
+    "dagster>=1.13.33",
+    "dagster-dbt>=0.29.33",
+    "dagster-webserver>=1.13.33",
+    "dbt-core>=1.10",
+    "dbt-duckdb>=1.7.5",
+    "duckdb>=2.0.1",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -19,6 +27,7 @@ build-backend = "hatchling.build"
 packages = ["src/houseprices"]
 
 [tool.uv]
+default-groups = ["dev", "pipeline"]
 link-mode = "copy"
 
 [tool.ruff]

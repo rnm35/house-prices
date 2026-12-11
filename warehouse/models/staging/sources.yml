@@ -1,0 +1,11 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: full_sales
+        description: The complete official file, as received.
+        meta: {dagster: {asset_key: [full_history]}}
+      - name: changes
+        description: Monthly additions (A), changes (C) and deletions (D), as received.
+        meta: {dagster: {asset_key: [monthly_changes]}}

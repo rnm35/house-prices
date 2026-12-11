@@ -13,14 +13,13 @@ These are development results. A separate final test is [planned and locked](doc
 
 ## Run it
 
-Needs [uv](https://docs.astral.sh/uv/) and about 7 GB of disk space.
+Needs [uv](https://docs.astral.sh/uv/) and about 15 GB of disk space.
 
 ```
-curl -L --create-dirs -o data/raw/pp-complete.csv https://price-paid-data.publicdata.landregistry.gov.uk/pp-complete.csv
-uv run houseprices prepare data/raw/pp-complete.csv data/sales.parquet
-uv run houseprices evaluate data/sales.parquet
+uv run dagster job execute -m houseprices.pipeline.definitions -j update   # download, check and clean
+uv run houseprices evaluate data/sales.parquet                             # train and score
 ```
 
-The official file is updated monthly, so your numbers may differ slightly. `uv run pytest` needs no download.
+[How the pipeline works](docs/pipeline.md). The official file is updated monthly, so your numbers may differ slightly. `uv run pytest` needs no download.
 
 Data sources and credits: [docs/data.md](docs/data.md). Estimates are not valuations or advice.
