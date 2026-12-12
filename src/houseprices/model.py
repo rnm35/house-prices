@@ -128,6 +128,18 @@ class RangeSetter:
             if m.sum() >= MIN_FOR_OWN_STRETCH:
                 self.stretches[g] = stretch(low[m], high[m], actual[m])
 
+    def to_dict(self) -> dict[str, Any]:
+        named = {f"{kind}|{int(before)}": v for (kind, before), v in self.stretches.items()}
+        return {"usual": self.usual, "by_type_and_sold_before": named}
+
+    @classmethod
+    def from_dict(cls, saved: dict[str, Any]) -> "RangeSetter":
+        stretches = {}
+        for name, v in saved["by_type_and_sold_before"].items():
+            kind, before = name.split("|")
+            stretches[(kind, before == "1")] = v
+        return cls(stretches, saved["usual"])
+
     def apply(
         self, d: pl.DataFrame, low: Array, mid: Array, high: Array
     ) -> tuple[Array, Array, Array]:

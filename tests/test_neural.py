@@ -1,12 +1,17 @@
 """The Keras model, kept tiny so it trains in seconds."""
 
+import json
+from pathlib import Path
+
 import numpy as np
 import polars as pl
 import pytest
 
+from houseprices.bundle import PARITY, OnnxModel, save
 from houseprices.evaluate import DEVELOPMENT, dataset, score
 from houseprices.model import simple_guess
 from houseprices.neural import SETTINGS, NeuralModel
+from houseprices.tracking import record
 
 TINY = SETTINGS | {"layers": (32,), "batch": 64, "rate": 3e-3, "max_epochs": 15}
 
@@ -57,3 +62,31 @@ def test_an_estimate_cannot_see_the_real_price(
     changed = test.with_columns(pl.col("y") + 5, pl.col("price") * 100)
     for before, after in zip(model.predict(test), model.predict(changed), strict=True):
         assert np.allclose(before, after)
+
+
+def test_the_onnx_copy_gives_the_same_answers(
+    model: NeuralModel, data: dict[str, pl.DataFrame], tmp_path: Path
+) -> None:
+    test = data["test"]
+    difference = save(model, tmp_path, test, {"note": "test"})
+    assert difference < 1e-4
+    for keras_part, onnx_part in zip(
+        model.predict(test), OnnxModel(tmp_path).predict(test), strict=True
+    ):
+        assert np.allclose(keras_part, onnx_part, atol=1e-4)
+    examples = json.loads((tmp_path / PARITY).read_text())
+    assert len(examples["homes"]) == len(examples["mid"]) == min(test.height, 500)
+
+
+def test_a_run_is_recorded(tmp_path: Path) -> None:
+    import mlflow
+
+    results = {"all homes": {"typical_miss": 0.09}, "county: A, B": {"typical_miss": 0.1}}
+    (tmp_path / "notes.txt").write_text("hello")
+    run_id = record(
+        "test", {"layers": (8,)}, results, [tmp_path / "notes.txt"], str(tmp_path / "runs")
+    )
+    run = mlflow.get_run(run_id)
+    assert run.data.metrics == {"all_homes.typical_miss": 0.09, "county_A_B.typical_miss": 0.1}
+    assert run.data.params == {"layers": "(8,)"}
+    assert [a.path for a in mlflow.MlflowClient().list_artifacts(run_id)] == ["notes.txt"]

@@ -24,6 +24,55 @@ SETTINGS: dict[str, Any] = {
 
 
 @dataclass
+class Preparation:
+    """Turns sales into the network's inputs. Saved with the model for other code to use."""
+
+    features: list[str]
+    middle: list[float]
+    spread: list[float]
+    sometimes_missing: list[bool]
+    areas: dict[str, list[str]]  # names in code order; code 0 means not seen often enough
+    scale: float  # the network predicts the gap from the simple guess, divided by this
+
+    @classmethod
+    def learn(cls, d: pl.DataFrame, features: list[str], areas: list[str]) -> "Preparation":
+        x = numbers(d, features)
+        spread = np.nanstd(x, 0)
+        spread[spread == 0] = 1
+        known = {}
+        for area in areas:
+            common = d.group_by(area).len().filter(pl.col("len") >= MIN_SALES_IN_AREA)
+            known[area] = common[area].drop_nulls().sort().to_list()
+        gap = d["y"].to_numpy() - simple_guess(d)
+        return cls(
+            features, np.nanmean(x, 0).tolist(), spread.tolist(), np.isnan(x).any(0).tolist(),
+            known, float(np.median(np.abs(gap))) or 1.0,
+        )  # fmt: skip
+
+    def inputs(self, d: pl.DataFrame) -> dict[str, Any]:
+        x = numbers(d, self.features)
+        missing = np.isnan(x[:, np.array(self.sometimes_missing)])
+        x = (x - np.array(self.middle)) / np.array(self.spread)
+        x = np.nan_to_num(np.clip(x, -6, 6))
+        inputs: dict[str, Any] = {"numbers": np.hstack([x, missing]).astype("float32")}
+        for area, names in self.areas.items():
+            codes = pl.DataFrame({area: names, "_code": range(1, len(names) + 1)})
+            coded = d.select(area).join(codes, on=area, how="left", maintain_order="left")
+            inputs[area] = coded["_code"].fill_null(0).to_numpy().astype("int32")
+        return inputs
+
+    def width(self) -> int:
+        return len(self.features) + sum(self.sometimes_missing)
+
+
+def numbers(d: pl.DataFrame, features: list[str]) -> Array:
+    x = matrix(d, features)
+    squash = [f.endswith(COUNTS) for f in features]
+    x[:, squash] = np.log1p(np.maximum(x[:, squash], 0))
+    return x
+
+
+@dataclass
 class NeuralModel:
     settings: dict[str, Any] = field(default_factory=lambda: dict(SETTINGS))
     features: list[str] = field(default_factory=lambda: list(FEATURES))
@@ -36,10 +85,9 @@ class NeuralModel:
         newest = learn["month"].max()
         assert isinstance(newest, int)
         is_new = (learn["month"] >= newest - 1).to_numpy()
-        self._prepare(learn)
-        x, y = self._inputs(learn), learn["y"].to_numpy() - simple_guess(learn)
-        self.scale = float(np.median(np.abs(y))) or 1.0
-        y = (y / self.scale).astype("float32")
+        self.prep = Preparation.learn(learn, self.features, list(self.settings["areas"]))
+        x = self.prep.inputs(learn)
+        y = ((learn["y"].to_numpy() - simple_guess(learn)) / self.prep.scale).astype("float32")
 
         import keras
 
@@ -63,36 +111,8 @@ class NeuralModel:
         return self.ranges.apply(d, *self._raw(d))
 
     def _raw(self, d: pl.DataFrame) -> tuple[Array, Array, Array]:
-        out = self.net.predict(self._inputs(d), batch_size=16384, verbose=0)
-        low, mid, high = (out.astype(float) * self.scale + simple_guess(d)[:, None]).T
-        return low, mid, high
-
-    def _numbers(self, d: pl.DataFrame) -> Array:
-        x = matrix(d, self.features)
-        squash = [f.endswith(COUNTS) for f in self.features]
-        x[:, squash] = np.log1p(np.maximum(x[:, squash], 0))
-        return x
-
-    def _prepare(self, learn: pl.DataFrame) -> None:
-        x = self._numbers(learn)
-        self.middle, self.spread = np.nanmean(x, 0), np.nanstd(x, 0)
-        self.spread[self.spread == 0] = 1
-        self.sometimes_missing = np.isnan(x).any(0)
-        self.known: dict[str, pl.DataFrame] = {}
-        for area in self.settings["areas"]:
-            common = learn.group_by(area).len().filter(pl.col("len") >= MIN_SALES_IN_AREA)
-            names = common.select(area).drop_nulls().sort(area)
-            self.known[area] = names.with_row_index("_code", offset=1)  # 0 means unknown
-
-    def _inputs(self, d: pl.DataFrame) -> dict[str, Any]:
-        x = self._numbers(d)
-        missing = np.isnan(x[:, self.sometimes_missing])
-        x = np.nan_to_num(np.clip((x - self.middle) / self.spread, -6, 6))
-        inputs: dict[str, Any] = {"numbers": np.hstack([x, missing]).astype("float32")}
-        for area, known in self.known.items():
-            coded = d.select(area).join(known, on=area, how="left", maintain_order="left")
-            inputs[area] = coded["_code"].fill_null(0).to_numpy().astype("int32")
-        return inputs
+        out = self.net.predict(self.prep.inputs(d), batch_size=16384, verbose=0)
+        return from_network(out, d, self.prep.scale)
 
     def _build(self) -> Any:
         import keras
@@ -100,20 +120,19 @@ class NeuralModel:
 
         keras.utils.set_random_seed(self.seed)
         s = self.settings
-        numbers = keras.Input(
-            (len(self.features) + int(self.sometimes_missing.sum()),), name="numbers"
-        )
-        inputs, parts = {"numbers": numbers}, [numbers]
-        for area, known in self.known.items():
+        given = keras.Input((self.prep.width(),), name="numbers")
+        inputs, parts = {"numbers": given}, [given]
+        for area, names in self.prep.areas.items():
             inputs[area] = keras.Input((), dtype="int32", name=area)
             describe = layers.Embedding(
-                known.height + 1, AREAS[area], name=f"about_{area}",
+                len(names) + 1, AREAS[area], name=f"about_{area}",
                 embeddings_regularizer=keras.regularizers.L2(s["area_penalty"]),
             )  # fmt: skip
             parts.append(describe(inputs[area]))
-        x = layers.Concatenate()(parts) if len(parts) > 1 else numbers
+        x = layers.Concatenate()(parts) if len(parts) > 1 else given
         for size in s["layers"]:
-            x = layers.Dense(size, activation="gelu")(x)
+            # The tanh form of GELU, because ONNX can't export the exact one.
+            x = layers.Dense(size, activation=lambda v: keras.activations.gelu(v, True))(x)
             if s["dropout"]:
                 x = layers.Dropout(s["dropout"])(x)
         # The low and high ends are built as gaps from the middle, so they can't cross it.
@@ -133,3 +152,9 @@ class NeuralModel:
         net = keras.Model(inputs, out)
         net.compile(keras.optimizers.Adam(s["rate"]), loss=loss)
         return net
+
+
+def from_network(out: Any, d: pl.DataFrame, scale: float) -> tuple[Array, Array, Array]:
+    """The network's three outputs as low, middle and high log prices."""
+    low, mid, high = (np.asarray(out, dtype=float) * scale + simple_guess(d)[:, None]).T
+    return low, mid, high

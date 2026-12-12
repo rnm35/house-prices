@@ -14,7 +14,7 @@ Early development: there is no website yet.
 with no earlier sale, which are harder to estimate.
 
 A Keras neural network makes the estimates; it beat scikit-learn's gradient-boosted trees
-([comparison](docs/evaluation.md#scikit-learn-or-keras)). These are development results. A separate final test is [planned and locked](docs/evaluation.md).
+([comparison](docs/evaluation.md#scikit-learn-or-keras)). How it works and where it does worse: [model card](docs/model-card.md). These are development results. A separate final test is [planned and locked](docs/evaluation.md).
 
 ## Run it
 
@@ -22,7 +22,9 @@ Needs [uv](https://docs.astral.sh/uv/) and about 15 GB of disk space.
 
 ```
 uv run dagster job execute -m houseprices.pipeline.definitions -j update   # download, check and clean
-uv run houseprices evaluate data/sales.parquet data/postcodes.parquet   # train and score
+uv run houseprices evaluate data/sales.parquet data/postcodes.parquet --track   # train and score
+uv run houseprices export data/sales.parquet data/postcodes.parquet model     # save as ONNX
+uv run --group viewer mlflow ui --backend-store-uri sqlite:///mlruns/runs.db   # see past runs
 ```
 
 [How the pipeline works](docs/pipeline.md). The official file is updated monthly, so your numbers may differ slightly. `uv run pytest` needs no download.
