@@ -33,6 +33,9 @@ pipeline = [
     "dbt-duckdb>=1.7.5",
     "duckdb>=2.0.1",
 ]
+serve = [
+    "psycopg[binary]>=3.2",
+]
 viewer = [
     "mlflow>=3.18.1",
 ]
@@ -45,7 +48,7 @@ build-backend = "hatchling.build"
 packages = ["src/houseprices"]
 
 [tool.uv]
-default-groups = ["dev", "neural", "pipeline"]
+default-groups = ["dev", "neural", "pipeline", "serve"]
 link-mode = "copy"
 
 [tool.ruff]

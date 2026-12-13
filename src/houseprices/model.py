@@ -47,10 +47,19 @@ PRICES = {f"{p}_y" for p, _, _ in PLACES} | {
 }  # fmt: skip
 
 
-def place_averages(learn: pl.DataFrame, apply: pl.DataFrame) -> pl.DataFrame:
-    """Average log price around each home, starting nationally and narrowing to its postcode."""
+def place_averages(
+    learn: pl.DataFrame, apply: pl.DataFrame, national: pl.DataFrame | None = None
+) -> pl.DataFrame:
+    """Average log price around each home, starting nationally and narrowing to its postcode.
+
+    `national` (log price `y` and `kind` of every training sale) lets `learn` be one region only:
+    the first, national, level then comes from it, so the answers are unchanged.
+    """
     c = pl.col
-    start = pl.lit(float(learn["y"].to_numpy().mean())).alias("_y")
+    base = learn
+    if national is not None:  # match how `kind` is stored, as text or categories
+        base = national.with_columns(c("kind").cast(learn.schema["kind"]))
+    start = pl.lit(float(base["y"].to_numpy().mean())).alias("_y")
     learn, apply = (
         d.with_columns(start, c("street").fill_null("?").alias("street")) for d in (learn, apply)
     )
@@ -65,8 +74,9 @@ def place_averages(learn: pl.DataFrame, apply: pl.DataFrame) -> pl.DataFrame:
             .drop("_shift")
         )
 
-    for place, keys, pull in PLACES:
-        group = learn.group_by(keys).agg(
+    for level, (place, keys, pull) in enumerate(PLACES):
+        source = base.with_columns(start) if level == 0 and national is not None else learn
+        group = source.group_by(keys).agg(
             ((c("y") - c("_y")).sum() / (pl.len() + pull)).alias("_shift"),
             pl.len().alias(f"{place}_n"),
         )

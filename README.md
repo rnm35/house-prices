@@ -27,8 +27,35 @@ uv run houseprices export data/sales.parquet data/postcodes.parquet model     # 
 uv run --group viewer mlflow ui --backend-store-uri sqlite:///mlruns/runs.db   # see past runs
 ```
 
-The C# service in `api/` runs the exported model and is tested to give the same answers as Python:
-`dotnet test api/HousePrices.slnx`.
+### The API
+
+A C# (ASP.NET Core) service in `api/` answers from PostgreSQL with PostGIS, using the exported model.
+It gives the same estimates as Python: tests check this on made-up homes, on the real model's examples
+and, locally, on 300 homes read back from the database.
+
+| Endpoint | Gives |
+|---|---|
+| `GET /api/addresses?q=dl14 0ja` | Homes at a postcode, or matching a number and street, even misspelt |
+| `GET /api/homes/{id}` | The estimate and range, and why: the last sale, local prices since, then the model's adjustment |
+| `GET /api/homes/{id}/similar-sales` | Sales of the same type of home in the last two years, closest first (within 2 km) |
+| `GET /api/about` | The date the estimates are for, and what the model was trained on |
+
+For example, a detached home in DL14 that sold for £180,000 in 2017: local prices are up 40% since,
+and the model adds 4%, giving £261,000 (range £212,000 to £336,000).
+
+To run it, set the usual `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD` and `PGDATABASE` (a `.env` file
+works with `uv run --env-file .env`), then:
+
+```
+uv run --env-file .env houseprices load-homes data/sales.parquet data/postcodes.parquet --county "COUNTY DURHAM"
+uv run --env-file .env houseprices check-loaded     # Python's estimates, for the API's tests
+dotnet test api/HousePrices.slnx
+dotnet run --project api/HousePrices.Api
+```
+
+Loading one county reads only the sales near it (about 3 GB of memory, not 7 GB) and gives the same
+facts as using the whole country, which a test checks. Homes are matched by their postcode's latest
+county, since County Durham was called Durham before 2009.
 
 [How the pipeline works](docs/pipeline.md). The official file is updated monthly, so your numbers may differ slightly. `uv run pytest` needs no download.
 

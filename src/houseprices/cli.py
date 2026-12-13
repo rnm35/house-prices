@@ -37,6 +37,36 @@ def export(sales: pl.DataFrame, period: str, folder: Path, track: bool) -> None:
         record(f"export {period}", params, results, [folder])
 
 
+def load_homes(sales: Path, postcodes: Path, period: str, counties: list[str] | None) -> None:
+    """Uses PG* settings: `uv run --env-file .env houseprices load-homes ...`
+
+    With counties, reads only the sales needed for them, which keeps memory use low.
+    """
+    from .serving import (
+        as_of,
+        homes_as_of,
+        load,
+        national_learn,
+        read_region,
+        recent_sales,
+        region_areas,
+        slim,
+    )
+
+    split, places = DEVELOPMENT[period], pl.read_parquet(postcodes)
+    if counties:
+        areas = region_areas(sales, places, counties)
+        print(f"Reading postcode areas {', '.join(areas)}")
+        region, national = read_region(sales, places, areas), national_learn(sales, split)
+    else:
+        region, national = slim(add_location(add_keys(pl.read_parquet(sales)), places)), None
+    homes = homes_as_of(region, split, counties, national)
+    recent = recent_sales(region, split, counties)
+    about = {"as_of": as_of(split)[1], "trained_on": vars(split), "counties": counties or "all"}
+    load(homes, recent, about)
+    print(f"Loaded {homes.height:,} homes and {recent.height:,} sales, as of {about['as_of']}.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="houseprices")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -55,10 +85,28 @@ def main() -> None:
     x.add_argument("folder", type=Path)
     x.add_argument("--period", choices=list(DEVELOPMENT), default="Jul-Aug 2026")
     x.add_argument("--track", action="store_true", help="record the run in MLflow")
+    h = commands.add_parser("load-homes", help="load homes and recent sales into PostgreSQL")
+    h.add_argument("sales", type=Path)
+    h.add_argument("postcodes", type=Path)
+    h.add_argument("--period", choices=list(DEVELOPMENT), default="Jul-Aug 2026")
+    h.add_argument("--county", action="append", help="only these counties (repeatable)")
+    k = commands.add_parser("check-loaded", help="Python's estimates for some loaded homes")
+    k.add_argument("--model", type=Path, default=Path("model"))
+    k.add_argument("--out", type=Path, default=Path("model/loaded_check.json"))
+    k.add_argument("--count", type=int, default=300)
     args = parser.parse_args()
 
     if args.command == "prepare":
         prepare(args.source, args.target)
+        return
+    if args.command == "check-loaded":
+        from .serving import check_loaded
+
+        check_loaded(args.model, args.out, args.count)
+        print(f"Wrote Python's estimates for {args.count} loaded homes to {args.out}.")
+        return
+    if args.command == "load-homes":
+        load_homes(args.sales, args.postcodes, args.period, args.county)
         return
     sales = add_location(add_keys(pl.read_parquet(args.sales)), pl.read_parquet(args.postcodes))
     if args.command == "export":

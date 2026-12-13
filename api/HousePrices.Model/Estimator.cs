@@ -72,7 +72,7 @@ public sealed class Estimator : IDisposable
         [.. PredictLog(homes).Select(p => Estimate.FromLog(p.Low, p.Mid, p.High))];
 
     /// <summary>The home's last price brought up to date or, failing that, the local average.</summary>
-    private double SimpleGuess(Home home) =>
+    public double SimpleGuess(Home home) =>
         _bundle.SimpleGuess.Select(home.Get).FirstOrDefault(v => !double.IsNaN(v), double.NaN);
 
     /// <summary>One home's inputs before standardising: Python's <c>matrix</c> and <c>numbers</c>.</summary>

@@ -51,13 +51,7 @@ def dataset(sales: pl.DataFrame, split: Split) -> dict[str, pl.DataFrame]:
     """Existing homes sold in each period, with everything known about them beforehand."""
     a, b, c, d = (month_index(m) for m in vars(split).values())
     homes = sales.filter((pl.col("new") == "N") & pl.col("month").is_between(a, d))
-    homes = add_history(homes, sales, trained_to=b - 1)
-    # The last whole quarter known to the very first training sale.
-    neighbours_to = (a - REGISTRATION_LAG + 1) // 3 * 3 - 1
-    homes = add_neighbours(homes, sales, neighbours_to)
-    homes = add_trends(homes, sales)
-    pool = nearby_pool(sales, since=a - REGISTRATION_LAG - NEARBY_MONTHS + 1)
-    homes = add_nearby(homes, pool, price_levels(sales))
+    homes = add_features(homes, sales, split)
     learn, adjust, test = (
         homes.filter(pl.col("month").is_between(x, y - 1)) for x, y in ((a, b), (b, c), (c, d + 1))
     )
@@ -74,6 +68,21 @@ class Model(Protocol):
     def fit(self, learn: pl.DataFrame, adjust: pl.DataFrame) -> Any: ...
 
     def predict(self, d: pl.DataFrame) -> tuple[Any, Any, Any]: ...
+
+
+def add_features(homes: pl.DataFrame, sales: pl.DataFrame, split: Split) -> pl.DataFrame:
+    """Everything known about each home before its sale, as the model trained on `split` sees it.
+
+    Place averages are added separately, as they depend on which sales the model learns from.
+    """
+    a, b = month_index(split.learn_from), month_index(split.adjust_from)
+    homes = add_history(homes, sales, trained_to=b - 1)
+    # The last whole quarter known to the very first training sale.
+    neighbours_to = (a - REGISTRATION_LAG + 1) // 3 * 3 - 1
+    homes = add_neighbours(homes, sales, neighbours_to)
+    homes = add_trends(homes, sales)
+    pool = nearby_pool(sales, since=a - REGISTRATION_LAG - NEARBY_MONTHS + 1)
+    return add_nearby(homes, pool, price_levels(sales))
 
 
 def score(test: pl.DataFrame, low: Any, mid: Any, high: Any) -> dict[str, float]:
