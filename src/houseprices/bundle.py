@@ -12,7 +12,7 @@ import numpy as np
 import polars as pl
 
 from .model import HOME_TYPES, PRICES, QUANTILES, Array, RangeSetter
-from .neural import NeuralModel, Preparation, from_network
+from .neural import CLIP, COUNTS, NeuralModel, Preparation, from_network
 
 NETWORK, SETTINGS, PARITY = "model.onnx", "model.json", "parity.json"
 PARITY_ROWS = 500
@@ -31,6 +31,9 @@ def save(model: NeuralModel, folder: Path, sample: pl.DataFrame, about: dict[str
         "home_types": HOME_TYPES,
         "relative_to_simple_guess": sorted(PRICES),
         "simple_guess": ["updated_last", "postcode_kind_y"],
+        # How inputs are prepared, for code in other languages: see `Preparation.inputs`.
+        "squashed": [f for f in model.features if f.endswith(COUNTS)],
+        "clip": CLIP,
     }
     (folder / SETTINGS).write_text(json.dumps(settings, indent=1) + "\n", encoding="utf-8")
 

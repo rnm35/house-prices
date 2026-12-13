@@ -41,10 +41,14 @@ def made_up_sales(homes: int = 1200, seed: int = 1) -> pl.DataFrame:
     return pl.DataFrame(rows)
 
 
-@pytest.fixture(scope="session")
-def sales() -> pl.DataFrame:
-    sales = add_keys(made_up_sales())
+def add_locations(sales: pl.DataFrame) -> pl.DataFrame:
+    """Made-up positions, worked out from the digits in each postcode."""
     number = pl.col("postcode").str.extract_all(r"\d").list.eval(pl.element().cast(pl.Float64))
     return sales.with_columns(
         (number.list.get(0) * 10_000).alias("east"), (number.list.get(1) * 500).alias("north")
     )
+
+
+@pytest.fixture(scope="session")
+def sales() -> pl.DataFrame:
+    return add_locations(add_keys(made_up_sales()))

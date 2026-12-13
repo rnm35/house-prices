@@ -27,6 +27,9 @@ uv run houseprices export data/sales.parquet data/postcodes.parquet model     # 
 uv run --group viewer mlflow ui --backend-store-uri sqlite:///mlruns/runs.db   # see past runs
 ```
 
+The C# service in `api/` runs the exported model and is tested to give the same answers as Python:
+`dotnet test api/HousePrices.slnx`.
+
 [How the pipeline works](docs/pipeline.md). The official file is updated monthly, so your numbers may differ slightly. `uv run pytest` needs no download.
 
 Data sources and credits: [docs/data.md](docs/data.md). Estimates are not valuations or advice.

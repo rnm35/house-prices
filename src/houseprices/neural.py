@@ -17,6 +17,7 @@ os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 AREAS = {"district": 8, "outward": 8, "sector": 8}  # name: numbers used to describe each area
 MIN_SALES_IN_AREA = 20
 COUNTS = ("_n", "_sales", "near_km", "years_since")  # squashed, as a few are huge
+CLIP = 6  # standardised inputs are limited to this many spreads from the middle
 SETTINGS: dict[str, Any] = {
     "layers": (512, 256, 128), "dropout": 0.0, "batch": 2048, "rate": 3e-4, "max_epochs": 40,
     "patience": 3, "area_penalty": 1e-3, "areas": tuple(AREAS),
@@ -53,7 +54,7 @@ class Preparation:
         x = numbers(d, self.features)
         missing = np.isnan(x[:, np.array(self.sometimes_missing)])
         x = (x - np.array(self.middle)) / np.array(self.spread)
-        x = np.nan_to_num(np.clip(x, -6, 6))
+        x = np.nan_to_num(np.clip(x, -CLIP, CLIP))
         inputs: dict[str, Any] = {"numbers": np.hstack([x, missing]).astype("float32")}
         for area, names in self.areas.items():
             codes = pl.DataFrame({area: names, "_code": range(1, len(names) + 1)})

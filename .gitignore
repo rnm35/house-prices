@@ -11,3 +11,5 @@ warehouse/.user.yml
 logs/
 /mlruns/
 /model/
+api/**/bin/
+api/**/obj/
