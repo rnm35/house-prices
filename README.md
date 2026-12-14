@@ -66,8 +66,11 @@ finished batch when run again.
 
 **Search across 16 million homes:** matching typed text against every address took up to 30 seconds
 for a common street name. The load also builds a table of the 0.8 million streets, each with its
-town and postcode district, so a search looks through streets first and then only their homes:
-0.01 to 2 seconds, still finding misspelt streets. It tries the first one to three words as the
+town and postcode district. The API holds the streets in memory and matches them by shared letter
+triples, as PostgreSQL's pg_trgm does, so misspelt streets still match. The smallest Cloud SQL
+machine was too slow to do that matching itself. The database then only looks up the homes on the
+closest few streets, through an index that holds their addresses, so the homes themselves aren't
+read. A search takes 0.02 to 0.4 seconds. It tries the first one to three words as the
 house ("24", "ROSE COTTAGE", "FLAT 2"), and ranks a house number above a flat number. The model's
 inputs are stored as 32-bit numbers, as the model uses them, which keeps the homes table smaller.
 

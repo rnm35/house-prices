@@ -6,8 +6,10 @@ using Npgsql;
 namespace HousePrices.Api;
 
 /// <summary>Reads the tables <c>houseprices load-homes</c> writes.</summary>
-public sealed class PostgresHomeStore(NpgsqlDataSource db) : IHomeStore
+public sealed class PostgresHomeStore(NpgsqlDataSource db, Streets streets) : IHomeStore
 {
+    /// <summary>The closest streets looked through for each reading of a search.</summary>
+    public const int StreetsTried = 30;
     public const int NearbyMetres = 2_000;
     private const string Point = "ST_SetSRID(ST_MakePoint(@east, @north), 27700)";
     // Positions are stored on the British National Grid; maps want latitude and longitude.
@@ -16,23 +18,14 @@ public sealed class PostgresHomeStore(NpgsqlDataSource db) : IHomeStore
     public async Task<IReadOnlyList<Address>> Search(string query, int limit, CancellationToken cancel)
     {
         // A postcode lists its homes in street order. Anything else is a house and a street, and
-        // perhaps a town, matched loosely: the streets are searched first, as there are far fewer
-        // of them, then their homes. "24 dene terace" still finds 24 DENE TERRACE.
+        // perhaps a town, matched loosely against the streets held in memory; only the homes on
+        // the closest of them are looked up. "24 dene terace" still finds 24 DENE TERRACE.
         var postcode = Addresses.AsPostcode(query);
         await using var cmd = postcode is null
             ? db.CreateCommand("""
-                with tries as (select * from unnest(@houses, @rests) as t(house, rest)),
-                matched as (
-                    -- Close within the street and town, and close as a whole: "CHURCH ROAD" over
-                    -- "NEW CHURCH ROAD", and "DENE TERRACE DURHAM" over "DURHAM TERRACE".
-                    select t.house, s.street, s.outward, s.homes, s.score
-                    from tries t cross join lateral (
-                        select street, outward, homes,
-                               word_similarity(t.rest, words) + similarity(t.rest, words) as score
-                        from streets
-                        where t.rest <% words
-                        order by score desc, homes desc
-                        limit 30) s),
+                with matched as (
+                    select * from unnest(@houses, @streets, @outwards, @scores, @homes)
+                        as m(house, street, outward, score, homes)),
                 found as (
                     -- The house as its number or name first, then as a flat in a building.
                     select distinct on (h.id) h.id, h.saon, h.paon, h.street, h.postcode, h.type, h.outward,
@@ -54,9 +47,18 @@ public sealed class PostgresHomeStore(NpgsqlDataSource db) : IHomeStore
                 order by street, nullif(substring(paon from '^[0-9]+'), '')::int nulls last, paon, saon
                 limit @limit
                 """);
-        var tries = Addresses.HouseAndStreet(query);
-        cmd.Parameters.AddWithValue("houses", tries.Select(t => t.House).ToArray());
-        cmd.Parameters.AddWithValue("rests", tries.Select(t => t.Street).ToArray());
+        var matched = new List<(string House, StreetMatch Match)>();
+        if (postcode is null)
+        {
+            var index = await streets.Index().WaitAsync(cancel);
+            foreach (var (house, rest) in Addresses.HouseAndStreet(query))
+                matched.AddRange(index.Find(rest, StreetsTried).Select(m => (house, m)));
+        }
+        cmd.Parameters.AddWithValue("houses", matched.Select(m => m.House).ToArray());
+        cmd.Parameters.AddWithValue("streets", matched.Select(m => m.Match.Street.Name).ToArray());
+        cmd.Parameters.AddWithValue("outwards", matched.Select(m => m.Match.Street.Outward).ToArray());
+        cmd.Parameters.AddWithValue("scores", matched.Select(m => m.Match.Score).ToArray());
+        cmd.Parameters.AddWithValue("homes", matched.Select(m => m.Match.Street.Homes).ToArray());
         cmd.Parameters.AddWithValue("postcode", postcode?.Replace(" ", "") ?? "");
         cmd.Parameters.AddWithValue("limit", limit);
         var found = new List<Address>();

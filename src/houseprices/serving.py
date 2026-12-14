@@ -338,8 +338,6 @@ def _prepare(db: Any) -> None:
     db.commit()
     cur.execute("""
         create index if not exists homes_next_postcode on homes_next (replace(postcode, ' ', ''));
-        create index if not exists homes_next_words on homes_next
-            using gin ((coalesce(paon, '') || ' ' || coalesce(street, '')) gin_trgm_ops);
         create index if not exists recent_sales_next_place on recent_sales_next using gist (place);
         create index if not exists recent_sales_next_type on recent_sales_next (type, date);
         drop table if exists load_done;

@@ -11,7 +11,9 @@ builder.Services.AddSingleton(_ => new Estimator(Path.GetFullPath(
 builder.Services.AddSingleton(_ => NpgsqlDataSource.Create(
     builder.Configuration.GetConnectionString("Homes") is { Length: > 0 } text
         ? text : PostgresHomeStore.FromSettings(Environment.GetEnvironmentVariable)));
-builder.Services.AddSingleton<IHomeStore>(s => new PostgresHomeStore(s.GetRequiredService<NpgsqlDataSource>()));
+builder.Services.AddSingleton(s => new Streets(s.GetRequiredService<NpgsqlDataSource>()));
+builder.Services.AddSingleton<IHomeStore>(s =>
+    new PostgresHomeStore(s.GetRequiredService<NpgsqlDataSource>(), s.GetRequiredService<Streets>()));
 builder.Services.AddSingleton<IVisits>(s => new PostgresVisits(s.GetRequiredService<NpgsqlDataSource>()));
 
 // Map tiles: the key comes from OsMaps:Key (or the OsMaps__Key environment setting).
@@ -19,6 +21,13 @@ builder.Services.AddMemoryCache(o => o.SizeLimit = 200_000_000);  // bytes of ti
 builder.Services.AddHttpClient<MapTiles>(c => c.Timeout = TimeSpan.FromSeconds(10));
 
 var app = builder.Build();
+// Read the streets for address searches as soon as the app starts, not on the first search.
+// Not where the test fake stands in for the database.
+app.Lifetime.ApplicationStarted.Register(() =>
+{
+    if (app.Services.GetRequiredService<IHomeStore>() is PostgresHomeStore)
+        _ = app.Services.GetRequiredService<Streets>().Index();
+});
 
 // No cookies, no third parties: the page may only load what this service sends.
 app.Use(async (context, next) =>
