@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from 'react'
-import { type HomeAnswer, NotFound, type Sale, getHome, getSimilarSales } from './api'
+import { type HomeAnswer, type MapInfo, NotFound, type Sale, getHome, getMap, getSimilarSales } from './api'
+import { SalesMap } from './SalesMap'
 import {
   askingVerdict,
   change,
@@ -14,7 +15,10 @@ import {
 } from './format'
 
 type State =
-  { kind: 'loading' } | { kind: 'missing' } | { kind: 'failed' } | { kind: 'ready'; home: HomeAnswer; sales: Sale[] }
+  | { kind: 'loading' }
+  | { kind: 'missing' }
+  | { kind: 'failed' }
+  | { kind: 'ready'; home: HomeAnswer; sales: Sale[]; map: MapInfo | null }
 
 /** One home: the estimate and range, why, an asking-price check and similar sales nearby. */
 export function HomeView({ id }: { id: number }) {
@@ -23,8 +27,8 @@ export function HomeView({ id }: { id: number }) {
   useEffect(() => {
     // A new home remounts this view (see App), so it always starts out loading.
     const cancel = new AbortController()
-    Promise.all([getHome(id, cancel.signal), getSimilarSales(id, cancel.signal)])
-      .then(([home, sales]) => setState({ kind: 'ready', home, sales }))
+    Promise.all([getHome(id, cancel.signal), getSimilarSales(id, cancel.signal), getMap(cancel.signal)])
+      .then(([home, sales, map]) => setState({ kind: 'ready', home, sales, map }))
       .catch((error: unknown) => {
         if (!cancel.signal.aborted) setState({ kind: error instanceof NotFound ? 'missing' : 'failed' })
       })
@@ -35,7 +39,7 @@ export function HomeView({ id }: { id: number }) {
   if (state.kind === 'missing') return <p role="alert">We don't have that home. Try searching again.</p>
   if (state.kind === 'failed') return <p role="alert">Something went wrong. Please try again.</p>
 
-  const { home, sales } = state
+  const { home, sales, map } = state
   return (
     <article className="home" aria-labelledby="home-title">
       <h2 id="home-title" tabIndex={-1}>
@@ -47,6 +51,7 @@ export function HomeView({ id }: { id: number }) {
       <EstimateCard home={home} />
       <Why home={home} />
       <AskingCheck home={home} />
+      {map && <SalesMap home={home} sales={sales} map={map} />}
       <SimilarSales sales={sales} />
     </article>
   )

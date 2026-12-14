@@ -6,14 +6,18 @@ namespace HousePrices.Api;
 /// <summary>A home found by an address search.</summary>
 public sealed record Address(long Id, string Text, string Postcode, string Type);
 
+/// <summary>Latitude and longitude, for the map.</summary>
+public sealed record Position(double Lat, double Lon);
+
 /// <summary>A loaded home: its address, where it is, and the facts the model needs.</summary>
 public sealed record StoredHome(
     long Id, string Address, string Postcode, string? Sector, DateOnly? LastDate,
-    double? East, double? North, Home Facts);
+    double? East, double? North, Home Facts, Position? Where = null);
 
 /// <summary>A sale from the last two years. Metres is the distance from the home, if known.</summary>
 public sealed record Sale(
-    int Price, DateOnly Date, string Address, string Postcode, string Type, double? Metres);
+    int Price, DateOnly Date, string Address, string Postcode, string Type, double? Metres,
+    Position? Where = null);
 
 /// <summary>Where homes and recent sales come from. PostgreSQL in use; a fake in tests.</summary>
 public interface IHomeStore

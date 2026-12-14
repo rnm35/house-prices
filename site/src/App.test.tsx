@@ -14,6 +14,7 @@ const home = (id: number, soldBefore = true): HomeAnswer => ({
   postcode: 'DL14 0JA',
   type: 'D',
   tenure: 'F',
+  where: { lat: 54.62, lon: -1.68 },
   estimate: { low: 212_348.6, middle: 261_016.8, high: 335_908.6 },
   why: soldBefore
     ? {
@@ -35,7 +36,15 @@ const home = (id: number, soldBefore = true): HomeAnswer => ({
 })
 
 const sales: Sale[] = [
-  { price: 240_000, date: '2026-03-13', address: '1 CHAPEL MEWS', postcode: 'DL14 0LD', type: 'D', metres: 59 },
+  {
+    price: 240_000,
+    date: '2026-03-13',
+    address: '1 CHAPEL MEWS',
+    postcode: 'DL14 0LD',
+    type: 'D',
+    metres: 59,
+    where: { lat: 54.6205, lon: -1.6805 },
+  },
 ]
 
 let asked: string[]
@@ -132,6 +141,35 @@ test('checks an asking price as it is typed', async () => {
   await user.clear(asking)
   await user.type(asking, 'lots')
   expect(screen.getByText('Enter a price such as 250000 or £250k.')).toBeInTheDocument()
+})
+
+test('with map tiles available, the home and similar sales are shown on a map', async () => {
+  fakeApi({
+    '/api/map': {
+      available: true,
+      tiles: '/api/tiles/{z}/{x}/{y}.png',
+      minZoom: 7,
+      maxZoom: 16,
+      attribution: 'Contains OS data © Crown copyright and database right 2026',
+    },
+    '/api/homes/7/similar-sales': sales,
+    '/api/homes/7': home(7),
+  })
+  window.history.replaceState(null, '', '/?home=7')
+  render(<App />)
+  const map = await screen.findByRole('region', { name: 'Map of this home and similar sales nearby' })
+  expect(map).toHaveTextContent('Contains OS data © Crown copyright')
+  expect(map.querySelectorAll('path.leaflet-interactive')).toHaveLength(2) // the home and one sale
+  const tiles = [...map.querySelectorAll('img.leaflet-tile')].map((img) => img.getAttribute('src'))
+  expect(tiles.length).toBeGreaterThan(0)
+  expect(tiles.every((src) => /^\/api\/tiles\/1[0-6]\/\d+\/\d+\.png$/.test(src ?? ''))).toBe(true)
+})
+
+test('without map tiles there is no map', async () => {
+  window.history.replaceState(null, '', '/?home=7')
+  render(<App />)
+  await screen.findByRole('region', { name: 'Why this price?' })
+  expect(screen.queryByRole('heading', { name: 'On the map' })).not.toBeInTheDocument()
 })
 
 test('an unknown home says so', async () => {

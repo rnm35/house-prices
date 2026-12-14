@@ -12,6 +12,10 @@ builder.Services.AddSingleton<IHomeStore>(_ => new PostgresHomeStore(NpgsqlDataS
     builder.Configuration.GetConnectionString("Homes") is { Length: > 0 } text
         ? text : PostgresHomeStore.FromSettings(Environment.GetEnvironmentVariable))));
 
+// Map tiles: the key comes from OsMaps:Key (or the OsMaps__Key environment setting).
+builder.Services.AddMemoryCache(o => o.SizeLimit = 200_000_000);  // bytes of tiles kept
+builder.Services.AddHttpClient<MapTiles>(c => c.Timeout = TimeSpan.FromSeconds(10));
+
 var app = builder.Build();
 
 // No cookies, no third parties: the page may only load what this service sends.
@@ -46,6 +50,7 @@ api.MapGet("/homes/{id:long}", async (long id, IHomeStore store, Estimator model
         home.Postcode,
         home.Facts.Type,
         home.Facts.Tenure,
+        home.Where,
         Estimate = Estimate.FromLog(low, mid, high),
         Why = Explanation.For(home, model.SimpleGuess(home.Facts), mid),
     });
@@ -56,6 +61,25 @@ api.MapGet("/homes/{id:long}/similar-sales",
         await store.Get(id, cancel) is { } home
             ? Results.Ok(await store.SimilarNearby(home, Math.Clamp(limit ?? 10, 1, 50), cancel))
             : Results.NotFound());
+
+api.MapGet("/map", (MapTiles tiles) => Results.Ok(new
+{
+    tiles.Available,
+    Tiles = "/api/tiles/{z}/{x}/{y}.png",
+    MapTiles.MinZoom,
+    MapTiles.MaxZoom,
+    MapTiles.Attribution,
+}));
+
+api.MapGet("/tiles/{z:int}/{x:int}/{y:int}.png",
+    async (int z, int x, int y, MapTiles tiles, HttpContext context, CancellationToken cancel) =>
+    {
+        if (!tiles.Available) return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
+        if (!MapTiles.Valid(z, x, y)) return Results.NotFound();
+        if (await tiles.Get(z, x, y, cancel) is not { } png) return Results.NotFound();
+        context.Response.Headers.CacheControl = $"public, max-age={(int)MapTiles.KeepFor.TotalSeconds}";
+        return Results.File(png, "image/png");
+    });
 
 api.MapGet("/about", async (IHomeStore store, CancellationToken cancel) => Results.Ok(await store.About(cancel)));
 

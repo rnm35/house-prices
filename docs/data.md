@@ -12,4 +12,9 @@ personal or non-commercial purposes, or to show residential price information.
 > copyright and database right 2026. Contains National Statistics data © Crown copyright and database
 > right 2026.
 
+**Ordnance Survey Maps API** (background map), OS OpenData layers only (zoom 7 to 16), Open Government
+Licence. Fetched by the API, so visitors' browsers never contact Ordnance Survey.
+
+> Contains OS data © Crown copyright and database right 2026.
+
 Raw data is never committed.

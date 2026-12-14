@@ -183,6 +183,32 @@ input {
   border-color: var(--warn);
 }
 
+.map {
+  height: 20rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  margin-bottom: 0.5rem;
+}
+
+.key {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  vertical-align: -0.1rem;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.home-dot {
+  background: var(--ink);
+}
+
+.sale-dot {
+  margin-left: 0.75rem;
+  background: var(--accent);
+}
+
 .table-scroll {
   overflow-x: auto;
 }

@@ -60,10 +60,16 @@ county, since County Durham was called Durham before 2009.
 ### The site
 
 A React and TypeScript site in `site/`: search by postcode or address, see the estimate, range and
-reasons, check an asking price against the range, and see similar sales nearby. It works by keyboard
+reasons, check an asking price against the range, and see similar sales nearby on a map and in a
+table. It works by keyboard
 and on phones, sets no cookies, and loads nothing from other sites. `npm run build` puts it in the
 API's `wwwroot`, so `dotnet run` serves both; `npm run dev` runs it on its own against the API.
 `npm test` runs its tests with no API needed.
+
+The map uses the Ordnance Survey Maps API (free OS OpenData, zoom 7 to 16 only). The API fetches the
+tiles and keeps copies for a week, so the key stays on the server and visitors' browsers never contact
+Ordnance Survey. Put a key from the [OS Data Hub](https://osdatahub.os.uk/) (free OpenData plan) in
+`.env` as `OsMaps__Key`; without one the site works as before, with no map.
 
 [How the pipeline works](docs/pipeline.md). The official file is updated monthly, so your numbers may differ slightly. `uv run pytest` needs no download.
 

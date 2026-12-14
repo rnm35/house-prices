@@ -24,14 +24,14 @@ public sealed class FakeHomeStore(IReadOnlyList<Home> examples) : IHomeStore
 
     public static readonly Sale[] Sales =
     [
-        new(150_000, new DateOnly(2026, 7, 1), "1 HIGH STREET", "ZZ1 1AA", "T", 120),
-        new(160_000, new DateOnly(2026, 6, 1), "3 HIGH STREET", "ZZ1 1AA", "T", 340),
+        new(150_000, new DateOnly(2026, 7, 1), "1 HIGH STREET", "ZZ1 1AA", "T", 120, new(54.62, -1.68)),
+        new(160_000, new DateOnly(2026, 6, 1), "3 HIGH STREET", "ZZ1 1AA", "T", 340, new(54.621, -1.681)),
     ];
 
     public StoredHome Home(long id) => new(
         id, $"{id} STREET {id % 6}", "ZZ1 1AA", "ZZ1 1",
         homes[(int)id - 1].Get("earlier_sales") > 0 ? new DateOnly(2019, 5, 1) : null,
-        homes[(int)id - 1].Get("east"), homes[(int)id - 1].Get("north"), homes[(int)id - 1]);
+        homes[(int)id - 1].Get("east"), homes[(int)id - 1].Get("north"), homes[(int)id - 1], new(54.6, -1.7));
 
     public Task<IReadOnlyList<Address>> Search(string query, int limit, CancellationToken cancel) =>
         Task.FromResult<IReadOnlyList<Address>>(
