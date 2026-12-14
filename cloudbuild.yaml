@@ -1,0 +1,16 @@
+# Builds the container: `gcloud builds submit --config cloudbuild.yaml`, or from GitHub Actions.
+substitutions:
+  _REGION: europe-west2
+  _TAG: manual
+steps:
+  - id: model
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: bash
+    args: ["-c", "mkdir -p model && gcloud storage cp gs://${PROJECT_ID}-models/current/model.onnx gs://${PROJECT_ID}-models/current/model.json model/"]
+  - id: build
+    name: gcr.io/cloud-builders/docker
+    args: ["build", "-t", "${_REGION}-docker.pkg.dev/${PROJECT_ID}/house-prices/app:${_TAG}", "."]
+images:
+  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/house-prices/app:${_TAG}
+options:
+  logging: CLOUD_LOGGING_ONLY

@@ -1,0 +1,11 @@
+*
+!Dockerfile
+!site/
+!api/
+!model/model.onnx
+!model/model.json
+site/node_modules/
+api/**/bin/
+api/**/obj/
+api/HousePrices.Api/wwwroot/
+api/HousePrices.Tests/

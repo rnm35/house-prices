@@ -1,5 +1,6 @@
 """Loading one region must give the same facts about its homes as using every sale."""
 
+import os
 from pathlib import Path
 
 import numpy as np
@@ -96,3 +97,29 @@ def assert_same(got: pl.DataFrame, expected: pl.DataFrame, columns: list[str]) -
             continue
         a, b = got[name].cast(pl.Float64).to_numpy(), expected[name].cast(pl.Float64).to_numpy()
         assert np.allclose(a, b, equal_nan=True), name
+
+
+@pytest.mark.skipif(
+    not os.environ.get("TEST_DATABASE_URL"),
+    reason="needs a throwaway PostgreSQL database with PostGIS: set TEST_DATABASE_URL",
+)
+def test_the_site_reads_as_a_user_that_cannot_change_anything(
+    files: tuple[Path, pl.DataFrame], monkeypatch
+) -> None:
+    import psycopg
+    from psycopg.conninfo import make_conninfo
+
+    source, postcodes = files
+    region = serving.read_region(source, postcodes, ["ZZ"])
+    homes = serving.homes_as_of(region, SPLIT, NORTH, serving.national_learn(source, SPLIT))
+    recent = serving.recent_sales(region, SPLIT, NORTH)
+    monkeypatch.setenv("READER_PASSWORD", "made-up-for-this-test")
+    url = os.environ["TEST_DATABASE_URL"]
+    serving.load(homes, recent, {"as_of": "2026-08-15"}, url)
+    serving.load(homes, recent, {"as_of": "2026-08-15"}, url)  # again: the user already exists
+
+    reader = make_conninfo(url, user="reader", password="made-up-for-this-test")
+    with psycopg.connect(reader) as db:
+        assert db.execute("select count(*) from homes").fetchone() == (homes.height,)
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            db.execute("delete from homes")

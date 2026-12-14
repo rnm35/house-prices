@@ -1,0 +1,84 @@
+# PostgreSQL with PostGIS on the smallest shared-core machine. It has a public address but
+# accepts no networks directly: only Google's connector (Cloud Run's, or the Cloud SQL Auth Proxy
+# for loading), which checks Google sign-in and encrypts the connection.
+
+resource "google_sql_database_instance" "db" {
+  name                = "house-prices"
+  database_version    = "POSTGRES_17"
+  region              = var.region
+  deletion_protection = true
+  settings {
+    edition           = "ENTERPRISE"
+    tier              = "db-f1-micro"
+    availability_type = "ZONAL"
+    disk_type         = "PD_SSD"
+    disk_size         = 10
+    disk_autoresize   = false
+    ip_configuration {
+      ipv4_enabled = true
+      ssl_mode     = "ENCRYPTED_ONLY"
+    }
+    backup_configuration {
+      enabled = true
+      backup_retention_settings {
+        retained_backups = 7
+      }
+    }
+    insights_config {
+      query_insights_enabled = false
+    }
+  }
+  depends_on = [google_project_service.on]
+}
+
+resource "google_sql_database" "houseprices" {
+  name     = "houseprices"
+  instance = google_sql_database_instance.db.name
+}
+
+# Loads the data (houseprices load-homes). The site connects as a separate read-only user,
+# made by the load itself, since users made here are given administrator rights.
+resource "random_password" "loader" {
+  length  = 32
+  special = false
+}
+
+resource "google_sql_user" "loader" {
+  name     = "loader"
+  instance = google_sql_database_instance.db.name
+  password = random_password.loader.result
+}
+
+resource "random_password" "reader" {
+  length  = 32
+  special = false
+}
+
+resource "google_secret_manager_secret" "db" {
+  for_each  = toset(["db-loader-password", "db-reader-password"])
+  secret_id = each.value
+  replication {
+    auto {}
+  }
+  depends_on = [google_project_service.on]
+}
+
+resource "google_secret_manager_secret_version" "loader" {
+  secret      = google_secret_manager_secret.db["db-loader-password"].id
+  secret_data = random_password.loader.result
+}
+
+resource "google_secret_manager_secret_version" "reader" {
+  secret      = google_secret_manager_secret.db["db-reader-password"].id
+  secret_data = random_password.reader.result
+}
+
+# The Ordnance Survey key: Terraform makes the place for it; its value is added with gcloud,
+# so it never appears in Terraform's files or state.
+resource "google_secret_manager_secret" "os_maps_key" {
+  secret_id = "os-maps-key"
+  replication {
+    auto {}
+  }
+  depends_on = [google_project_service.on]
+}

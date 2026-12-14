@@ -16,3 +16,9 @@ api/**/obj/
 
 # Built by npm run build in site/
 api/HousePrices.Api/wwwroot/
+
+# Terraform: downloaded providers and local settings
+infra/.terraform/
+infra/*.tfvars
+infra/tfplan
+infra/*.tfstate*

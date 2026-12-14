@@ -151,7 +151,8 @@ def schema() -> str:
 def load(homes: pl.DataFrame, recent: pl.DataFrame, about: dict[str, Any], dsn: str = "") -> None:
     """Replace the database's homes and recent sales in one transaction.
 
-    With no `dsn`, uses DATABASE_URL or the PG* environment settings.
+    With no `dsn`, uses DATABASE_URL or the PG* environment settings. With READER_PASSWORD set,
+    also makes (or updates) the read-only `reader` user the site connects as.
     """
     import psycopg
 
@@ -177,6 +178,21 @@ def load(homes: pl.DataFrame, recent: pl.DataFrame, about: dict[str, Any], dsn: 
             [(k, json.dumps(v, default=str)) for k, v in about.items()],
         )
         cur.execute("analyze homes; analyze recent_sales")
+        if password := os.environ.get("READER_PASSWORD"):
+            grant_reader(cur, password)
+
+
+def grant_reader(cur: Any, password: str) -> None:
+    """A user that can log in and read the tables, and nothing else."""
+    from psycopg import sql
+
+    exists = cur.execute("select 1 from pg_roles where rolname = 'reader'").fetchone()
+    verb = sql.SQL("alter" if exists else "create")
+    cur.execute(sql.SQL("{} role reader login password {}").format(verb, sql.Literal(password)))
+    database = cur.execute("select current_database()").fetchone()[0]
+    cur.execute(sql.SQL("grant connect on database {} to reader").format(sql.Identifier(database)))
+    cur.execute("grant usage on schema public to reader")
+    cur.execute("grant select on all tables in schema public to reader")
 
 
 def _copy(cur: Any, table: str, frame: pl.DataFrame) -> None:
