@@ -70,19 +70,34 @@ class Model(Protocol):
     def predict(self, d: pl.DataFrame) -> tuple[Any, Any, Any]: ...
 
 
-def add_features(homes: pl.DataFrame, sales: pl.DataFrame, split: Split) -> pl.DataFrame:
+def add_features(
+    homes: pl.DataFrame,
+    sales: pl.DataFrame,
+    split: Split,
+    levels: pl.DataFrame | None = None,
+    pool: pl.DataFrame | None = None,
+) -> pl.DataFrame:
     """Everything known about each home before its sale, as the model trained on `split` sees it.
 
     Place averages are added separately, as they depend on which sales the model learns from.
+    `levels` and `pool` can be worked out beforehand from every sale (see `pool_since`), so
+    `sales` need only hold the homes' own areas and districts.
     """
     a, b = month_index(split.learn_from), month_index(split.adjust_from)
-    homes = add_history(homes, sales, trained_to=b - 1)
+    levels = price_levels(sales) if levels is None else levels
+    homes = add_history(homes, sales, trained_to=b - 1, levels=levels)
     # The last whole quarter known to the very first training sale.
     neighbours_to = (a - REGISTRATION_LAG + 1) // 3 * 3 - 1
-    homes = add_neighbours(homes, sales, neighbours_to)
+    homes = add_neighbours(homes, sales, neighbours_to, levels)
     homes = add_trends(homes, sales)
-    pool = nearby_pool(sales, since=a - REGISTRATION_LAG - NEARBY_MONTHS + 1)
-    return add_nearby(homes, pool, price_levels(sales))
+    if pool is None:
+        pool = nearby_pool(sales, pool_since(split), levels)
+    return add_nearby(homes, pool, levels)
+
+
+def pool_since(split: Split) -> int:
+    """The first month of sales the nearby facts compare with."""
+    return month_index(split.learn_from) - REGISTRATION_LAG - NEARBY_MONTHS + 1
 
 
 def score(test: pl.DataFrame, low: Any, mid: Any, high: Any) -> dict[str, float]:

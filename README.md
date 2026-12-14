@@ -1,7 +1,7 @@
 # House prices
 
 Estimates what a home in England or Wales would sell for, with a range meant to be right 80% of the time.
-Online for County Durham, on Google Cloud. Deployed automatically when checks pass on main.
+Online for all of England and Wales, on Google Cloud. Deployed automatically when checks pass on main.
 
 | Sales in | Homes | Sales | Typical miss | Range right | Range width |
 |---|---|---:|---:|---:|---:|
@@ -47,15 +47,29 @@ To run it, set the usual `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD` and `PGDATAB
 works with `uv run --env-file .env`), then:
 
 ```
-uv run --env-file .env houseprices load-homes data/sales.parquet data/postcodes.parquet --county "COUNTY DURHAM"
+uv run --env-file .env houseprices load-country data/sales.parquet data/postcodes.parquet
 uv run --env-file .env houseprices check-loaded     # Python's estimates, for the API's tests
 dotnet test api/HousePrices.slnx
 dotnet run --project api/HousePrices.Api
 ```
 
-Loading one county reads only the sales near it (about 3 GB of memory, not 7 GB) and gives the same
-facts as using the whole country, which a test checks. Homes are matched by their postcode's latest
-county, since County Durham was called Durham before 2009.
+Working out every home's facts at once would take far more memory than a normal PC has. So
+`load-country` first works out the two things that need the whole country: price levels for each
+postcode area, and the recent sales that nearby homes are compared with. Then it goes through 22
+batches of neighbouring postcode areas, each reading only its own areas and their districts. That
+stays under 4 GB of memory and gives exactly the same facts as using every sale at once, which a
+test checks. The batches go into new tables that replace the old ones in one step at the end, so
+the site never shows a half-loaded country. A load that stops part way carries on from the last
+finished batch when run again.
+
+`load-homes --county "COUNTY DURHAM"` loads a single county instead, for trying things out.
+
+**Search across 16 million homes:** matching typed text against every address took up to 30 seconds
+for a common street name. The load also builds a table of the 0.8 million streets, each with its
+town and postcode district, so a search looks through streets first and then only their homes:
+0.01 to 2 seconds, still finding misspelt streets. It tries the first one to three words as the
+house ("24", "ROSE COTTAGE", "FLAT 2"), and ranks a house number above a flat number. The model's
+inputs are stored as 32-bit numbers, as the model uses them, which keeps the homes table smaller.
 
 ### The site
 

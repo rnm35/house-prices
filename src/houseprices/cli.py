@@ -67,6 +67,61 @@ def load_homes(sales: Path, postcodes: Path, period: str, counties: list[str] | 
     print(f"Loaded {homes.height:,} homes and {recent.height:,} sales, as of {about['as_of']}.")
 
 
+def load_country(sales: Path, postcodes: Path, period: str, most: int, swap: bool) -> None:
+    """Every home in England and Wales, loaded in batches of neighbouring postcode areas.
+
+    Price levels and recent sales nearby are worked out once for the whole country; then each
+    batch reads only its own areas and their districts, so memory stays near what one county
+    takes. Uses PG* settings, like load-homes. Stopped part way, it carries on when run again.
+    """
+    from .serving import (
+        Batch,
+        area_batches,
+        area_districts,
+        as_of,
+        homes_as_of,
+        load_batches,
+        national_learn,
+        national_levels,
+        national_pool,
+        read_areas,
+        recent_sales,
+    )
+
+    split, places = DEVELOPMENT[period], pl.read_parquet(postcodes)
+    needs, sizes = area_districts(sales)
+    centres = {
+        a: (e, n)
+        for a, e, n in places.group_by(pl.col("postcode_key").str.extract(r"^([A-Z]+)").alias("a"))
+        .agg(pl.col("east").median(), pl.col("north").median())
+        .drop_nulls()
+        .iter_rows()
+    }  # fmt: skip
+    groups = area_batches(needs, sizes, centres, most)
+    print(f"{len(needs)} postcode areas in {len(groups)} batches:")
+    for number, group in enumerate(groups, 1):
+        total = sum(sizes[d] for d in set().union(*(needs[a] for a in group)))
+        print(f"  {number}: {' '.join(group)} (reads {total:,} sales)", flush=True)
+    national = national_learn(sales, split)
+    levels = national_levels(sales)
+    pool = national_pool(sales, places, split, levels)
+    print(f"Worked out {levels.height:,} price levels and {pool.height:,} sales to compare with.")
+
+    def batch(group: list[str]) -> Batch:
+        def make() -> tuple[pl.DataFrame, pl.DataFrame]:
+            region = read_areas(sales, places, group)
+            homes = homes_as_of(region, split, national=national, areas=group, levels=levels,
+                                pool=pool)  # fmt: skip
+            return homes, recent_sales(region, split, areas=group)
+
+        return make
+
+    about = {"as_of": as_of(split)[1], "trained_on": vars(split), "counties": "all",
+             "batches": groups}  # fmt: skip
+    load_batches([batch(g) for g in groups], about, swap=swap)
+    print("Done." if swap else "Done: new tables ready. Put them in use with swap-in.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="houseprices")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -90,6 +145,13 @@ def main() -> None:
     h.add_argument("postcodes", type=Path)
     h.add_argument("--period", choices=list(DEVELOPMENT), default="Jul-Aug 2026")
     h.add_argument("--county", action="append", help="only these counties (repeatable)")
+    n = commands.add_parser("load-country", help="load every home, in batches of postcode areas")
+    n.add_argument("sales", type=Path)
+    n.add_argument("postcodes", type=Path)
+    n.add_argument("--period", choices=list(DEVELOPMENT), default=list(DEVELOPMENT)[-1])
+    n.add_argument("--most", type=int, default=4_200_000, help="sales read per batch")
+    n.add_argument("--no-swap", action="store_true", help="leave the new tables for swap-in")
+    commands.add_parser("swap-in", help="put tables from load-country --no-swap in use")
     k = commands.add_parser("check-loaded", help="Python's estimates for some loaded homes")
     k.add_argument("--model", type=Path, default=Path("model"))
     k.add_argument("--out", type=Path, default=Path("model/loaded_check.json"))
@@ -104,6 +166,14 @@ def main() -> None:
 
         check_loaded(args.model, args.out, args.count)
         print(f"Wrote Python's estimates for {args.count} loaded homes to {args.out}.")
+        return
+    if args.command == "load-country":
+        load_country(args.sales, args.postcodes, args.period, args.most, not args.no_swap)
+        return
+    if args.command == "swap-in":
+        from .serving import swap_in
+
+        swap_in()
         return
     if args.command == "load-homes":
         load_homes(args.sales, args.postcodes, args.period, args.county)

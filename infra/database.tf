@@ -12,7 +12,7 @@ resource "google_sql_database_instance" "db" {
     tier              = "db-f1-micro"
     availability_type = "ZONAL"
     disk_type         = "PD_SSD"
-    disk_size         = 10
+    disk_size         = 30 # England and Wales: about 13 GB, and room to load a new copy beside it
     disk_autoresize   = false
     ip_configuration {
       ipv4_enabled = true
@@ -81,4 +81,28 @@ resource "google_secret_manager_secret" "os_maps_key" {
     auto {}
   }
   depends_on = [google_project_service.on]
+}
+
+# Big loads go through here: a compressed copy of the new tables is uploaded, and Cloud SQL
+# imports it on Google's side, which is much quicker than sending rows from home one at a time.
+resource "google_storage_bucket" "imports" {
+  name                        = "${var.project_id}-imports"
+  location                    = var.region
+  uniform_bucket_level_access = true
+  public_access_prevention    = "enforced"
+  force_destroy               = true
+  lifecycle_rule {
+    condition {
+      age = 3
+    }
+    action {
+      type = "Delete"
+    }
+  }
+}
+
+resource "google_storage_bucket_iam_member" "imports_read_by_database" {
+  bucket = google_storage_bucket.imports.name
+  role   = "roles/storage.objectViewer"
+  member = "serviceAccount:${google_sql_database_instance.db.service_account_email_address}"
 }

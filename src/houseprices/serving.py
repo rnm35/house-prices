@@ -4,17 +4,20 @@ The facts come from the same code the model was trained and tested with, so the 
 what the evaluation saw. Estimates are as of the last test month of the model's training split.
 """
 
+import gc
 import io
 import json
+import math
 import os
+from collections.abc import Callable, Iterable
 from datetime import date
 from pathlib import Path
 from typing import Any, cast
 
 import polars as pl
 
-from .evaluate import Split, add_features
-from .features import REGISTRATION_LAG
+from .evaluate import Split, add_features, pool_since
+from .features import REGISTRATION_LAG, nearby_pool, price_levels
 from .location import add_location
 from .model import FEATURES, place_averages
 from .months import month_index, month_of
@@ -25,7 +28,10 @@ AREAS = ["area", "outward", "sector", "kind"]
 RECENT_MONTHS = 24  # sales kept for "similar sales nearby"
 DERIVED = {"type_code", "freehold", "is_flat"}  # worked out by the API from the address details
 SCHEMA = Path(__file__).with_name("schema.sql")
+SWAP = Path(__file__).with_name("swap.sql")
 Counties = list[str] | None
+Areas = list[str] | None
+BATCH_SALES = 4_200_000  # sales read per batch: about 3 GB of memory at the most
 EDGE_METRES = 10_000  # also load areas this close, so nearby sales across the boundary are found
 AREA = pl.col("postcode").str.extract(r"^([A-Z]+)")
 
@@ -44,6 +50,11 @@ def in_counties(sales: pl.LazyFrame | pl.DataFrame, counties: list[str]) -> pl.E
     return c("postcode").cast(pl.String).is_in(found["postcode"].cast(pl.String).implode())
 
 
+def in_areas(areas: list[str]) -> pl.Expr:
+    """Sales whose postcode is in these postcode areas, such as DH or NE."""
+    return pl.col("postcode").cast(pl.String).str.extract(r"^([A-Z]+)").is_in(areas)
+
+
 def region_areas(source: Path, postcodes: pl.DataFrame, counties: list[str]) -> list[str]:
     """Postcode areas to load so every fact about homes in these counties comes out the same.
 
@@ -51,14 +62,20 @@ def region_areas(source: Path, postcodes: pl.DataFrame, counties: list[str]) -> 
     districts, for district trends; and areas near the counties, for nearby sales. Homes in
     areas left out, such as a rare mislabelled postcode, are left out too.
     """
-    c = pl.col
     sales = pl.scan_parquet(source)
     inside = sales.filter(in_counties(sales, counties)).select("postcode", "district").unique()
-    districts = inside.select("district").unique().collect()["district"]
-    areas = set(
-        sales.filter(c("district").is_in(districts)).select(AREA).unique().collect()["postcode"]
-    )
-    keys = inside.select(c("postcode").str.replace_all(" ", "").alias("postcode_key")).collect()
+    return sorted(_needed(_district_areas(sales), inside.collect(), postcodes))
+
+
+def _district_areas(sales: pl.LazyFrame) -> pl.DataFrame:
+    return sales.select("district", AREA.alias("area")).unique().collect()
+
+
+def _needed(districts: pl.DataFrame, inside: pl.DataFrame, postcodes: pl.DataFrame) -> set[str]:
+    """Areas of the districts these postcodes are in, and areas near them."""
+    c = pl.col
+    areas = set(districts.filter(c("district").is_in(inside["district"].implode()))["area"])
+    keys = inside.select(c("postcode").str.replace_all(" ", "").alias("postcode_key"))
     placed = keys.join(postcodes, on="postcode_key")
     box = pl.lit(True)
     for axis in ("east", "north"):
@@ -66,7 +83,82 @@ def region_areas(source: Path, postcodes: pl.DataFrame, counties: list[str]) -> 
         low, high = (float(placed[axis].quantile(q) or 0) for q in (0.001, 0.999))
         box = box & c(axis).is_between(low - EDGE_METRES, high + EDGE_METRES)
     near = postcodes.filter(box).select(c("postcode_key").str.extract(r"^([A-Z]+)"))
-    return sorted((areas | set(near["postcode_key"])) - {None})
+    return (areas | set(near["postcode_key"])) - {None}
+
+
+def area_districts(source: Path) -> tuple[dict[str, set[str]], dict[str, int]]:
+    """The districts each postcode area's sales are in, and how many sales each district has."""
+    sales = pl.scan_parquet(source).filter(AREA.is_not_null())
+    pairs = _district_areas(sales).drop_nulls()
+    sizes = sales.group_by("district").len().drop_nulls().collect()
+    return (
+        {str(a): set(g["district"]) for (a,), g in pairs.group_by("area")},
+        dict(sizes.iter_rows()),
+    )
+
+
+def read_areas(source: Path, postcodes: pl.DataFrame, areas: list[str]) -> pl.DataFrame:
+    """Sales in these postcode areas, and every sale in the districts they're in.
+
+    With levels and a pool from `national_levels` and `national_pool`, that is everything the
+    facts about these areas' homes depend on.
+    """
+    sales = pl.scan_parquet(source)
+    districts = sales.filter(AREA.is_in(areas)).select("district").unique().collect()
+    wanted = AREA.is_in(areas) | pl.col("district").is_in(districts["district"].implode())
+    return slim(add_location(add_keys(sales.filter(wanted).collect()), postcodes))
+
+
+def national_levels(source: Path) -> pl.DataFrame:
+    """`price_levels` from every sale in the country."""
+    c = pl.col
+    sales = pl.scan_parquet(source).select(
+        AREA.alias("area"), "type",
+        (month_of(c("date")) // 3).alias("quarter"), c("price").cast(pl.Float64).log().alias("y"),
+    )  # fmt: skip
+    levels = cast(pl.LazyFrame, price_levels(cast(Any, sales))).collect()
+    return levels.with_columns(c("area", "type").cast(pl.Categorical))  # as `slim` stores them
+
+
+def national_pool(
+    source: Path, postcodes: pl.DataFrame, split: Split, levels: pl.DataFrame
+) -> pl.DataFrame:
+    """`nearby_pool` from every sale in the country, worked out one postcode area at a time."""
+    areas = pl.scan_parquet(source).select(AREA).unique().drop_nulls().collect()["postcode"]
+    parts = []
+    for area in sorted(areas):
+        sales = read_region(source, postcodes, [area])
+        if sales.filter(pl.col("month") >= pool_since(split)).height:  # some areas have none
+            parts.append(nearby_pool(sales, pool_since(split), levels))
+        del sales
+    return pl.concat(parts)
+
+
+def area_batches(
+    needs: dict[str, set[str]],
+    sizes: dict[str, int],
+    centres: dict[str, tuple[float, float]],
+    most: int = BATCH_SALES,
+) -> list[list[str]]:
+    """Group neighbouring postcode areas so each group reads at most `most` sales.
+
+    Each group is the areas whose homes are worked out together. Starting from the north, a
+    group takes the nearest areas that still fit. An area too big on its own is a group alone.
+    """  # fmt: skip
+    left = sorted(needs, key=lambda a: (-centres.get(a, (0, 0))[1], a))
+    batches = []
+    while left:
+        seed = left[0]
+        group, reading = [seed], set(needs[seed])
+        here = centres.get(seed, (0, 0))
+        for area in sorted(left[1:], key=lambda a: math.dist(here, centres.get(a, here))):
+            wider = reading | needs[area]
+            if sum(sizes.get(a, 0) for a in wider) <= most:
+                group.append(area)
+                reading = wider
+        batches.append(sorted(group))
+        left = [a for a in left if a not in group]
+    return batches
 
 
 def read_region(source: Path, postcodes: pl.DataFrame, areas: list[str]) -> pl.DataFrame:
@@ -100,10 +192,15 @@ def homes_as_of(
     split: Split,
     counties: Counties = None,
     national: pl.DataFrame | None = None,
+    areas: Areas = None,
+    levels: pl.DataFrame | None = None,
+    pool: pl.DataFrame | None = None,
 ) -> pl.DataFrame:
     """One row per known home, with its facts as of the split's last test month.
 
     Only homes that had sold by then are included, so later sales can't reveal that a home exists.
+    `levels` and `pool` from `national_levels` and `national_pool` let `sales` be just the homes'
+    own areas and districts (see `read_areas`).
     """
     month, day = as_of(split)
     c = pl.col
@@ -111,6 +208,8 @@ def homes_as_of(
     latest = known.sort("date", "id").group_by("home", maintain_order=True).last()
     if counties:
         latest = latest.filter(in_counties(sales, counties))
+    if areas:
+        latest = latest.filter(in_areas(areas))
     homes = latest.select(
         "home",
         *SALE_COLUMNS,
@@ -123,19 +222,23 @@ def homes_as_of(
         pl.lit("N").alias("new"),
         pl.lit(None, pl.Float64).alias("y"),
     )
-    homes = add_features(homes, sales, split)
+    homes = add_features(homes, sales, split, levels, pool)
     first, last = month_index(split.learn_from), month_index(split.adjust_from) - 1
     learn = sales.filter((c("new") == "N") & c("month").is_between(first, last))
     return place_averages(learn, homes, national)
 
 
-def recent_sales(sales: pl.DataFrame, split: Split, counties: Counties = None) -> pl.DataFrame:
+def recent_sales(
+    sales: pl.DataFrame, split: Split, counties: Counties = None, areas: Areas = None
+) -> pl.DataFrame:
     """Sales registered by the estimate date, for showing similar homes nearby."""
     known_to = as_of(split)[0] - REGISTRATION_LAG
     c = pl.col
     recent = sales.filter(c("month").is_between(known_to - RECENT_MONTHS + 1, known_to))
     if counties:
         recent = recent.filter(in_counties(sales, counties))
+    if areas:
+        recent = recent.filter(in_areas(areas))
     return recent.select("id", "price", "date", *SALE_COLUMNS, "new", "east", "north")
 
 
@@ -144,42 +247,122 @@ def numeric_facts() -> list[str]:
 
 
 def schema() -> str:
-    columns = ",\n    ".join(f"{f} double precision" for f in numeric_facts())
+    # The model works in 32-bit numbers, so 64-bit storage would only take twice the space.
+    columns = ",\n    ".join(f"{f} real" for f in numeric_facts())
     return SCHEMA.read_text(encoding="utf-8").replace("{FACTS}", columns)
 
 
+def _connect(dsn: str) -> Any:
+    import psycopg
+
+    # The schema is built at run time, which psycopg's types reject: hence Any.
+    return psycopg.connect(dsn or os.environ.get("DATABASE_URL", ""), autocommit=False)
+
+
 def load(homes: pl.DataFrame, recent: pl.DataFrame, about: dict[str, Any], dsn: str = "") -> None:
-    """Replace the database's homes and recent sales in one transaction.
+    """Replace the database's homes and recent sales.
 
     With no `dsn`, uses DATABASE_URL or the PG* environment settings. With READER_PASSWORD set,
     also makes (or updates) the read-only `reader` user the site connects as.
     """
-    import psycopg
+    load_batches([lambda: (homes, recent)], about, dsn)
 
-    facts = numeric_facts()
-    rows = homes.select(
-        "home", *SALE_COLUMNS, "outward", "sector", "last_date",  # east, north: facts
-        *[pl.col(f).cast(pl.Float64) for f in facts],
-    )  # fmt: skip
-    with psycopg.connect(dsn or os.environ.get("DATABASE_URL", "")) as db:
-        cur = cast(
-            Any, db.cursor()
-        )  # the schema is built at run time, which psycopg's types reject
-        cur.execute(schema())
-        _copy(cur, "homes", rows)
-        _copy(cur, "recent_sales", recent)
-        for table in ("homes", "recent_sales"):
-            cur.execute(
-                f"update {table} set place = ST_SetSRID(ST_MakePoint(east, north), 27700) "
-                "where east is not null"
+
+Batch = Callable[[], tuple[pl.DataFrame, pl.DataFrame]]
+
+
+def load_batches(
+    batches: Iterable[Batch], about: dict[str, Any], dsn: str = "", swap: bool = True
+) -> None:
+    """Load batches of homes and recent sales into new tables, then put them in use at once.
+
+    The site keeps using the old tables until the end. Each batch is committed on its own; if
+    the load stops, running it again with the same plan carries on after the last batch done.
+    With `swap` False the new tables are left ready for `swap_in`, to copy them elsewhere first.
+    """
+    plan = json.dumps(about, default=str, sort_keys=True)
+    with _connect(dsn) as db:
+        cur = db.cursor()
+        resuming = cur.execute(
+            "select value from about_next where key = '_plan'"
+            if _exists(cur, "about_next") else "select null where false"
+        ).fetchone() == (plan,)  # fmt: skip
+        if not resuming:
+            cur.execute(schema())
+            cur.execute("insert into about_next values ('_plan', %s)", (plan,))
+        db.commit()
+        done = {r[0] for r in cur.execute("select number from load_done")}
+        for number, make in enumerate(batches):
+            if number in done:
+                continue
+            homes, recent = make()
+            _copy(cur, "homes_next", _home_rows(homes))
+            _copy(cur, "recent_sales_next", recent)
+            cur.execute("insert into load_done values (%s)", (number,))
+            db.commit()
+            print(
+                f"  batch {number + 1}: {homes.height:,} homes, {recent.height:,} sales", flush=True
             )
+            del homes, recent
+            gc.collect()
+        cur.execute("delete from about_next")
         cur.executemany(
-            "insert into about (key, value) values (%s, %s)",
+            "insert into about_next (key, value) values (%s, %s)",
             [(k, json.dumps(v, default=str)) for k, v in about.items()],
         )
-        cur.execute("analyze homes; analyze recent_sales")
+        db.commit()
+        _prepare(db)
+        if swap:
+            swap_in(dsn)
+
+
+def _home_rows(homes: pl.DataFrame) -> pl.DataFrame:
+    return homes.select(
+        "home", *SALE_COLUMNS, "outward", "sector", "last_date",  # east, north: facts
+        *[pl.col(f).cast(pl.Float32) for f in numeric_facts()],
+    )  # fmt: skip
+
+
+def _exists(cur: Any, table: str) -> bool:
+    return cur.execute("select to_regclass(%s) is not null", (table,)).fetchone()[0]
+
+
+def _prepare(db: Any) -> None:
+    """Positions, search indexes and statistics for the new tables, done once at the end."""
+    cur = db.cursor()
+    for table in ("homes_next", "recent_sales_next"):
+        cur.execute(
+            f"update {table} set place = ST_SetSRID(ST_MakePoint(east, north), 27700) "
+            "where east is not null and place is null"
+        )
+    db.commit()
+    cur.execute("""
+        create index if not exists homes_next_postcode on homes_next (replace(postcode, ' ', ''));
+        create index if not exists homes_next_words on homes_next
+            using gin ((coalesce(paon, '') || ' ' || coalesce(street, '')) gin_trgm_ops);
+        create index if not exists recent_sales_next_place on recent_sales_next using gist (place);
+        create index if not exists recent_sales_next_type on recent_sales_next (type, date);
+        drop table if exists load_done;
+        """)  # fmt: skip
+    db.commit()
+    db.autocommit = True  # vacuum can't run in a transaction
+    cur.execute("vacuum analyze homes_next")
+    cur.execute("vacuum analyze recent_sales_next")
+    db.autocommit = False
+
+
+def swap_in(dsn: str = "") -> None:
+    """Put the new tables in use in one step, replacing the old ones.
+
+    With READER_PASSWORD set, also makes (or updates) the read-only `reader` user.
+    """
+    with _connect(dsn) as db:
+        cur = db.cursor()
+        cur.execute(SWAP.read_text(encoding="utf-8"))
         if password := os.environ.get("READER_PASSWORD"):
             grant_reader(cur, password)
+        elif cur.execute("select 1 from pg_roles where rolname = 'reader'").fetchone():
+            cur.execute("grant select on homes, recent_sales, about, streets to reader")
 
 
 def grant_reader(cur: Any, password: str) -> None:

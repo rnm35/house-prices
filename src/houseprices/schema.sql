@@ -1,10 +1,11 @@
--- Rebuilt on every load. The FACTS marker below becomes one column per numeric model input.
+-- New tables for a load, put in use by swap.sql when it's done. The FACTS marker below becomes
+-- one column per numeric model input.
 create extension if not exists postgis;
 create extension if not exists pg_trgm;
 
-drop table if exists homes, recent_sales, about;
+drop table if exists homes_next, recent_sales_next, about_next, load_done;
 
-create table about (key text primary key, value text not null);
+create table about_next (key text primary key, value text not null);
 
 -- Kept across loads: how many pages were loaded and estimates looked at each day. Nothing else.
 create table if not exists visits (
@@ -14,7 +15,7 @@ create table if not exists visits (
     primary key (day, kind)
 );
 
-create table homes (
+create table homes_next (
     id bigint generated always as identity primary key,
     home text not null unique,
     postcode text not null,
@@ -32,7 +33,7 @@ create table homes (
     {FACTS}  -- includes east and north
 );
 
-create table recent_sales (
+create table recent_sales_next (
     id text primary key,
     price integer not null,
     date date not null,
@@ -50,7 +51,5 @@ create table recent_sales (
     place geometry(Point, 27700)
 );
 
-create index on homes (replace(postcode, ' ', ''));
-create index on homes using gin ((coalesce(paon, '') || ' ' || coalesce(street, '')) gin_trgm_ops);
-create index on recent_sales using gist (place);
-create index on recent_sales (type, date);
+-- Batches loaded so far, so a load that stops can carry on.
+create table load_done (number integer primary key);

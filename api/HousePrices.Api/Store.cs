@@ -38,6 +38,20 @@ public static class Addresses
         return string.Join(", ", new[] { saon, number }.Where(s => !string.IsNullOrWhiteSpace(s)));
     }
 
+    /// <summary>
+    /// Ways to read a search as a house and then a street: "24 DENE TERRACE" could be house "24" on
+    /// DENE TERRACE, or no house on "24 DENE TERRACE". Up to three words are tried as the house,
+    /// for "ROSE COTTAGE" or "FLAT 2 24".
+    /// </summary>
+    public static IReadOnlyList<(string House, string Street)> HouseAndStreet(string text)
+    {
+        var words = System.Text.RegularExpressions.Regex.Split(text.ToUpperInvariant().Replace(",", " ").Trim(), @"\s+");
+        return Enumerable.Range(0, Math.Min(4, words.Length))
+            .Select(k => (string.Join(" ", words[..k]), string.Join(" ", words[k..])))
+            .Where(t => t.Item2.Length >= 3)
+            .ToList();
+    }
+
     /// <summary>A full postcode, with or without its space, as stored: "DL17 0HT".</summary>
     public static string? AsPostcode(string text)
     {

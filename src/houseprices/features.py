@@ -29,10 +29,13 @@ def price_levels(sales: pl.DataFrame) -> pl.DataFrame:
     )
 
 
-def add_history(targets: pl.DataFrame, sales: pl.DataFrame, trained_to: int) -> pl.DataFrame:
+def add_history(
+    targets: pl.DataFrame, sales: pl.DataFrame, trained_to: int, levels: pl.DataFrame | None = None
+) -> pl.DataFrame:
     """Add each home's earlier sales, brought up to date using local price trends.
 
-    `trained_to` is the last month the model may learn from.
+    `trained_to` is the last month the model may learn from. `levels` are the `price_levels` of
+    `sales`, if already worked out, perhaps from more sales than are given here.
     """
     c = pl.col
     if "row" not in targets.columns:
@@ -40,7 +43,7 @@ def add_history(targets: pl.DataFrame, sales: pl.DataFrame, trained_to: int) -> 
     targets = targets.with_columns(
         pl.min_horizontal(c("month") - REGISTRATION_LAG, pl.lit(trained_to)).alias("known_to")
     ).with_columns(last_full_quarter(c("known_to")).alias("known_quarter"))
-    levels = price_levels(sales)
+    levels = price_levels(sales) if levels is None else levels
 
     earlier = sales.select(
         "home", "area",
@@ -86,7 +89,9 @@ def add_history(targets: pl.DataFrame, sales: pl.DataFrame, trained_to: int) -> 
     )
 
 
-def add_neighbours(targets: pl.DataFrame, sales: pl.DataFrame, up_to: int) -> pl.DataFrame:
+def add_neighbours(
+    targets: pl.DataFrame, sales: pl.DataFrame, up_to: int, levels: pl.DataFrame | None = None
+) -> pl.DataFrame:
     """Add how nearby homes of the same type sold, against the local level, up to a fixed month.
 
     `up_to` should end a quarter and come before anything the model learns from.
@@ -95,9 +100,10 @@ def add_neighbours(targets: pl.DataFrame, sales: pl.DataFrame, up_to: int) -> pl
     if (up_to + 1) % 3:
         raise ValueError("up_to must be the last month of a quarter")
     old = sales.filter(c("month") <= up_to)
-    old = old.join(price_levels(old), on=["area", "type", "quarter"]).with_columns(
-        (c("y") - c("level")).alias("relative")
-    )
+    # Every quarter up to `up_to` is complete, so its levels are the same from all sales.
+    old = old.join(
+        price_levels(old) if levels is None else levels, on=["area", "type", "quarter"]
+    ).with_columns((c("y") - c("level")).alias("relative"))
     for place in ("postcode", "sector"):
         nearby = old.group_by(place, "type").agg(
             c("relative").mean().alias(f"{place}_relative"), pl.len().alias(f"{place}_sales")
@@ -141,14 +147,19 @@ def add_trends(targets: pl.DataFrame, sales: pl.DataFrame) -> pl.DataFrame:
     return targets.drop("_last_quarter")
 
 
-def nearby_pool(sales: pl.DataFrame, since: int) -> pl.DataFrame:
-    """Existing-home sales to compare with, and how each did against its own updated last price."""
+def nearby_pool(
+    sales: pl.DataFrame, since: int, levels: pl.DataFrame | None = None
+) -> pl.DataFrame:
+    """Existing-home sales to compare with, and how each did against its own updated last price.
+
+    Each sale needs only its own home's earlier sales, so pools from separate areas can be joined.
+    """
     recent = sales.filter(
         (pl.col("month") >= since) & (pl.col("new") == "N") & pl.col("east").is_not_null()
     )
     newest = recent["month"].max()
     assert isinstance(newest, int)
-    pool = add_history(recent, sales, trained_to=newest)
+    pool = add_history(recent, sales, trained_to=newest, levels=levels)
     return pool.select(
         "month", "quarter", "type", "area", "y", "east", "north",
         (pl.col("y") - pl.col("updated_last")).alias("drift"),

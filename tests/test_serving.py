@@ -89,6 +89,42 @@ def test_a_region_gives_the_same_facts_as_everything(
     assert not np.allclose(wrong["kind_y"].to_numpy(), expected["kind_y"].to_numpy())
 
 
+def test_batches_of_areas_give_the_same_facts_as_everything(
+    files: tuple[Path, pl.DataFrame],
+) -> None:
+    source, postcodes = files
+    full = serving.slim(serving.add_location(add_keys(pl.read_parquet(source)), postcodes))
+    expected = facts(serving.homes_as_of(full, SPLIT))
+    national = serving.national_learn(source, SPLIT)
+
+    levels = serving.national_levels(source)
+    pool = serving.national_pool(source, postcodes, SPLIT, levels)
+    parts = []
+    for area in ("ZZ", "YY"):
+        own = serving.read_areas(source, postcodes, [area])
+        # Just the area's own sales: town 2's neighbours in town 3 come from the national pool.
+        assert set(own["postcode"].cast(pl.String).str.head(2)) == {area}
+        parts.append(
+            serving.homes_as_of(
+                own, SPLIT, national=national, areas=[area], levels=levels, pool=pool
+            )
+        )
+    assert_same(facts(pl.concat(parts, how="diagonal_relaxed")), expected, FEATURES)
+
+
+def test_areas_are_grouped_with_their_neighbours_within_the_limit() -> None:
+    # A row of areas 10 km apart, north to south; each needs itself and its neighbours.
+    names = ["AA", "BB", "CC", "DD", "EE"]
+    centres = {a: (0.0, -10_000.0 * i) for i, a in enumerate(names)}
+    needs = {a: set(names[max(i - 1, 0) : i + 2]) for i, a in enumerate(names)}
+    sizes = dict.fromkeys(names, 100) | {"EE": 500}
+
+    batches = serving.area_batches(needs, sizes, centres, most=300)
+    assert batches == [["AA", "BB"], ["CC"], ["DD"], ["EE"]]  # EE alone is over the limit
+    assert sorted(a for b in batches for a in b) == names
+    assert serving.area_batches(needs, sizes, centres, most=10_000) == [names]
+
+
 def assert_same(got: pl.DataFrame, expected: pl.DataFrame, columns: list[str]) -> None:
     assert got["home"].to_list() == expected["home"].to_list()
     assert got.height > 100
@@ -131,3 +167,55 @@ def test_the_site_reads_as_a_user_that_cannot_change_anything(
             with pytest.raises(psycopg.errors.InsufficientPrivilege):
                 db.execute(change)
             db.rollback()
+
+
+@pytest.mark.skipif(not os.environ.get("TEST_DATABASE_URL"), reason="needs TEST_DATABASE_URL")
+def test_a_load_that_stops_leaves_the_site_alone_and_carries_on(
+    files: tuple[Path, pl.DataFrame],
+) -> None:
+    import psycopg
+
+    source, postcodes = files
+    url = os.environ["TEST_DATABASE_URL"]
+    national = serving.national_learn(source, SPLIT)
+    levels = serving.national_levels(source)
+    pool = serving.national_pool(source, postcodes, SPLIT, levels)
+    made: list[str] = []
+
+    def batch(area: str, fail: bool = False) -> serving.Batch:
+        def make() -> tuple[pl.DataFrame, pl.DataFrame]:
+            if fail:
+                raise MemoryError("stopped part way")
+            made.append(area)
+            region = serving.read_areas(source, postcodes, [area])
+            homes = serving.homes_as_of(
+                region, SPLIT, national=national, areas=[area], levels=levels, pool=pool
+            )
+            return homes, serving.recent_sales(region, SPLIT, areas=[area])
+
+        return make
+
+    def count() -> int:
+        with psycopg.connect(url) as db:
+            return db.execute("select count(*) from homes").fetchall()[0][0]
+
+    serving.load_batches([batch("ZZ")], {"as_of": "before"}, url)
+    before = count()
+    plan = {"as_of": "2026-08-15", "batches": [["ZZ"], ["YY"]]}
+    with pytest.raises(MemoryError):
+        serving.load_batches([batch("ZZ"), batch("YY", fail=True)], plan, url)
+    assert count() == before  # the site still has the old homes
+
+    made.clear()
+    serving.load_batches([batch("ZZ"), batch("YY")], plan, url)
+    assert made == ["YY"]  # carried on after the batch already done
+    full = serving.slim(serving.add_location(add_keys(pl.read_parquet(source)), postcodes))
+    assert count() == serving.homes_as_of(full, SPLIT).height
+    with psycopg.connect(url) as db:
+        assert db.execute("select value from about where key = 'as_of'").fetchone() == (
+            '"2026-08-15"',
+        )
+        placed = db.execute("select count(*) from homes where place is not null").fetchall()
+        assert placed[0][0] > 0
+        streets = db.execute("select count(*), sum(homes) from streets").fetchall()[0]
+        assert 0 < streets[0] <= streets[1] <= count()

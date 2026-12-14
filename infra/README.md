@@ -18,8 +18,13 @@ Add the Ordnance Survey key to the `os-maps-key` secret with `gcloud secrets ver
 **Costs:** the smallest Cloud SQL machine is the main one. Cloud Run runs nothing when nobody visits
 and at most two copies at once. The budget alert warns; it doesn't stop spending.
 
-**Loading data:** through the Cloud SQL Auth Proxy as the `loader` user, with `READER_PASSWORD` set
-so the load also makes the read-only `reader` user the site connects as.
+**Loading data:** the country is loaded locally with `load-country --no-swap`, which leaves the new
+tables ready but not yet in use. A compressed `pg_dump` of them goes to the `PROJECT-imports`
+bucket (files there are deleted after 3 days), and `gcloud sql import sql` loads it on Google's
+side, as the `loader` user. Then `houseprices swap-in`, through the Cloud SQL Auth Proxy with
+`READER_PASSWORD` set, puts the new tables in use in one step and gives the read-only `reader`
+user the site connects as access to them. Small loads such as one county can go straight through
+the proxy.
 
 **Building:** `gcloud builds submit --config cloudbuild.yaml` with the `house-prices-builder`
 service account; the model bundle comes from the `PROJECT-models` bucket, not git.

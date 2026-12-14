@@ -111,11 +111,11 @@ public class DatabaseTests : IClassFixture<DatabaseTests.App>
             Assert.All(sales, s => Assert.Equal(home.Type, s.Type));
             var metres = sales.Where(s => s.Metres is not null).Select(s => s.Metres!.Value).ToArray();
             Assert.All(metres, m => Assert.InRange(m, 0, PostgresHomeStore.NearbyMetres));
-            // Positions for the map: all in or near County Durham.
+            // Positions for the map: all in England and Wales.
             Assert.All(sales.Where(s => s.Metres is not null), s =>
             {
-                Assert.InRange(s.Where!.Lat, 54.0, 55.5);
-                Assert.InRange(s.Where.Lon, -2.6, -0.8);
+                Assert.InRange(s.Where!.Lat, 49.8, 55.9);
+                Assert.InRange(s.Where.Lon, -6.5, 1.8);
             });
             Assert.Equal(metres.Order(), metres);
             // Two years of sales registered by the estimate date, 15 August 2026.

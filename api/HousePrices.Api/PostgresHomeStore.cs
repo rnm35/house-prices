@@ -15,14 +15,37 @@ public sealed class PostgresHomeStore(NpgsqlDataSource db) : IHomeStore
 
     public async Task<IReadOnlyList<Address>> Search(string query, int limit, CancellationToken cancel)
     {
-        // A postcode lists its homes in street order; anything else is matched loosely on the
-        // number and street, so "24 dene terace" still finds 24 DENE TERRACE.
+        // A postcode lists its homes in street order. Anything else is a house and a street, and
+        // perhaps a town, matched loosely: the streets are searched first, as there are far fewer
+        // of them, then their homes. "24 dene terace" still finds 24 DENE TERRACE.
         var postcode = Addresses.AsPostcode(query);
         await using var cmd = postcode is null
             ? db.CreateCommand("""
-                select id, saon, paon, street, postcode, type from homes
-                where (coalesce(paon, '') || ' ' || coalesce(street, '')) % @text
-                order by similarity(coalesce(paon, '') || ' ' || coalesce(street, ''), @text) desc, id
+                with tries as (select * from unnest(@houses, @rests) as t(house, rest)),
+                matched as (
+                    -- Close within the street and town, and close as a whole: "CHURCH ROAD" over
+                    -- "NEW CHURCH ROAD", and "DENE TERRACE DURHAM" over "DURHAM TERRACE".
+                    select t.house, s.street, s.outward, s.homes, s.score
+                    from tries t cross join lateral (
+                        select street, outward, homes,
+                               word_similarity(t.rest, words) + similarity(t.rest, words) as score
+                        from streets
+                        where t.rest <% words
+                        order by score desc, homes desc
+                        limit 30) s),
+                found as (
+                    -- The house as its number or name first, then as a flat in a building.
+                    select distinct on (h.id) h.id, h.saon, h.paon, h.street, h.postcode, h.type, h.outward,
+                           case when m.house = '' then 0
+                                when m.house in (h.paon, concat_ws(' ', h.saon, h.paon)) then 2
+                                else 1 end as fit,
+                           m.score, m.homes
+                    from homes h join matched m using (outward, street)
+                    where m.house = '' or m.house in (h.paon, h.saon, concat_ws(' ', h.saon, h.paon))
+                    order by h.id, fit desc, m.score desc)
+                select id, saon, paon, street, postcode, type from found
+                order by fit desc, score desc, homes desc, outward, street,
+                         nullif(substring(paon from '^[0-9]+'), '')::int nulls last, paon, saon, id
                 limit @limit
                 """)
             : db.CreateCommand("""
@@ -31,7 +54,9 @@ public sealed class PostgresHomeStore(NpgsqlDataSource db) : IHomeStore
                 order by street, nullif(substring(paon from '^[0-9]+'), '')::int nulls last, paon, saon
                 limit @limit
                 """);
-        cmd.Parameters.AddWithValue("text", query.Trim().ToUpperInvariant());
+        var tries = Addresses.HouseAndStreet(query);
+        cmd.Parameters.AddWithValue("houses", tries.Select(t => t.House).ToArray());
+        cmd.Parameters.AddWithValue("rests", tries.Select(t => t.Street).ToArray());
         cmd.Parameters.AddWithValue("postcode", postcode?.Replace(" ", "") ?? "");
         cmd.Parameters.AddWithValue("limit", limit);
         var found = new List<Address>();
@@ -51,11 +76,12 @@ public sealed class PostgresHomeStore(NpgsqlDataSource db) : IHomeStore
 
         var columns = Enumerable.Range(0, r.FieldCount).ToDictionary(r.GetName);
         string? S(string name) => Text(r, columns[name]);
-        // Every double column is a model input, named as Python names it.
+        // Every floating-point column is a model input, named as Python names it.
         int lat = r.FieldCount - 2, lon = r.FieldCount - 1;
         var numbers = Enumerable.Range(0, lat)
-            .Where(i => r.GetDataTypeName(i) == "double precision")
-            .ToDictionary(r.GetName, i => r.IsDBNull(i) ? (double?)null : r.GetDouble(i));
+            .Where(i => r.GetDataTypeName(i) is "real" or "double precision")
+            .ToDictionary(r.GetName, i => r.IsDBNull(i) ? (double?)null
+                : r.GetDataTypeName(i) == "real" ? r.GetFloat(i) : r.GetDouble(i));
         var facts = new Home
         {
             Type = S("type")!,
