@@ -13,3 +13,6 @@ logs/
 /model/
 api/**/bin/
 api/**/obj/
+
+# Built by npm run build in site/
+api/HousePrices.Api/wwwroot/

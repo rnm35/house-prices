@@ -13,6 +13,21 @@ builder.Services.AddSingleton<IHomeStore>(_ => new PostgresHomeStore(NpgsqlDataS
         ? text : PostgresHomeStore.FromSettings(Environment.GetEnvironmentVariable))));
 
 var app = builder.Build();
+
+// No cookies, no third parties: the page may only load what this service sends.
+app.Use(async (context, next) =>
+{
+    var headers = context.Response.Headers;
+    headers.ContentSecurityPolicy =
+        "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'";
+    headers.XContentTypeOptions = "nosniff";
+    headers["Referrer-Policy"] = "no-referrer";
+    await next();
+});
+// The React site, built into wwwroot by `npm run build` in site/.
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 var api = app.MapGroup("/api");
 
 api.MapGet("/addresses", async (string? q, int? limit, IHomeStore store, CancellationToken cancel) =>

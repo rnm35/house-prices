@@ -27,3 +27,22 @@ jobs:
           dotnet-version: "10.0.x"
       - run: dotnet format api/HousePrices.slnx --verify-no-changes
       - run: dotnet test api/HousePrices.slnx
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

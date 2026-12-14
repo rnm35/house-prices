@@ -104,6 +104,15 @@ public class EndpointTests : IClassFixture<EndpointTests.App>
         Assert.Equal("2026-08-15", about!["as_of"].GetString());
     }
 
+    [Fact]
+    public async Task Every_answer_forbids_outside_content_and_unknown_api_paths_are_not_found()
+    {
+        var response = await _client.GetAsync("/api/about");
+        Assert.Contains("default-src 'self'", response.Headers.GetValues("Content-Security-Policy").Single());
+        Assert.Equal("nosniff", response.Headers.GetValues("X-Content-Type-Options").Single());
+        Assert.Equal(HttpStatusCode.NotFound, (await _client.GetAsync("/api/nothing-here")).StatusCode);
+    }
+
     [Theory]
     [InlineData("dl17 0ht", "DL17 0HT")]
     [InlineData("DL170HT", "DL17 0HT")]

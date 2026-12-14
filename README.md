@@ -1,7 +1,7 @@
 # House prices
 
 Estimates what a home in England or Wales would sell for, with a range meant to be right 80% of the time.
-Early development: there is no website yet.
+In development: the site runs locally (County Durham only) and isn't online yet.
 
 | Sales in | Homes | Sales | Typical miss | Range right | Range width |
 |---|---|---:|---:|---:|---:|
@@ -56,6 +56,14 @@ dotnet run --project api/HousePrices.Api
 Loading one county reads only the sales near it (about 3 GB of memory, not 7 GB) and gives the same
 facts as using the whole country, which a test checks. Homes are matched by their postcode's latest
 county, since County Durham was called Durham before 2009.
+
+### The site
+
+A React and TypeScript site in `site/`: search by postcode or address, see the estimate, range and
+reasons, check an asking price against the range, and see similar sales nearby. It works by keyboard
+and on phones, sets no cookies, and loads nothing from other sites. `npm run build` puts it in the
+API's `wwwroot`, so `dotnet run` serves both; `npm run dev` runs it on its own against the API.
+`npm test` runs its tests with no API needed.
 
 [How the pipeline works](docs/pipeline.md). The official file is updated monthly, so your numbers may differ slightly. `uv run pytest` needs no download.
 
