@@ -59,6 +59,14 @@ resource "google_service_account_iam_member" "deployer_acts_as" {
   member             = google_service_account.deployer.member
 }
 
+# Cloud Run checks that whoever deploys can read the container being deployed.
+resource "google_artifact_registry_repository_iam_member" "deployer_reads" {
+  repository = google_artifact_registry_repository.app.name
+  location   = var.region
+  role       = "roles/artifactregistry.reader"
+  member     = google_service_account.deployer.member
+}
+
 # Deploy new versions of this one service, and nothing else.
 resource "google_cloud_run_v2_service_iam_member" "deployer" {
   name     = google_cloud_run_v2_service.app.name
