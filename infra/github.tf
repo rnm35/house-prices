@@ -48,11 +48,12 @@ resource "google_storage_bucket_iam_member" "deployer_uploads" {
   member = google_service_account.deployer.member
 }
 
-# Act as the builder (for builds) and the app (for new versions of the service).
+# Act as the builder (for builds), the app and the scorer (for new versions of the service and job).
 resource "google_service_account_iam_member" "deployer_acts_as" {
   for_each = {
     builder = google_service_account.builder.name
     app     = google_service_account.app.name
+    scorer  = google_service_account.scorer.name
   }
   service_account_id = each.value
   role               = "roles/iam.serviceAccountUser"

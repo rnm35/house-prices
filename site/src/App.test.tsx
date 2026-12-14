@@ -178,3 +178,100 @@ test('an unknown home says so', async () => {
   render(<App />)
   expect(await screen.findByRole('alert')).toHaveTextContent("We don't have that home.")
 })
+
+const scored = (released: string, miss: number) => ({
+  released,
+  fingerprint: 'cd3c57c94e4123bf',
+  asOf: '2026-08-15',
+  rows: 95_542,
+  additions: 90_316,
+  counted: 40_832,
+  scored: 36_050,
+  scoredAt: `${released}T09:00:00Z`,
+  scores: [
+    {
+      group: 'all homes',
+      sales: 36_050,
+      typicalMiss: miss,
+      within10: 0.62,
+      within20: 0.89,
+      rangeRight: 0.792,
+      rangeWidth: 0.33,
+    },
+    {
+      group: 'flat',
+      sales: 5552,
+      typicalMiss: 0.087,
+      within10: 0.6,
+      within20: 0.85,
+      rangeRight: 0.779,
+      rangeWidth: 0.34,
+    },
+    {
+      group: 'estimate under 150k',
+      sales: 3728,
+      typicalMiss: 0.104,
+      within10: 0.5,
+      within20: 0.8,
+      rangeRight: 0.777,
+      rangeWidth: 0.42,
+    },
+    {
+      group: 'sold 2026-09',
+      sales: 18_395,
+      typicalMiss: 0.077,
+      within10: 0.6,
+      within20: 0.9,
+      rangeRight: 0.798,
+      rangeWidth: 0.33,
+    },
+    {
+      group: 'county: GREATER LONDON',
+      sales: 3262,
+      typicalMiss: 0.082,
+      within10: 0.6,
+      within20: 0.9,
+      rangeRight: 0.786,
+      rangeWidth: 0.33,
+    },
+  ],
+})
+
+const models = [{ fingerprint: 'cd3c57c94e4123bf', asOf: '2026-08-15', firstSeen: '2026-12-15T09:00:00Z' }]
+
+test('the scorecard shows the latest file, month by month and where it does worse', async () => {
+  window.history.replaceState(null, '', '/scorecard')
+  fakeApi({
+    '/api/about': { as_of: '2026-08-15', counties: 'all', model: 'cd3c57c94e4123bf' },
+    '/api/scorecard': { models, releases: [scored('2027-01-29', 0.081), scored('2026-12-30', 0.078)] },
+  })
+  render(<App />)
+  const latest = await screen.findByRole('region', { name: 'Latest: the file published 29 January 2027' })
+  expect(latest).toHaveTextContent('Typical miss8.1%')
+  expect(latest).toHaveTextContent('Sold within the range79.2%')
+  expect(latest).toHaveTextContent('the site already knew 88.3% of those homes')
+  expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
+
+  const [overTime, breakdown] = screen.getAllByRole('table')
+  expect(overTime).toHaveTextContent('30 December 202636,0507.8%79.2%cd3c57c9')
+  expect(breakdown).toHaveTextContent('Flat5,5528.7%77.9%')
+  expect(breakdown).toHaveTextContent('Estimated under £150k')
+  expect(breakdown).toHaveTextContent('Sold in September 2026')
+  expect(breakdown).toHaveTextContent('Greater London3,2628.2%78.6%')
+})
+
+test('before any file is scored, the scorecard says so and names the model', async () => {
+  window.history.replaceState(null, '', '/scorecard')
+  fakeApi({
+    '/api/about': { as_of: '2026-08-15', counties: 'all', model: null },
+    '/api/scorecard': { models, releases: [] },
+  })
+  render(<App />)
+  expect(await screen.findByText(/No monthly file has been scored yet/)).toBeInTheDocument()
+  expect(screen.getByText(/recorded on 15 December 2026/)).toHaveTextContent('cd3c57c94e4123bf')
+})
+
+test('the footer links to the scorecard', async () => {
+  render(<App />)
+  expect(await screen.findByRole('link', { name: 'How accurate it has been' })).toHaveAttribute('href', '/scorecard')
+})

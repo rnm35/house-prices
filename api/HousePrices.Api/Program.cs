@@ -5,8 +5,8 @@ using Npgsql;
 var builder = WebApplication.CreateBuilder(args);
 
 // The model bundle from `houseprices export`, relative to this project unless given in full.
-builder.Services.AddSingleton(_ => new Estimator(Path.GetFullPath(
-    builder.Configuration["ModelFolder"] ?? "../../model", builder.Environment.ContentRootPath)));
+var modelFolder = Path.GetFullPath(builder.Configuration["ModelFolder"] ?? "../../model", builder.Environment.ContentRootPath);
+builder.Services.AddSingleton(_ => new Estimator(modelFolder));
 // ConnectionStrings:Homes if given, otherwise the usual PGHOST, PGUSER, PGPASSWORD... settings.
 builder.Services.AddSingleton(_ => NpgsqlDataSource.Create(
     builder.Configuration.GetConnectionString("Homes") is { Length: > 0 } text
@@ -15,6 +15,23 @@ builder.Services.AddSingleton(s => new Streets(s.GetRequiredService<NpgsqlDataSo
 builder.Services.AddSingleton<IHomeStore>(s =>
     new PostgresHomeStore(s.GetRequiredService<NpgsqlDataSource>(), s.GetRequiredService<Streets>()));
 builder.Services.AddSingleton<IVisits>(s => new PostgresVisits(s.GetRequiredService<NpgsqlDataSource>()));
+builder.Services.AddSingleton<IScorecard>(s => new PostgresScorecard(s.GetRequiredService<NpgsqlDataSource>()));
+var fingerprint = File.Exists(Path.Combine(modelFolder, "model.onnx")) ? ModelFingerprint.Of(modelFolder) : null;
+
+// `HousePrices.Api score`: the monthly scorecard, run as a Cloud Run job from the same container,
+// so it uses exactly the model and facts the site shows. See ScorecardJob.
+if (args.FirstOrDefault() == "score")
+{
+    // Looking up tens of thousands of homes takes longer than a visitor would wait, so allow it.
+    await using var db = NpgsqlDataSource.Create(new NpgsqlConnectionStringBuilder(
+        builder.Configuration.GetConnectionString("Homes") is { Length: > 0 } homes
+            ? homes : PostgresHomeStore.FromSettings(Environment.GetEnvironmentVariable))
+    { CommandTimeout = 600 }.ConnectionString);
+    using var model = new Estimator(modelFolder);
+    using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
+    Environment.ExitCode = await ScorecardJob.Run(args, db, model, modelFolder, http, Console.Out, Console.Error, default);
+    return;
+}
 
 // Map tiles: the key comes from OsMaps:Key (or the OsMaps__Key environment setting).
 builder.Services.AddMemoryCache(o => o.SizeLimit = 200_000_000);  // bytes of tiles kept
@@ -51,6 +68,8 @@ app.Use(async (context, next) =>
 // The React site, built into wwwroot by `npm run build` in site/.
 app.UseDefaultFiles();
 app.UseStaticFiles();
+// The scorecard is a page of the same site, at its own address.
+app.MapFallbackToFile("/scorecard", "index.html");
 
 var api = app.MapGroup("/api");
 
@@ -107,7 +126,17 @@ api.MapGet("/tiles/{z:int}/{x:int}/{y:int}.png",
 api.MapGet("/visits", async (int? days, IVisits visits, CancellationToken cancel) =>
     Results.Ok(await visits.Recent(Math.Clamp(days ?? 30, 1, 366), cancel)));
 
-api.MapGet("/about", async (IHomeStore store, CancellationToken cancel) => Results.Ok(await store.About(cancel)));
+api.MapGet("/about", async (IHomeStore store, CancellationToken cancel) =>
+{
+    var about = new Dictionary<string, object?>((await store.About(cancel)).ToDictionary(p => p.Key, p => (object?)p.Value))
+    {
+        ["model"] = fingerprint,
+    };
+    return Results.Ok(about);
+});
+
+// How close the estimates shown were to the sales each monthly file added. Public.
+api.MapGet("/scorecard", async (IScorecard scorecard, CancellationToken cancel) => Results.Ok(await scorecard.Read(cancel)));
 
 app.Run();
 

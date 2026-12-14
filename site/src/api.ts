@@ -61,6 +61,44 @@ export interface Sale {
 export interface About {
   as_of: string
   counties: string[] | 'all'
+  /** The model in use, named by a hash of its files. */
+  model: string | null
+}
+
+/** How close the estimates were for one group of sales. Shares are 0-1. */
+export interface Score {
+  group: string
+  sales: number
+  typicalMiss: number
+  within10: number
+  within20: number
+  rangeRight: number
+  rangeWidth: number
+}
+
+/** A model, recorded when it was first in use. */
+export interface ModelRecord {
+  fingerprint: string
+  asOf: string
+  firstSeen: string
+}
+
+/** One monthly Land Registry file, scored. */
+export interface ReleaseScores {
+  released: string
+  fingerprint: string
+  asOf: string
+  rows: number
+  additions: number
+  counted: number
+  scored: number
+  scoredAt: string
+  scores: Score[]
+}
+
+export interface Scorecard {
+  models: ModelRecord[]
+  releases: ReleaseScores[]
 }
 
 export class NotFound extends Error {}
@@ -88,3 +126,5 @@ export const getMap = (signal?: AbortSignal) =>
   )
 
 export const getAbout = (signal?: AbortSignal) => get<About>('/api/about', signal)
+
+export const getScorecard = (signal?: AbortSignal) => get<Scorecard>('/api/scorecard', signal)

@@ -93,6 +93,15 @@ tiles and keeps copies for a week, so the key stays on the server and visitors' 
 Ordnance Survey. Put a key from the [OS Data Hub](https://osdatahub.os.uk/) (free OpenData plan) in
 `.env` as `OsMaps__Key`; without one the site works as before, with no map.
 
+### The scorecard
+
+Every month the site checks itself against the sales Land Registry has just registered: each sale of a
+home the site knows is compared with the estimate it was already showing. The model in use is recorded
+before each file comes out, so nothing is scored with hindsight. Results are public at `/scorecard`. It runs
+unattended: a Cloud Run job, using the site's own container, started daily by Cloud Scheduler, with an email
+if anything looks wrong. On November 2026's file, as a trial: 36,050 sales, 7.8% typical miss, 79.2% within
+the range. [How it works](docs/scorecard.md).
+
 [How the pipeline works](docs/pipeline.md). The official file is updated monthly, so your numbers may differ slightly. `uv run pytest` needs no download.
 
 Data sources and credits: [docs/data.md](docs/data.md). Estimates are not valuations or advice.

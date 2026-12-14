@@ -251,3 +251,30 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
+.headline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 0.5rem 0;
+}
+
+.headline dt {
+  color: var(--muted);
+  font-size: 0.925rem;
+}
+
+.headline dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+th[scope='row'] {
+  font-weight: normal;
+}
+
+.group-title {
+  padding-top: 1rem;
+  font-weight: 700;
+}

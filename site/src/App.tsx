@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { type About, getAbout } from './api'
 import { day } from './format'
 import { HomeView } from './HomeView'
+import { ScorecardView } from './ScorecardView'
 import { Search } from './Search'
 
 /** The chosen home is kept in the address (?home=123), so it can be shared and Back works. */
@@ -9,6 +10,9 @@ const homeFromUrl = () => {
   const id = Number(new URLSearchParams(window.location.search).get('home'))
   return Number.isInteger(id) && id > 0 ? id : null
 }
+
+/** The scorecard has its own address, /scorecard; everything else is the search. */
+const onScorecard = () => window.location.pathname === '/scorecard'
 
 export default function App() {
   const [homeId, setHomeId] = useState(homeFromUrl)
@@ -36,13 +40,25 @@ export default function App() {
         </p>
       </header>
       <main>
-        <Search onChoose={(address) => choose(address.id)} />
-        {homeId !== null && <HomeView key={homeId} id={homeId} />}
+        {onScorecard() ? (
+          <>
+            <p>
+              <a href="/">Find a home</a>
+            </p>
+            <ScorecardView />
+          </>
+        ) : (
+          <>
+            <Search onChoose={(address) => choose(address.id)} />
+            {homeId !== null && <HomeView key={homeId} id={homeId} />}
+          </>
+        )}
       </main>
       <footer>
         {about && <p>Estimates as of {day(about.as_of)}.</p>}
         <p>
-          Not a valuation or advice. No cookies, no tracking: <a href="/privacy.html">privacy</a>.
+          Not a valuation or advice. <a href="/scorecard">How accurate it has been</a>. No cookies, no tracking:{' '}
+          <a href="/privacy.html">privacy</a>.
         </p>
         <p className="small">
           Contains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under the Open

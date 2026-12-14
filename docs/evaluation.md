@@ -15,6 +15,12 @@ homes had no earlier sale; in Jul-Aug 2026 it's 14% so far, because homes new to
 appear. So development now also scores **Jul-Aug 2025** (learning from Jan 2024-Apr 2025), which is the fairer
 headline. The final test goes ahead as planned, then is scored again six months later and both are reported.
 
+**Added 14 Dec 2026, before the final test.** The monthly [scorecard](scorecard.md) publishes how the live
+model does on each month's new sales, so October and November 2026 sales will be scored before the final
+test, as they are registered. The live model is the one already chosen, and no model will be trained, tuned
+or put in use until the final test has been scored. The scorecard compares the estimates the site showed
+(facts as of 15 Aug 2026) with later sales, which isn't the final test's method, so both are reported.
+
 **Headline measures**
 
 - *Typical miss*: the middle error, as a share of the real price. Half of estimates are closer.

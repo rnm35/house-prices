@@ -23,6 +23,7 @@ public class EndpointTests : IClassFixture<EndpointTests.App>
             {
                 s.AddSingleton<IHomeStore>(Store);
                 s.AddSingleton<IVisits>(new NoVisits());
+                s.AddSingleton<IScorecard>(new OneScorecard());
             });
         }
     }
@@ -34,6 +35,17 @@ public class EndpointTests : IClassFixture<EndpointTests.App>
 
         public Task<IReadOnlyList<DayVisits>> Recent(int days, CancellationToken cancel) =>
             Task.FromResult<IReadOnlyList<DayVisits>>([]);
+    }
+
+    /// <summary>One release's scores, as the database would give them.</summary>
+    private sealed class OneScorecard : IScorecard
+    {
+        public static readonly ScorecardView View = new(
+            [new("cd3c57c94e4123bf", new(2026, 8, 15), null, new(2026, 12, 15, 9, 0, 0, TimeSpan.Zero))],
+            [new(new(2026, 12, 30), "cd3c57c94e4123bf", new(2026, 8, 15), 95_000, 90_000, 40_000, 36_000,
+                 new(2026, 12, 30, 9, 0, 0, TimeSpan.Zero), [new("all homes", 36_000, 0.078, 0.62, 0.89, 0.79, 0.33)])]);
+
+        public Task<ScorecardView> Read(CancellationToken cancel) => Task.FromResult(View);
     }
 
     private static readonly JsonSerializerOptions Web = new(JsonSerializerDefaults.Web);
@@ -141,5 +153,19 @@ public class EndpointTests : IClassFixture<EndpointTests.App>
     {
         Assert.Equal("FLAT 2, 24 DENE TERRACE", Addresses.Join("FLAT 2", "24", "DENE TERRACE"));
         Assert.Equal("ROSE COTTAGE", Addresses.Join("", "ROSE COTTAGE", null));
+    }
+
+    [Fact]
+    public async Task The_scorecard_and_the_model_in_use_are_public()
+    {
+        var scorecard = await _client.GetFromJsonAsync<JsonElement>("/api/scorecard", Web);
+        var release = scorecard.GetProperty("releases")[0];
+        Assert.Equal("2026-12-30", release.GetProperty("released").GetString());
+        Assert.Equal(0.078, release.GetProperty("scores")[0].GetProperty("typicalMiss").GetDouble());
+        Assert.Equal("cd3c57c94e4123bf", scorecard.GetProperty("models")[0].GetProperty("fingerprint").GetString());
+
+        var about = await _client.GetFromJsonAsync<JsonElement>("/api/about", Web);
+        Assert.Equal(ModelFingerprint.Of(App.Folder), about.GetProperty("model").GetString());
+        Assert.Equal("2026-08-15", about.GetProperty("as_of").GetString());
     }
 }

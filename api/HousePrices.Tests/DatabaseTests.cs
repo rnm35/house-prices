@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using System.Net.Http.Json;
 using System.Text.Json;
 using HousePrices.Api;
@@ -58,9 +59,10 @@ public class DatabaseTests : IClassFixture<DatabaseTests.App>
 
     private const double MostDifferent = 1e-4;  // in log price, as in the parity tests
     private static readonly JsonSerializerOptions Web = new(JsonSerializerDefaults.Web);
+    private readonly App _app;
     private readonly HttpClient _client;
 
-    public DatabaseTests(App app) => _client = app.CreateClient();
+    public DatabaseTests(App app) => (_app, _client) = (app, app.CreateClient());
 
     private sealed record HomeAnswer(long Id, string Address, string Postcode, string Type, Estimate Estimate);
 
@@ -123,5 +125,25 @@ public class DatabaseTests : IClassFixture<DatabaseTests.App>
             found += sales.Length;
         }
         Assert.True(found > 100, $"only {found} similar sales for 30 homes");
+    }
+
+    [LocalDatabaseFact]
+    public async Task Homes_found_by_key_are_the_same_as_by_id()
+    {
+        var db = _app.Services.GetRequiredService<Npgsql.NpgsqlDataSource>();
+        var keys = new Dictionary<string, long>();
+        await using (var cmd = db.CreateCommand("select home, id from homes where home is not null order by id limit 50"))
+        await using (var r = await cmd.ExecuteReaderAsync())
+            while (await r.ReadAsync()) keys[r.GetString(0)] = r.GetInt64(1);
+        var store = (PostgresHomeStore)_app.Services.GetRequiredService<IHomeStore>();
+
+        var found = await store.GetByKeys([.. keys.Keys, "NO SUCH|HOME||"], default);
+        Assert.Equal(keys.Count, found.Count);
+        foreach (var (key, id) in keys.Take(5))
+        {
+            var byId = (await store.Get(id, default))!;
+            Assert.Equal((byId.Id, byId.Address, byId.Facts.Numbers.Count), (found[key].Id, found[key].Address, found[key].Facts.Numbers.Count));
+            Assert.Equal(byId.Facts.Numbers, found[key].Facts.Numbers);
+        }
     }
 }

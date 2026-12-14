@@ -28,3 +28,8 @@ variable "github_repository" {
   type        = string
   default     = "rnm35/house-prices"
 }
+
+variable "alert_email" {
+  description = "Where scorecard alerts are emailed. Kept in terraform.tfvars, out of git."
+  type        = string
+}

@@ -74,8 +74,30 @@ public sealed class PostgresHomeStore(NpgsqlDataSource db, Streets streets) : IH
         await using var cmd = db.CreateCommand($"select *, {LatLon} from homes where id = @id");
         cmd.Parameters.AddWithValue("id", id);
         await using var r = await cmd.ExecuteReaderAsync(cancel);
-        if (!await r.ReadAsync(cancel)) return null;
+        return await r.ReadAsync(cancel) ? ReadHome(r) : null;
+    }
 
+    /// <summary>
+    /// Homes by their key ("postcode|paon|saon|street", as Python makes it), for scoring later
+    /// sales. Keys of homes the site doesn't know are left out.
+    /// </summary>
+    public async Task<Dictionary<string, StoredHome>> GetByKeys(IReadOnlyList<string> keys, CancellationToken cancel)
+    {
+        var found = new Dictionary<string, StoredHome>();
+        foreach (var chunk in keys.Distinct().Order(StringComparer.Ordinal).Chunk(5_000))
+        {
+            await using var cmd = db.CreateCommand($"select *, {LatLon} from homes where home = any(@keys)");
+            cmd.Parameters.AddWithValue("keys", chunk);
+            await using var r = await cmd.ExecuteReaderAsync(cancel);
+            var home = r.GetOrdinal("home");
+            while (await r.ReadAsync(cancel)) found[r.GetString(home)] = ReadHome(r);
+        }
+        return found;
+    }
+
+    /// <summary>A row of <c>select *, latitude, longitude from homes</c>.</summary>
+    private static StoredHome ReadHome(DbDataReader r)
+    {
         var columns = Enumerable.Range(0, r.FieldCount).ToDictionary(r.GetName);
         string? S(string name) => Text(r, columns[name]);
         // Every floating-point column is a model input, named as Python names it.
@@ -94,8 +116,9 @@ public sealed class PostgresHomeStore(NpgsqlDataSource db, Streets streets) : IH
         };
         var lastDate = r.IsDBNull(columns["last_date"]) ? (DateOnly?)null
             : r.GetFieldValue<DateOnly>(columns["last_date"]);
-        return new(id, Addresses.Join(S("saon"), S("paon"), S("street")), S("postcode")!, S("sector"),
-                   lastDate, numbers.GetValueOrDefault("east"), numbers.GetValueOrDefault("north"), facts, Where(r, lat, lon));
+        return new(r.GetInt64(columns["id"]), Addresses.Join(S("saon"), S("paon"), S("street")), S("postcode")!,
+                   S("sector"), lastDate, numbers.GetValueOrDefault("east"), numbers.GetValueOrDefault("north"),
+                   facts, Where(r, lat, lon));
     }
 
     public async Task<IReadOnlyList<Sale>> SimilarNearby(StoredHome home, int limit, CancellationToken cancel)
