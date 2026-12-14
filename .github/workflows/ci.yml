@@ -46,3 +46,43 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+  deploy:
+    # Only after every check passes, and only for main. Signs in to Google Cloud with a
+    # short-lived token from GitHub: no stored keys (see infra/github.tf).
+    needs: [check, api, site]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PROJECT: house-prices-517711
+      REGION: europe-west2
+    steps:
+      - uses: actions/checkout@v7
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/905626283817/locations/global/workloadIdentityPools/github/providers/house-prices
+          service_account: house-prices-deployer@house-prices-517711.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v3
+        with:
+          project_id: house-prices-517711
+      - name: Build the container
+        run: >-
+          gcloud builds submit --config cloudbuild.yaml --region "$REGION"
+          --substitutions "_TAG=$GITHUB_SHA"
+          --service-account "projects/$PROJECT/serviceAccounts/house-prices-builder@$PROJECT.iam.gserviceaccount.com"
+          --gcs-source-staging-dir "gs://$PROJECT-builds/source" --suppress-logs
+      - name: Deploy it
+        run: >-
+          gcloud run services update house-prices --region "$REGION"
+          --image "$REGION-docker.pkg.dev/$PROJECT/house-prices/app:$GITHUB_SHA"
+      - name: Check the live site answers
+        run: |
+          url=$(gcloud run services describe house-prices --region "$REGION" --format 'value(status.url)')
+          curl -sf --retry 3 "$url/api/about" | grep -q '"as_of"'
+          curl -sf --retry 3 "$url/" | grep -q '<div id="root">'

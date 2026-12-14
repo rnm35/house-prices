@@ -23,3 +23,7 @@ so the load also makes the read-only `reader` user the site connects as.
 
 **Building:** `gcloud builds submit --config cloudbuild.yaml` with the `house-prices-builder`
 service account; the model bundle comes from the `PROJECT-models` bucket, not git.
+
+**Deploying:** automatic. After CI passes on `main`, GitHub Actions signs in with Workload Identity
+Federation (no stored keys; only this repository's `main` branch is accepted), builds the container
+with Cloud Build, deploys it to Cloud Run, and checks the live site answers.
