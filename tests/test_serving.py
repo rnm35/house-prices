@@ -116,10 +116,18 @@ def test_the_site_reads_as_a_user_that_cannot_change_anything(
     monkeypatch.setenv("READER_PASSWORD", "made-up-for-this-test")
     url = os.environ["TEST_DATABASE_URL"]
     serving.load(homes, recent, {"as_of": "2026-08-15"}, url)
+    with psycopg.connect(url) as db:
+        db.execute("insert into visits values (current_date, 'page', 7)")
     serving.load(homes, recent, {"as_of": "2026-08-15"}, url)  # again: the user already exists
 
     reader = make_conninfo(url, user="reader", password="made-up-for-this-test")
     with psycopg.connect(reader) as db:
         assert db.execute("select count(*) from homes").fetchone() == (homes.height,)
-        with pytest.raises(psycopg.errors.InsufficientPrivilege):
-            db.execute("delete from homes")
+        # Visit counts survive a reload, and the site may add to them...
+        assert db.execute("select count from visits").fetchone() == (7,)
+        db.execute("update visits set count = count + 1")
+        # ...but change nothing else.
+        for change in ("delete from homes", "delete from visits", "drop table about"):
+            with pytest.raises(psycopg.errors.InsufficientPrivilege):
+                db.execute(change)
+            db.rollback()

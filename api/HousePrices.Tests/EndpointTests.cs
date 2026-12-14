@@ -19,8 +19,21 @@ public class EndpointTests : IClassFixture<EndpointTests.App>
         protected override void ConfigureWebHost(Microsoft.AspNetCore.Hosting.IWebHostBuilder builder)
         {
             builder.UseSetting("ModelFolder", Folder);
-            builder.ConfigureServices(s => s.AddSingleton<IHomeStore>(Store));
+            builder.ConfigureServices(s =>
+            {
+                s.AddSingleton<IHomeStore>(Store);
+                s.AddSingleton<IVisits>(new NoVisits());
+            });
         }
+    }
+
+    /// <summary>Visits are tested in VisitTests; here they're ignored.</summary>
+    private sealed class NoVisits : IVisits
+    {
+        public Task Count(string kind, CancellationToken cancel) => Task.CompletedTask;
+
+        public Task<IReadOnlyList<DayVisits>> Recent(int days, CancellationToken cancel) =>
+            Task.FromResult<IReadOnlyList<DayVisits>>([]);
     }
 
     private static readonly JsonSerializerOptions Web = new(JsonSerializerDefaults.Web);

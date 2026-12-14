@@ -1,7 +1,7 @@
 # House prices
 
 Estimates what a home in England or Wales would sell for, with a range meant to be right 80% of the time.
-In development: the site runs locally (County Durham only) and isn't online yet.
+Online for County Durham, on Google Cloud. Deployed automatically when checks pass on main.
 
 | Sales in | Homes | Sales | Typical miss | Range right | Range width |
 |---|---|---:|---:|---:|---:|
@@ -65,6 +65,11 @@ table. It works by keyboard
 and on phones, sets no cookies, and loads nothing from other sites. `npm run build` puts it in the
 API's `wwwroot`, so `dotnet run` serves both; `npm run dev` runs it on its own against the API.
 `npm test` runs its tests with no API needed.
+
+**Privacy:** no cookies or tracking ([privacy page](site/public/privacy.html)). Visits are counted on
+the server as two daily totals, pages opened and estimates looked at, with nothing about the visitor
+kept; robots and scripts aren't counted. Cloud Run's request logs, which would hold IP addresses and
+searches, are switched off. `GET /api/visits` gives the daily totals.
 
 The map uses the Ordnance Survey Maps API (free OS OpenData, zoom 7 to 16 only). The API fetches the
 tiles and keeps copies for a week, so the key stays on the server and visitors' browsers never contact

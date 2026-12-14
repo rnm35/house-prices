@@ -82,6 +82,7 @@ test('says where estimates cover and when they are from', async () => {
   render(<App />)
   expect(await screen.findByText('Estimates as of 15 August 2026.')).toBeInTheDocument()
   expect(screen.getByText(/homes in County Durham/)).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'privacy' })).toHaveAttribute('href', '/privacy.html')
 })
 
 test('finds a home by keyboard and shows its estimate, reasons and similar sales', async () => {

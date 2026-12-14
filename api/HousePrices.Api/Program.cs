@@ -8,9 +8,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSingleton(_ => new Estimator(Path.GetFullPath(
     builder.Configuration["ModelFolder"] ?? "../../model", builder.Environment.ContentRootPath)));
 // ConnectionStrings:Homes if given, otherwise the usual PGHOST, PGUSER, PGPASSWORD... settings.
-builder.Services.AddSingleton<IHomeStore>(_ => new PostgresHomeStore(NpgsqlDataSource.Create(
+builder.Services.AddSingleton(_ => NpgsqlDataSource.Create(
     builder.Configuration.GetConnectionString("Homes") is { Length: > 0 } text
-        ? text : PostgresHomeStore.FromSettings(Environment.GetEnvironmentVariable))));
+        ? text : PostgresHomeStore.FromSettings(Environment.GetEnvironmentVariable)));
+builder.Services.AddSingleton<IHomeStore>(s => new PostgresHomeStore(s.GetRequiredService<NpgsqlDataSource>()));
+builder.Services.AddSingleton<IVisits>(s => new PostgresVisits(s.GetRequiredService<NpgsqlDataSource>()));
 
 // Map tiles: the key comes from OsMaps:Key (or the OsMaps__Key environment setting).
 builder.Services.AddMemoryCache(o => o.SizeLimit = 200_000_000);  // bytes of tiles kept
@@ -28,6 +30,15 @@ app.Use(async (context, next) =>
     headers["Referrer-Policy"] = "no-referrer";
     await next();
 });
+// Count the site being opened (the page itself, not its scripts, pictures or API calls).
+app.Use(async (context, next) =>
+{
+    var opened = context.Request.Path == "/";  // read first: serving it renames it /index.html
+    await next();
+    if (opened && context.Response.StatusCode == StatusCodes.Status200OK)
+        await context.RequestServices.GetRequiredService<IVisits>()
+            .CountQuietly(context, VisitCounting.Page, app.Logger);
+});
 // The React site, built into wwwroot by `npm run build` in site/.
 app.UseDefaultFiles();
 app.UseStaticFiles();
@@ -39,9 +50,11 @@ api.MapGet("/addresses", async (string? q, int? limit, IHomeStore store, Cancell
         ? Results.ValidationProblem(new Dictionary<string, string[]> { ["q"] = ["Give at least 3 characters."] })
         : Results.Ok(await store.Search(q, Math.Clamp(limit ?? 20, 1, 50), cancel)));
 
-api.MapGet("/homes/{id:long}", async (long id, IHomeStore store, Estimator model, CancellationToken cancel) =>
+api.MapGet("/homes/{id:long}", async (
+    long id, IHomeStore store, Estimator model, IVisits visits, HttpContext context, CancellationToken cancel) =>
 {
     if (await store.Get(id, cancel) is not { } home) return Results.NotFound();
+    await visits.CountQuietly(context, VisitCounting.Estimate, app.Logger);
     var (low, mid, high) = model.PredictLog([home.Facts])[0];
     return Results.Ok(new
     {
@@ -80,6 +93,10 @@ api.MapGet("/tiles/{z:int}/{x:int}/{y:int}.png",
         context.Response.Headers.CacheControl = $"public, max-age={(int)MapTiles.KeepFor.TotalSeconds}";
         return Results.File(png, "image/png");
     });
+
+// Daily totals, public: there is nothing personal in them.
+api.MapGet("/visits", async (int? days, IVisits visits, CancellationToken cancel) =>
+    Results.Ok(await visits.Recent(Math.Clamp(days ?? 30, 1, 366), cancel)));
 
 api.MapGet("/about", async (IHomeStore store, CancellationToken cancel) => Results.Ok(await store.About(cancel)));
 

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Privacy · House prices</title>
+    <style>
+      :root {
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        line-height: 1.6;
+        color: #1d2733;
+        background: #f4f6f8;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 44rem;
+        margin: 0 auto;
+        padding: 1.5rem 1rem 3rem;
+      }
+      h1 {
+        font-size: clamp(1.6rem, 5vw, 2.2rem);
+        margin: 0 0 0.5rem;
+      }
+      h2 {
+        font-size: 1.15rem;
+        margin: 1.75rem 0 0.25rem;
+      }
+      a {
+        color: #1f5f99;
+      }
+      :focus-visible {
+        outline: 3px solid #f2b705;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="/">← Back to estimates</a></p>
+      <h1>Privacy</h1>
+      <p>In short: this site doesn't track you. It sets no cookies and keeps nothing that could identify you.</p>
+
+      <h2>Nothing is stored in your browser</h2>
+      <p>No cookies, no local storage, no tracking pixels and no advertising. The page loads only from this site.</p>
+
+      <h2>What is counted</h2>
+      <p>
+        Two numbers a day: how many times the site was opened, and how many estimates were looked at. Nothing else is
+        recorded with them: not your IP address, your browser, the homes you looked at or what you searched for. Search
+        engines and scripts aren't counted. The daily totals are public at
+        <a href="/api/visits">/api/visits</a>.
+      </p>
+
+      <h2>What you type</h2>
+      <p>
+        Postcodes and addresses you search for, and asking prices, are used only to answer you. Searches are sent to
+        this site to find matching homes and aren't kept. Asking prices never leave your browser.
+      </p>
+
+      <h2>Hosting</h2>
+      <p>
+        The site runs on Google Cloud in London. To deliver each page, Google necessarily handles your connection,
+        including your IP address. Google's usual request logs, which would record IP addresses and the pages asked for,
+        are switched off for this site. Error logs are kept for 30 days and contain nothing about visitors.
+      </p>
+
+      <h2>Maps</h2>
+      <p>
+        Map images come from Ordnance Survey, but this site fetches them itself, so your browser never contacts Ordnance
+        Survey.
+      </p>
+
+      <h2>About the homes shown</h2>
+      <p>
+        Addresses and sale prices come from HM Land Registry's Price Paid Data, a public record published under the Open
+        Government Licence. Estimates are worked out from those past sales. They are not valuations and say nothing
+        about anyone living at an address. Questions about the underlying record are for
+        <a href="https://www.gov.uk/government/organisations/land-registry">HM Land Registry</a>.
+      </p>
+    </main>
+  </body>
+</html>

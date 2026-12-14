@@ -183,7 +183,7 @@ def load(homes: pl.DataFrame, recent: pl.DataFrame, about: dict[str, Any], dsn: 
 
 
 def grant_reader(cur: Any, password: str) -> None:
-    """A user that can log in and read the tables, and nothing else."""
+    """A user that can log in and read the tables, and add to the visit counts; nothing else."""
     from psycopg import sql
 
     exists = cur.execute("select 1 from pg_roles where rolname = 'reader'").fetchone()
@@ -193,6 +193,7 @@ def grant_reader(cur: Any, password: str) -> None:
     cur.execute(sql.SQL("grant connect on database {} to reader").format(sql.Identifier(database)))
     cur.execute("grant usage on schema public to reader")
     cur.execute("grant select on all tables in schema public to reader")
+    cur.execute("grant insert, update on visits to reader")  # its one change: counting visits
 
 
 def _copy(cur: Any, table: str, frame: pl.DataFrame) -> None:

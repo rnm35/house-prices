@@ -6,6 +6,14 @@ drop table if exists homes, recent_sales, about;
 
 create table about (key text primary key, value text not null);
 
+-- Kept across loads: how many pages were loaded and estimates looked at each day. Nothing else.
+create table if not exists visits (
+    day date not null,
+    kind text not null,
+    count bigint not null,
+    primary key (day, kind)
+);
+
 create table homes (
     id bigint generated always as identity primary key,
     home text not null unique,

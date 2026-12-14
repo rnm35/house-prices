@@ -101,3 +101,12 @@ output "url" {
 output "database" {
   value = google_sql_database_instance.db.connection_name
 }
+
+# Cloud Run would log every request: the visitor's IP address, the address looked up and their
+# browser, kept for 30 days. None of that is needed, so it isn't stored. The app's own logs
+# (errors and warnings, with nothing about visitors) are kept.
+resource "google_logging_project_exclusion" "requests" {
+  name        = "no-visitor-request-logs"
+  description = "Don't keep visitors' IP addresses, searches or browsers"
+  filter      = "resource.type=\"cloud_run_revision\" AND log_id(\"run.googleapis.com/requests\")"
+}

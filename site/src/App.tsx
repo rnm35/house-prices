@@ -41,7 +41,9 @@ export default function App() {
       </main>
       <footer>
         {about && <p>Estimates as of {day(about.as_of)}.</p>}
-        <p>Not a valuation or advice.</p>
+        <p>
+          Not a valuation or advice. No cookies, no tracking: <a href="/privacy.html">privacy</a>.
+        </p>
         <p className="small">
           Contains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under the Open
           Government Licence v3.0. Contains OS data © Crown copyright and database right 2026. Contains Royal Mail data
