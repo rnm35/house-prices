@@ -13,14 +13,13 @@ namespace HousePrices.Tests;
 public class VisitorAddressTests
 {
     [Theory]
-    [InlineData("203.0.113.9", 0, "203.0.113.9")]
-    [InlineData("6.6.6.6, 203.0.113.9", 0, "203.0.113.9")]  // a made-up address in front is ignored
-    [InlineData(" 6.6.6.6 ,203.0.113.9 ", 0, "203.0.113.9")]
-    [InlineData("6.6.6.6, 203.0.113.9, 35.191.0.1", 1, "203.0.113.9")]  // behind a load balancer
-    [InlineData("", 0, "10.0.0.1")]  // no header: the connection's own address
-    [InlineData("203.0.113.9", 1, "10.0.0.1")]  // fewer entries than proxies: the connection's
-    public void The_entry_our_own_front_end_added_is_used(string header, int hops, string visitor) =>
-        Assert.Equal(visitor, VisitorAddress.Of(header, "10.0.0.1", hops));
+    [InlineData("203.0.113.9", "203.0.113.9")]  // straight to run.app
+    [InlineData("6.6.6.6, 7.7.7.7, 203.0.113.9", "203.0.113.9")]  // made-up addresses in front are ignored
+    [InlineData(" 6.6.6.6 , 7.7.7.7,203.0.113.9 ", "203.0.113.9")]
+    [InlineData("203.0.113.9, 35.191.0.1", "203.0.113.9")]  // through Firebase Hosting
+    [InlineData("", "10.0.0.1")]  // no header: the connection's own address
+    public void The_visitor_is_found_on_either_path(string header, string visitor) =>
+        Assert.Equal(visitor, VisitorAddress.Of(header, "10.0.0.1"));
 
     [Fact]
     public void Only_the_number_of_entries_is_reported() =>
@@ -210,8 +209,8 @@ public class AiEndpointTests
         await using var app = new App(on: true, hourly: 2);
         var client = app.CreateClient();
         Assert.True((await Ask(client, "Question one?", "1.2.3.4")).IsSuccessStatusCode);
-        Assert.True((await Ask(client, "Question two?", "7.7.7.7, 1.2.3.4")).IsSuccessStatusCode);
-        Assert.Equal(HttpStatusCode.TooManyRequests, (await Ask(client, "Question three?", "8.8.8.8, 1.2.3.4")).StatusCode);
+        Assert.True((await Ask(client, "Question two?", "7.7.7.7, 6.6.6.6, 1.2.3.4")).IsSuccessStatusCode);
+        Assert.Equal(HttpStatusCode.TooManyRequests, (await Ask(client, "Question three?", "8.8.8.8, 9.9.9.9, 1.2.3.4")).StatusCode);
     }
 
     [Fact]

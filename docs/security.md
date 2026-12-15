@@ -24,7 +24,7 @@ could reach, what stops them, and what was changed as a result.
 | Size of requests | Requests could be up to 30 MB (the server's default), read in full before the length check. | **Fixed**: 64 KB at most |
 | Map tiles | Any tile in the world could be asked for, and each one outside Great Britain went to Ordnance Survey (a miss isn't kept), using up the allowance. | **Fixed**: only tiles over Great Britain are fetched, at the free zoom levels |
 | Response headers | Content Security Policy allowed only this site already. | **Tightened**: added `base-uri 'none'`, `form-action 'self'`, `object-src 'none'`, `Cross-Origin-Opener-Policy` and a `Permissions-Policy` turning off camera, microphone, location and payments |
-| Who a visitor is, for the 5-an-hour limit | Taken from the first address in `X-Forwarded-For`, which the visitor can write themselves: on the live site, a request with a new made-up address got a fresh hour's allowance. (The 20-a-day limit for everyone held throughout.) | **Fixed**: the entry Google's front end adds is used, counted from the end of the list; `Ai:ProxyHops` allows for a load balancer in front. Only the number of entries is logged, to check this against real traffic without keeping addresses. Checked on the live site (see below) |
+| Who a visitor is, for the 5-an-hour limit | Taken from the first address in `X-Forwarded-For`, which the visitor can write themselves: on the live site, a request with a new made-up address got a fresh hour's allowance. Then, once Firebase Hosting was put in front for the site's own domain, the last address turned out to be one of Firebase's servers, which change every request, so through Firebase there was no hourly limit at all. (The 20-a-day limit for everyone held throughout.) | **Fixed** for both ways in, checked on the live site (see below). One gap is left, and accepted: going straight to the run.app address with exactly one made-up address |
 | Text from the AI on the page | Answers and quotes are shown as text by React; nothing is inserted as HTML, and links are built only from the site's own ids. | Sound |
 | Pasted listings | Treated as untrusted: the model is told so, has no tools, and must answer in a fixed JSON shape; unknown flags are dropped. | Sound |
 | Keys | All in Secret Manager, given to the service as settings; the Ordnance Survey key is sent as a header so it stays out of logged addresses; none reach the browser. | Sound |
@@ -33,19 +33,26 @@ could reach, what stops them, and what was changed as a result.
 
 ## Checking the visitor address on the live site
 
-After the fix was deployed (15 December 2026), six questions too short to answer were sent from
-one computer: the first with no `X-Forwarded-For`, the other five each starting it with a
-different made-up address. Too-short questions are turned away before they count against the
-day's 20 uses, but the hourly limit still counts them.
+Questions too short to answer were sent from one computer: they are turned away before they
+count against the day's 20 uses, but the hourly limit still counts them. The logs record only how
+many entries `X-Forwarded-For` had, never the addresses.
 
-- The sixth was refused (429), so all six counted as one visitor, whatever they claimed.
-- The logs showed the header had **1 entry** with nothing sent and **2 entries** with a made-up
-  address. So Cloud Run, reached directly, adds exactly one entry, the visitor's own address, at
-  the end: the last entry is the visitor, not a Google proxy that everyone would share, and
-  `Ai:ProxyHops` stays at 0.
+**Straight to run.app** (15 December 2026): the header had 1 entry with nothing sent, and 2 with a
+made-up address in front. So Google's front end adds exactly one entry, the visitor's own, at the
+end. Before the fix, after five requests under one made-up address, the next under a new made-up
+address was answered as a new visitor; after it, six requests under six made-up addresses counted
+as one visitor and the sixth was refused.
 
-Before the fix, the same test showed the hole: after five requests under one made-up address,
-the next under a new made-up address was answered as a new visitor.
+**Through Firebase Hosting** (the site's own domain, added the same day): the header had 2 entries
+whether or not a made-up address was sent, so Firebase drops what the visitor sends. Thirteen
+requests in a row were never refused, even after the same computer had used up its hour going
+straight to run.app: the last entry was one of Firebase's servers, different each time, not the
+visitor. So the first entry is the visitor on this path.
+
+The rule is therefore: two entries, the first; otherwise the last. It is right for everyone on
+either path. The one way round it is to go straight to run.app (not linked anywhere) and send
+exactly one made-up address, which then looks like the Firebase path. Closing that would mean
+recognising Firebase's servers by address, which change; the daily limit caps what it could cost.
 
 ## Still open
 
