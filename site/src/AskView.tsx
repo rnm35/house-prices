@@ -1,5 +1,6 @@
 import { type FormEvent, useEffect, useId, useState } from 'react'
 import { type AiStatus, type AskAnswer, type QueryRun, AiProblem, askTheData, getAiStatus } from './api'
+import { SAVED_ANSWER, SAVED_QUESTION, SAVED_WHEN } from './saved'
 
 const EXAMPLES = [
   'Where near Durham can I buy a semi under £200k?',
@@ -108,6 +109,13 @@ export function AskView() {
       </p>
       {state.kind === 'failed' && <p role="alert">{state.message}</p>}
       {state.kind === 'answered' && <Answer question={state.question} answer={state.answer} />}
+      {state.kind === 'idle' && (
+        <Answer
+          question={SAVED_QUESTION}
+          answer={SAVED_ANSWER}
+          note={`An example: a saved answer from the test run of ${SAVED_WHEN}. Ask your own above.`}
+        />
+      )}
       <p className="small">
         Answers are written by an AI model (Claude, from Anthropic) and can be wrong: check the figures against the
         queries below them. What you type is sent to Anthropic to answer it; see <a href="/privacy.html">privacy</a>.
@@ -149,10 +157,11 @@ export function AnswerText({ text }: { text: string }) {
     })
 }
 
-function Answer({ question, answer }: { question: string; answer: AskAnswer }) {
+function Answer({ question, answer, note }: { question: string; answer: AskAnswer; note?: string }) {
   const id = useId()
   return (
     <section className="card" aria-labelledby={`${id}-title`}>
+      {note && <p className="small saved-note">{note}</p>}
       <h3 id={`${id}-title`}>{question}</h3>
       <AnswerText text={answer.answer} />
       {answer.queries.length > 0 && (
@@ -169,7 +178,7 @@ function Answer({ question, answer }: { question: string; answer: AskAnswer }) {
   )
 }
 
-function Query({ query }: { query: QueryRun }) {
+export function Query({ query }: { query: QueryRun }) {
   return (
     <div className="query">
       <pre>

@@ -406,3 +406,29 @@ test('an example postcode can be searched with one click', async () => {
   expect(screen.getByRole('combobox', { name: 'Postcode or address' })).toHaveValue('DL14 0JA')
   expect(await screen.findByRole('option', { name: /94 Toft Hill/ })).toBeInTheDocument()
 })
+
+test('the home page shows saved AI answers without asking the AI', async () => {
+  render(<App />)
+  const section = await screen.findByRole('region', { name: 'See it in action' })
+  expect(within(section).getByText('Where near Durham can I buy a semi under £200k?')).toBeInTheDocument()
+  expect(within(section).getAllByRole('listitem').length).toBeGreaterThanOrEqual(3)
+  expect(within(section).getByText('…and two more')).toBeInTheDocument()
+  expect(within(section).getByText('Shared ownership')).toBeInTheDocument()
+  expect(within(section).getByRole('link', { name: /Ask your own/ })).toHaveAttribute('href', '/ask')
+  expect(asked.some((p) => p.startsWith('/api/ask') || p.startsWith('/api/listing'))).toBe(false)
+})
+
+test('the ask page shows a saved answer until the visitor asks their own', async () => {
+  window.history.replaceState(null, '', '/ask')
+  fakeApi({
+    '/api/about': { as_of: '2026-08-15', counties: 'all', model: null },
+    '/api/ai': aiOn,
+    '/api/ask': { answer: 'Barking and Dagenham.', answered: true, queries: [] },
+  })
+  render(<App />)
+  expect(await screen.findByText(/An example: a saved answer from the test run/)).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: 'Where near Durham can I buy a semi under £200k?' })).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Which London boroughs had the lowest median prices?' }))
+  expect(await screen.findByText('Barking and Dagenham.')).toBeInTheDocument()
+  expect(screen.queryByText(/An example: a saved answer/)).not.toBeInTheDocument()
+})

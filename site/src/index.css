@@ -576,3 +576,93 @@ button.link {
 .answer-text {
   white-space: pre-line;
 }
+
+.showcase h2 {
+  margin-top: 0;
+}
+
+.showcase-grid {
+  display: grid;
+  gap: 0 1rem;
+}
+
+@media (min-width: 52rem) {
+  .showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.showcase .card > p,
+.showcase li {
+  font-size: 0.95rem;
+}
+
+.showcase-label {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.asked {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  background: var(--page);
+  font-weight: 600;
+}
+
+blockquote.asked {
+  font-weight: normal;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.showcase ul {
+  margin: 0.25rem 0;
+}
+
+.flag-list {
+  list-style: none;
+  padding: 0;
+}
+
+.flag-list li {
+  display: flex;
+  flex-direction: column;
+  border-left: 3px solid #c97f17;
+  padding: 0.1rem 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.flag-list span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.showcase details {
+  margin: 0.5rem 0;
+}
+
+.showcase summary,
+.go {
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.go {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.go:hover {
+  text-decoration: underline;
+}
+
+.saved-note {
+  margin-top: 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}

@@ -7,6 +7,7 @@ import { HomeView } from './HomeView'
 import { ListingView } from './ListingView'
 import { ScorecardView } from './ScorecardView'
 import { Search } from './Search'
+import { Showcase } from './Showcase'
 
 /** The chosen home is kept in the address (?home=123), so it can be shared and Back works. */
 const homeFromUrl = () => {
@@ -162,6 +163,7 @@ export default function App() {
                 ))}
               </ul>
             )}
+            {landing && <Showcase />}
             {homeId !== null && <HomeView key={homeId} id={homeId} />}
           </>
         )}
