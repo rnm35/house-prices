@@ -18,8 +18,21 @@ public sealed class MapTiles(HttpClient http, IMemoryCache cache, IConfiguration
 
     public bool Available => Key is not null;
 
+    // Ordnance Survey maps Great Britain only, so tiles elsewhere are never asked for upstream: a
+    // generous box round GB, with some sea.
+    private const double West = -11, East = 3, South = 49, North = 61.5;
+
     public static bool Valid(int z, int x, int y) =>
-        z is >= MinZoom and <= MaxZoom && x >= 0 && y >= 0 && x < 1 << z && y < 1 << z;
+        z is >= MinZoom and <= MaxZoom
+        && x >= TileX(West, z) && x <= TileX(East, z) && y >= TileY(North, z) && y <= TileY(South, z);
+
+    private static int TileX(double lon, int z) => (int)Math.Floor((lon + 180) / 360 * (1 << z));
+
+    private static int TileY(double lat, int z)
+    {
+        var r = lat * Math.PI / 180;
+        return (int)Math.Floor((1 - Math.Log(Math.Tan(r) + 1 / Math.Cos(r)) / Math.PI) / 2 * (1 << z));
+    }
 
     /// <summary>The tile's PNG bytes, or null if Ordnance Survey had none.</summary>
     public async Task<byte[]?> Get(int z, int x, int y, CancellationToken cancel)

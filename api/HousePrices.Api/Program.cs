@@ -6,6 +6,8 @@ using HousePrices.Model;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
+// Nothing sent to this site is large: the biggest is a pasted listing of 8,000 characters.
+builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 64 * 1024);
 
 // The model bundle from `houseprices export`, relative to this project unless given in full.
 var modelFolder = Path.GetFullPath(builder.Configuration["ModelFolder"] ?? "../../model", builder.Environment.ContentRootPath);
@@ -83,9 +85,12 @@ app.Use(async (context, next) =>
 {
     var headers = context.Response.Headers;
     headers.ContentSecurityPolicy =
-        "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'";
+        "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; " +
+        "base-uri 'none'; form-action 'self'; object-src 'none'";
     headers.XContentTypeOptions = "nosniff";
     headers["Referrer-Policy"] = "no-referrer";
+    headers["Cross-Origin-Opener-Policy"] = "same-origin";
+    headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=(), usb=()";
     await next();
 });
 // Count the site being opened (the page itself, not its scripts, pictures or API calls).

@@ -135,6 +135,9 @@ public class EndpointTests : IClassFixture<EndpointTests.App>
         var response = await _client.GetAsync("/api/about");
         Assert.Contains("default-src 'self'", response.Headers.GetValues("Content-Security-Policy").Single());
         Assert.Equal("nosniff", response.Headers.GetValues("X-Content-Type-Options").Single());
+        Assert.Contains("base-uri 'none'", response.Headers.GetValues("Content-Security-Policy").Single());
+        Assert.Equal("same-origin", response.Headers.GetValues("Cross-Origin-Opener-Policy").Single());
+        Assert.Contains("geolocation=()", response.Headers.GetValues("Permissions-Policy").Single());
         Assert.Equal(HttpStatusCode.NotFound, (await _client.GetAsync("/api/nothing-here")).StatusCode);
     }
 

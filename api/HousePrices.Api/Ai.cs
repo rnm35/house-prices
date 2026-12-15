@@ -74,15 +74,21 @@ public static partial class SqlGuard
 
     // Words that only make sense for changing things, or for reaching outside the ask schema.
     [GeneratedRegex(
-        @"\b(insert|update|delete|merge|drop|alter|create|truncate|grant|revoke|copy|call|do|execute|prepare|listen|notify|vacuum|analyze|lock|set|reset|begin|commit|rollback|savepoint|pg_\w+|lo_\w+|dblink\w*|current_setting|set_config|public|pg_catalog|information_schema)\b",
+        @"\b(insert|update|delete|merge|drop|alter|create|truncate|grant|revoke|copy|call|do|execute|prepare|listen|notify|vacuum|analyze|lock|set|reset|begin|commit|rollback|savepoint|pg_\w+|lo_\w+|dblink\w*|current_setting|set_config|public|pg_catalog|information_schema|\w*to_xml\w*|ts_stat)\b",
         RegexOptions.IgnoreCase)]
     private static partial Regex Forbidden();
+
+    // Escaped names (U&"..."), escaped strings (E'...') and dollar quoting ($$...$$): the word check
+    // below can't see through them, so they aren't needed and aren't allowed.
+    [GeneratedRegex(@"(?<![\w'])(U&|E')|\$\w*\$", RegexOptions.IgnoreCase)]
+    private static partial Regex Escapes();
 
     /// <summary>Why the SQL won't be run, or null if it may be.</summary>
     public static string? Problem(string? sql)
     {
         if (string.IsNullOrWhiteSpace(sql)) return "No SQL was given.";
         if (sql.Length > MostLength) return $"The query is too long (at most {MostLength} characters).";
+        if (Escapes().IsMatch(sql)) return "Write names and strings plainly: no U&, E'' or $$ quoting.";
         var text = WithoutStrings(sql).TrimEnd().TrimEnd(';');
         if (text.Contains(';')) return "Run one statement at a time.";
         if (!Reads().IsMatch(text)) return "Only SELECT queries can be run.";

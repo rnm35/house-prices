@@ -17,6 +17,7 @@ public class SqlGuardTests
     [InlineData("  SELECT price FROM sales WHERE street = 'SET; DROP' ;")]
     [InlineData("with o as (select * from outwards where outward = 'DH1') select * from o")]
     [InlineData("select percentile_cont(0.5) within group (order by price) from sales -- the median; drop")]
+    [InlineData("select count(*) from sales where type = 'F' or saon = 'E'")]
     public void Reading_queries_may_run(string sql) => Assert.Null(SqlGuard.Problem(sql));
 
     [Theory]
@@ -31,6 +32,12 @@ public class SqlGuardTests
     [InlineData("select set_config('statement_timeout', '0', false)")]
     [InlineData("select * from pg_catalog.pg_roles")]
     [InlineData("set transaction read write")]
+    // Ways round the word check: escaped names, SQL run from a string, and quoting the check misreads.
+    [InlineData("select U&\"\\0073et_config\"('work_mem', '1GB', false)")]
+    [InlineData("select query_to_xml('select set_config(''work_mem'', ''1GB'', false)', true, true, '')")]
+    [InlineData("select ts_stat('select to_tsvector(set_config(''work_mem'', ''1GB'', false))')")]
+    [InlineData("select E'\\'', set_config('work_mem', '1GB', false) --'")]
+    [InlineData("select $$'$$, set_config('work_mem', '1GB', false), '$$'")]
     public void Anything_else_is_turned_away_with_a_reason(string sql) => Assert.NotNull(SqlGuard.Problem(sql));
 
     [Fact]

@@ -22,7 +22,7 @@ public class MapTileTests
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancel)
         {
             Asked.Add(request);
-            return Task.FromResult(request.RequestUri!.AbsolutePath.Contains("/7/0/0.png")
+            return Task.FromResult(request.RequestUri!.AbsolutePath.Contains("/7/63/40.png")
                 ? new HttpResponseMessage(HttpStatusCode.NotFound)
                 : new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(Png) });
         }
@@ -62,7 +62,9 @@ public class MapTileTests
     [InlineData("/api/tiles/17/64800/41200.png")]  // paid Premium data
     [InlineData("/api/tiles/6/30/20.png")]
     [InlineData("/api/tiles/10/1024/0.png")]  // past the edge of the world
-    public async Task Only_free_zoom_levels_are_fetched(string url)
+    [InlineData("/api/tiles/10/301/385.png")]  // New York: Ordnance Survey has nothing there
+    [InlineData("/api/tiles/7/0/0.png")]
+    public async Task Only_free_tiles_of_Great_Britain_are_fetched(string url)
     {
         var (client, os) = Start(Key);
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(url)).StatusCode);
@@ -73,8 +75,8 @@ public class MapTileTests
     public async Task A_missing_tile_is_not_found_and_not_kept()
     {
         var (client, os) = Start(Key);
-        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/api/tiles/7/0/0.png")).StatusCode);
-        await client.GetAsync("/api/tiles/7/0/0.png");
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/api/tiles/7/63/40.png")).StatusCode);
+        await client.GetAsync("/api/tiles/7/63/40.png");
         Assert.Equal(2, os.Asked.Count);
     }
 
