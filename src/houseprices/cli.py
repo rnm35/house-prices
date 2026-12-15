@@ -166,6 +166,14 @@ def main() -> None:
             e.add_argument(
                 "--regrade", action="store_true", help="grade the last run's answers again"
             )
+    lt = commands.add_parser("load-test", help="how much traffic the running API takes")
+    lt.add_argument("--url", default="http://localhost:5080")
+    lt.add_argument("--steps", default="1,4,16,32,64", help="visitors at once, step by step")
+    lt.add_argument("--seconds", type=float, default=20)
+    lt.add_argument("--out", type=Path, default=Path("results/load_test.json"))
+    lt.add_argument(
+        "--homes", type=int, default=2000, help="how many homes to visit; few stay cached"
+    )
     k = commands.add_parser("check-loaded", help="Python's estimates for some loaded homes")
     k.add_argument("--model", type=Path, default=Path("model"))
     k.add_argument("--out", type=Path, default=Path("model/loaded_check.json"))
@@ -192,6 +200,12 @@ def main() -> None:
             return
         run = ai_eval.eval_ask if args.command == "eval-ask" else ai_eval.eval_listings
         print(json.dumps(run(args.url, args.items, args.out), indent=1))
+        return
+    if args.command == "load-test":
+        from .loadtest import run as load_test
+
+        steps = [int(n) for n in args.steps.split(",")]
+        load_test(args.url, steps, args.seconds, args.out, args.homes)
         return
     if args.command == "ask-setup":
         from .serving import ask_setup

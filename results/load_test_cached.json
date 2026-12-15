@@ -1,0 +1,91 @@
+{
+ "url": "http://localhost:5080",
+ "homes": 200,
+ "seconds_per_step": 20,
+ "steps": [
+  {
+   "visitors": 1,
+   "requests": 494,
+   "per_second": 24.7,
+   "errors": 0,
+   "median_ms": 5.0,
+   "p95_ms": 274.7,
+   "p99_ms": 516.3,
+   "by_kind_p95_ms": {
+    "search": 404.2,
+    "estimate": 20.5,
+    "similar": 318.8
+   }
+  },
+  {
+   "visitors": 4,
+   "requests": 2448,
+   "per_second": 122.4,
+   "errors": 0,
+   "median_ms": 5.4,
+   "p95_ms": 95.3,
+   "p99_ms": 534.4,
+   "by_kind_p95_ms": {
+    "search": 106.9,
+    "estimate": 18.2,
+    "similar": 397.9
+   }
+  },
+  {
+   "visitors": 16,
+   "requests": 7445,
+   "per_second": 372.2,
+   "errors": 0,
+   "median_ms": 7.6,
+   "p95_ms": 132.8,
+   "p99_ms": 248.1,
+   "by_kind_p95_ms": {
+    "search": 152.4,
+    "estimate": 16.1,
+    "similar": 48.9
+   }
+  },
+  {
+   "visitors": 32,
+   "requests": 8367,
+   "per_second": 418.4,
+   "errors": 0,
+   "median_ms": 21.2,
+   "p95_ms": 225.0,
+   "p99_ms": 561.7,
+   "by_kind_p95_ms": {
+    "search": 269.4,
+    "estimate": 52.2,
+    "similar": 129.6
+   }
+  },
+  {
+   "visitors": 64,
+   "requests": 8266,
+   "per_second": 413.3,
+   "errors": 0,
+   "median_ms": 96.2,
+   "p95_ms": 332.0,
+   "p99_ms": 1156.3,
+   "by_kind_p95_ms": {
+    "search": 377.7,
+    "estimate": 172.4,
+    "similar": 1144.0
+   }
+  },
+  {
+   "visitors": 128,
+   "requests": 9112,
+   "per_second": 455.6,
+   "errors": 0,
+   "median_ms": 258.9,
+   "p95_ms": 513.4,
+   "p99_ms": 1031.2,
+   "by_kind_p95_ms": {
+    "search": 569.7,
+    "estimate": 352.9,
+    "similar": 665.2
+   }
+  }
+ ]
+}

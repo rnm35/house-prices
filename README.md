@@ -1,7 +1,19 @@
 # House prices
 
 Estimates what a home in England or Wales would sell for, with a range meant to be right 80% of the time.
-Online for all of England and Wales, on Google Cloud. Deployed automatically when checks pass on main.
+Online for all of England and Wales, on Google Cloud: https://house-prices-xdslzgf2ea-nw.a.run.app.
+Deployed automatically when checks pass on main.
+
+```
+Land Registry sales (30M) ─┐
+ONS postcode positions ────┴─> Dagster + dbt: download, check, clean ─> Keras model ─> ONNX
+                                                                                         │
+React site <── C# API on Cloud Run ──> PostgreSQL + PostGIS on Cloud SQL <── load-country
+                │      │
+                │      └─> Claude Haiku: Ask the data, Read a listing (20 uses a day)
+                └─> Ordnance Survey map tiles (kept for a week)
+Cloud Scheduler ─> scorecard job (same container): each month's new sales vs the estimates shown
+```
 
 | Sales in | Homes | Sales | Typical miss | Range right | Range width |
 |---|---|---:|---:|---:|---:|
@@ -15,6 +27,34 @@ with no earlier sale, which are harder to estimate.
 
 A Keras neural network makes the estimates; it beat scikit-learn's gradient-boosted trees
 ([comparison](docs/evaluation.md#scikit-learn-or-keras)). How it works and where it does worse: [model card](docs/model-card.md). These are development results. A separate final test is [planned and locked](docs/evaluation.md).
+
+## Results and checks
+
+| What | Result | More |
+|---|---|---|
+| Estimates, sales the model never saw | 8.8% typical miss, range right 80.1% of the time | [model card](docs/model-card.md) |
+| Ask the data | 99 of 100 test questions answered right, about $0.0003 each | [AI features](docs/ai.md) |
+| Read a listing | 100 of 100 invented listings read right | [AI features](docs/ai.md) |
+| Load (one PC, not the live site) | Over 400 requests a second from memory, no errors; cold from a hard disk, about 20 | [load test](docs/load-test.md) |
+| Security review | 4 problems fixed, 1 left open | [security](docs/security.md) |
+| Accessibility (WCAG 2.2 AA) | 4 problems fixed | [accessibility](docs/accessibility.md) |
+
+## Limits
+
+- **England and Wales only**, and only the homes Land Registry has a sale for or can place:
+  new builds, repossessions and bulk sales are left out.
+- **It can't see inside.** An extension, a renovation or a home in poor repair is invisible to
+  it. Floor area isn't used yet.
+- **Weaker where there's less to go on:** homes with no earlier sale (misses about two-thirds
+  bigger), cheap and expensive homes, and detached homes.
+- **Estimates lag.** They are as of the latest sales loaded, and Land Registry registers sales
+  weeks to months after they happen.
+- **The AI pages can be wrong.** Every answer shows the queries behind it to check, and listing
+  flags don't change the estimate. They're limited to 20 uses a day across everyone.
+- **One small database** (the smallest Cloud SQL machine) and at most 2 copies of the API. Fine
+  for a portfolio's traffic, but the homes table is far bigger than the database's memory, so a
+  home nobody has looked at lately is slower the first time.
+- **Not a valuation or advice.**
 
 ## Run it
 
