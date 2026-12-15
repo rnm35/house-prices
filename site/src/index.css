@@ -54,9 +54,11 @@ h3 {
   margin: 0 0 0.5rem;
 }
 
+/* Amber alone is too faint against white (1.8:1), so a dark ring sits inside it (14:1). */
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--ink);
 }
 
 label {

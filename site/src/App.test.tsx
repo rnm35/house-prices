@@ -96,6 +96,7 @@ test('finds a home by keyboard and shows its estimate, reasons and similar sales
   await user.keyboard('{ArrowDown}{Enter}')
   expect(await screen.findByRole('heading', { name: '92 Toft Hill, DL14 0JA' })).toBeInTheDocument()
   expect(window.location.search).toBe('?home=7')
+  expect(document.title).toBe('92 Toft Hill, DL14 0JA · House prices')
   expect(box).toHaveValue('92 Toft Hill, DL14 0JA')
   // Showing the chosen address doesn't search again or reopen the list.
   await new Promise((r) => setTimeout(r, 400))
@@ -357,6 +358,7 @@ test('where the AI features are off, the pages say so', async () => {
   window.history.replaceState(null, '', '/listing')
   fakeApi({ '/api/ai': { ...aiOn, ask: false, listing: false } })
   render(<App />)
+  expect(document.title).toBe('Read a listing · House prices')
   expect(await screen.findByText("This isn't switched on yet.")).toBeInTheDocument()
   expect(screen.queryByLabelText("The listing's text")).not.toBeInTheDocument()
 })

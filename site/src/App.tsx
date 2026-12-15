@@ -48,6 +48,10 @@ export default function App() {
 
   const page = otherPage()
   const here = page ?? '/'
+  useEffect(() => {
+    const name = LINKS.find(([href]) => href === page)?.[1]
+    document.title = name ? `${name} · House prices` : 'House prices'
+  }, [page])
   return (
     <>
       <header>

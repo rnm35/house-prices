@@ -98,7 +98,14 @@ export function AskView() {
           )}
         </>
       )}
-      {state.kind === 'working' && <p role="status">Working it out… this can take half a minute.</p>}
+      {/* Always on the page, so screen readers announce each change of its text. */}
+      <p role="status" className={state.kind === 'working' ? undefined : 'visually-hidden'}>
+        {state.kind === 'working'
+          ? 'Working it out… this can take half a minute.'
+          : state.kind === 'answered'
+            ? 'The answer is below.'
+            : ''}
+      </p>
       {state.kind === 'failed' && <p role="alert">{state.message}</p>}
       {state.kind === 'answered' && <Answer question={state.question} answer={state.answer} />}
       <p className="small">

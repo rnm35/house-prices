@@ -71,11 +71,12 @@ export function ListingView() {
             id={`${id}-text`}
             rows={10}
             maxLength={MOST}
+            aria-describedby={`${id}-count`}
             value={text}
             onChange={(e) => setText(e.target.value)}
           />
-          <p className="small">
-            {text.length.toLocaleString('en-GB')} of {MOST.toLocaleString('en-GB')} characters.
+          <p className="small" id={`${id}-count`}>
+            {text.length.toLocaleString('en-GB')} of {MOST.toLocaleString('en-GB')} characters (at least 50).
             {status && ` ${status.leftToday} of ${status.dailyLimit} uses left today, shared by everyone.`}
           </p>
           <button type="submit" disabled={state.kind === 'working' || text.trim().length < 50}>
@@ -83,7 +84,10 @@ export function ListingView() {
           </button>
         </form>
       )}
-      {state.kind === 'working' && <p role="status">Reading the listing…</p>}
+      {/* Always on the page, so screen readers announce each change of its text. */}
+      <p role="status" className={state.kind === 'working' ? undefined : 'visually-hidden'}>
+        {state.kind === 'working' ? 'Reading the listing…' : state.kind === 'read' ? 'What was found is below.' : ''}
+      </p>
       {state.kind === 'failed' && <p role="alert">{state.message}</p>}
       {state.kind === 'read' && <Reading reading={state.reading} />}
       <p className="small">

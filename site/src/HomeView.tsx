@@ -35,6 +35,16 @@ export function HomeView({ id }: { id: number }) {
     return () => cancel.abort()
   }, [id])
 
+  // The address in the tab's title, so tabs, history and screen readers can tell homes apart.
+  const address = state.kind === 'ready' ? `${titleCase(state.home.address)}, ${state.home.postcode}` : null
+  useEffect(() => {
+    if (!address) return
+    document.title = `${address} · House prices`
+    return () => {
+      document.title = 'House prices'
+    }
+  }, [address])
+
   if (state.kind === 'loading') return <p role="status">Working out the estimate…</p>
   if (state.kind === 'missing') return <p role="alert">We don't have that home. Try searching again.</p>
   if (state.kind === 'failed') return <p role="alert">Something went wrong. Please try again.</p>
