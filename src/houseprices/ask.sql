@@ -38,6 +38,11 @@ create table if not exists public.ai_usage (day date primary key, used integer n
 
 do $$ begin
     if exists (select from pg_roles where rolname = 'asker') then
+        -- Each session of the login starts read-only, gives up on a query after 8 seconds and
+        -- sees only this schema. The API's database tests check these hold.
+        alter role asker set default_transaction_read_only = on;
+        alter role asker set statement_timeout = '8s';
+        alter role asker set search_path = ask;
         grant usage on schema ask to asker;
         grant select on all tables in schema ask to asker;
     end if;

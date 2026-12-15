@@ -95,6 +95,14 @@ dotnet test api/HousePrices.slnx
 dotnet run --project api/HousePrices.Api
 ```
 
+**The API's SQL is tested on a real database, on every push.** CI starts a throwaway PostgreSQL
+with PostGIS, the version Cloud SQL runs, and the tests load a small real extract into a new
+database each run: 316 homes and 539 sales from two postcode sectors, built by the load's own
+scripts (`houseprices fixture-db`). They check search (postcodes, numbers and streets, misspellings),
+estimates, similar sales by distance, the scorecard's saving, the daily AI limit, and the `asker`
+login's limits at the database itself: read-only, 8 seconds, its own schema only. Locally they use
+the PostgreSQL in `.env`, and drop their database when done.
+
 Working out every home's facts at once would take far more memory than a normal PC has. So
 `load-country` first works out the two things that need the whole country: price levels for each
 postcode area, and the recent sales that nearby homes are compared with. Then it goes through 22

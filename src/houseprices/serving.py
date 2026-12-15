@@ -385,9 +385,6 @@ def prepare_asking(cur: Any) -> None:
         cur.execute(
             sql.SQL("grant connect on database {} to asker").format(sql.Identifier(database))
         )
-        cur.execute("alter role asker set default_transaction_read_only = on")
-        cur.execute("alter role asker set statement_timeout = '8s'")
-        cur.execute("alter role asker set search_path = ask")
     cur.execute(ASK.read_text(encoding="utf-8"))
 
 

@@ -20,6 +20,19 @@ jobs:
   api:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # A throwaway PostgreSQL with PostGIS, the version Cloud SQL runs, for the tests of the
+    # API's own SQL (RealDatabaseTests). Its passwords guard nothing.
+    services:
+      postgres:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      TEST_DATABASE: Host=localhost;Username=postgres;Password=postgres;Database=postgres
+      ASKER_PASSWORD: asker-in-ci
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v5

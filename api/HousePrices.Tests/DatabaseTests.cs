@@ -19,12 +19,10 @@ public static class LocalDatabase
     public static readonly string Model = Path.Combine(Root, "model");
     public static readonly string Check = Path.Combine(Model, "loaded_check.json");
     private static readonly Dictionary<string, string> Settings = ReadSettings();
-    public static readonly string? ConnectionString = Read();
 
-    /// <summary>The login "Ask the data" uses, if ASKER_PASSWORD is set up (houseprices ask-setup).</summary>
-    public static readonly string? AskerConnectionString =
-        ConnectionString is not null && Settings.ContainsKey("ASKER_PASSWORD")
-            ? AskDatabase.FromSettings(Settings.GetValueOrDefault) : null;
+    /// <summary>A setting from the repository's <c>.env</c>, if there is one.</summary>
+    public static string? Setting(string key) => Settings.GetValueOrDefault(key);
+    public static readonly string? ConnectionString = Read();
 
     private static Dictionary<string, string> ReadSettings()
     {

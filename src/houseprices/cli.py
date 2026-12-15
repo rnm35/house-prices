@@ -158,6 +158,9 @@ def main() -> None:
     dm.add_argument(
         "--preview", type=Path, default=Path("site/public/preview.png"), help="link-preview picture"
     )
+    fx = commands.add_parser("fixture-db", help="a small copy of the database for the API's tests")
+    fx.add_argument("--out", type=Path, default=Path("api/HousePrices.Tests/fixture/database.sql"))
+    fx.add_argument("--pg-bin", type=Path, required=True, help="the folder holding pg_dump")
     commands.add_parser("swap-in", help="put tables from load-country --no-swap in use")
     commands.add_parser("ask-setup", help='build what "Ask the data" may read, and its login')
     for name, what in (("eval-ask", "questions"), ("eval-listings", "listings")):
@@ -224,6 +227,11 @@ def main() -> None:
 
         print(json.dumps(write(args.sales, args.postcodes, args.out)))
         preview(args.out, args.preview)
+        return
+    if args.command == "fixture-db":
+        from .fixture_db import SECTORS, build
+
+        print(json.dumps(build(args.out, SECTORS, args.pg_bin)))
         return
     if args.command == "swap-in":
         from .serving import swap_in

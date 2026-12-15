@@ -18,6 +18,8 @@
 
   <ItemGroup>
     <None Include="fixture\**" CopyToOutputDirectory="PreserveNewest" LinkBase="fixture" />
+    <!-- What "Ask the data" reads and its login's limits, as a load sets them up. -->
+    <None Include="..\..\src\houseprices\ask.sql" Link="fixture\ask.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
