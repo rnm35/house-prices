@@ -91,7 +91,7 @@ the judge what the model saw, the same answers were graded again (`eval-ask --re
 `evals/make_listings.py` chooses each listing's facts and warning signs, so the right answers
 are known, and a model writes the listing's words from them. A quarter have no warning signs,
 and almost half mention a sign only to rule it out ("not in a flood risk area", "lease extended
-to 999 years"), which must not be flagged. A sample was checked by eye.
+to 999 years"), which must not be flagged. All 100 were checked by eye.
 
 The addresses are made up. Each keeps a real town and postcode district, so it reads naturally,
 but has a street that doesn't exist in that town and a postcode that doesn't exist anywhere
