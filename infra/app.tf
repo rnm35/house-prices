@@ -58,6 +58,10 @@ resource "google_cloud_run_v2_service" "app" {
         mount_path = "/cloudsql"
       }
       env {
+        name  = "GOOGLE_CLOUD_PROJECT" # links the app's logs to Cloud Run's traces of each request
+        value = var.project_id
+      }
+      env {
         name  = "PGHOST"
         value = "/cloudsql/${google_sql_database_instance.db.connection_name}"
       }

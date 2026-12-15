@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO.Compression;
 using Microsoft.AspNetCore.ResponseCompression;
 using System.Threading.RateLimiting;
@@ -8,6 +9,11 @@ using HousePrices.Model;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
+// On Cloud Run (which sets K_SERVICE), logs go out as JSON that Cloud Logging reads, each linked to
+// its request's trace. GOOGLE_CLOUD_PROJECT names the project the traces are in.
+var cloudProject = Environment.GetEnvironmentVariable("K_SERVICE") is { Length: > 0 }
+    ? builder.Configuration["GOOGLE_CLOUD_PROJECT"] : null;
+if (cloudProject is not null) builder.Logging.UseCloudLogging();
 // Nothing sent to this site is large: the biggest is a pasted listing of 8,000 characters.
 builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 64 * 1024);
 
@@ -67,6 +73,12 @@ builder.Services.AddRateLimiter(o =>
             PermitLimit = Math.Max(1, ai.PerVisitorHourly),
             Window = TimeSpan.FromHours(1),
         }));
+    o.OnRejected = (rejected, _) =>
+    {
+        rejected.HttpContext.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger(Events.Category)
+            .LogInformation("{Event} {Feature}: {Outcome}", "ai", rejected.HttpContext.Request.Path.Value?.Split('/')[^1], "visitor limit");
+        return ValueTask.CompletedTask;
+    };
 });
 
 // Map tiles: the key comes from OsMaps:Key (or the OsMaps__Key environment setting).
@@ -85,6 +97,19 @@ builder.Services.Configure<BrotliCompressionProviderOptions>(o => o.Level = Comp
 builder.Services.Configure<GzipCompressionProviderOptions>(o => o.Level = CompressionLevel.Fastest);
 
 var app = builder.Build();
+// One line for each search, estimate and use of the AI: how long it took and how it went, never
+// what was searched, which home, or what was asked. Log-based metrics count them (infra/monitoring.tf).
+var events = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger(Events.Category);
+if (cloudProject is not null)
+    app.Use(async (context, next) =>
+    {
+        if (CloudTrace.From(context.Request.Headers, cloudProject) is not { } trace)
+        {
+            await next();
+            return;
+        }
+        using (events.BeginScope(trace)) await next();
+    });
 // Read the streets for address searches as soon as the app starts, not on the first search.
 // Not where the test fake stands in for the database.
 app.Lifetime.ApplicationStarted.Register(() =>
@@ -127,17 +152,32 @@ app.MapFallbackToFile("/listing", "index.html");
 
 var api = app.MapGroup("/api");
 
-api.MapGet("/addresses", async (string? q, int? limit, IHomeStore store, CancellationToken cancel) =>
-    q is null || q.Trim().Length < 3
-        ? Results.ValidationProblem(new Dictionary<string, string[]> { ["q"] = ["Give at least 3 characters."] })
-        : Results.Ok(await store.Search(q, Math.Clamp(limit ?? 20, 1, 50), cancel)));
+api.MapGet("/addresses", async (string? q, int? limit, IHomeStore store, HttpContext context, CancellationToken cancel) =>
+{
+    if (q is null || q.Trim().Length < 3)
+        return Results.ValidationProblem(new Dictionary<string, string[]> { ["q"] = ["Give at least 3 characters."] });
+    var timings = new Timings();
+    var found = await timings.Time("search", () => store.Search(q, Math.Clamp(limit ?? 20, 1, 50), cancel));
+    context.Response.Headers["Server-Timing"] = timings.Header;
+    events.LogInformation("{Event}: {Found} found in {Ms} ms", "search", found.Count, Math.Round(timings.TotalMs, 1));
+    return Results.Ok(found);
+});
 
 api.MapGet("/homes/{id:long}", async (
     long id, IHomeStore store, Estimator model, IVisits visits, HttpContext context, CancellationToken cancel) =>
 {
-    if (await store.Get(id, cancel) is not { } home) return Results.NotFound();
-    await visits.CountQuietly(context, VisitCounting.Estimate, app.Logger);
-    var (low, mid, high) = model.PredictLog([home.Facts])[0];
+    var timings = new Timings();
+    if (await timings.Time("db", () => store.Get(id, cancel)) is not { } home) return Results.NotFound();
+    await timings.Time("db", async () =>
+    {
+        await visits.CountQuietly(context, VisitCounting.Estimate, app.Logger);
+        return true;
+    });
+    var (low, mid, high) = timings.Time("model", () => model.PredictLog([home.Facts])[0]);
+    var why = timings.Time("model", () => Explanation.For(home, model.SimpleGuess(home.Facts), mid));
+    context.Response.Headers["Server-Timing"] = timings.Header;
+    events.LogInformation("{Event}: {Ms} ms ({DbMs} database, {ModelMs} model)", "estimate",
+        Math.Round(timings.TotalMs, 1), Math.Round(timings.Ms("db"), 1), Math.Round(timings.Ms("model"), 1));
     return Results.Ok(new
     {
         home.Id,
@@ -147,15 +187,20 @@ api.MapGet("/homes/{id:long}", async (
         home.Facts.Tenure,
         home.Where,
         Estimate = Estimate.FromLog(low, mid, high),
-        Why = Explanation.For(home, model.SimpleGuess(home.Facts), mid),
+        Why = why,
     });
 });
 
 api.MapGet("/homes/{id:long}/similar-sales",
-    async (long id, int? limit, IHomeStore store, CancellationToken cancel) =>
-        await store.Get(id, cancel) is { } home
-            ? Results.Ok(await store.SimilarNearby(home, Math.Clamp(limit ?? 10, 1, 50), cancel))
-            : Results.NotFound());
+    async (long id, int? limit, IHomeStore store, HttpContext context, CancellationToken cancel) =>
+    {
+        var timings = new Timings();
+        if (await timings.Time("db", () => store.Get(id, cancel)) is not { } home) return Results.NotFound();
+        var sales = await timings.Time("db", () => store.SimilarNearby(home, Math.Clamp(limit ?? 10, 1, 50), cancel));
+        context.Response.Headers["Server-Timing"] = timings.Header;
+        events.LogInformation("{Event}: {Found} found in {Ms} ms", "similar sales", sales.Count, Math.Round(timings.TotalMs, 1));
+        return Results.Ok(sales);
+    });
 
 api.MapGet("/map", (MapTiles tiles) => Results.Ok(new
 {
@@ -208,7 +253,11 @@ api.MapPost("/ask", async (AskRequest request, IAiUsage usage, HttpContext conte
     var question = request.Question?.Trim() ?? "";
     if (question.Length is < 5 or > 300)
         return Results.ValidationProblem(new Dictionary<string, string[]> { ["question"] = ["Ask in 5 to 300 characters."] });
-    return await UseAi(usage, cancel, async c => Results.Ok(await asker.Ask(question, c)));
+    return await UseAi("ask", usage, cancel, async c =>
+    {
+        var answer = await asker.Ask(question, c);
+        return new(Results.Ok(answer), answer.Answered ? "answered" : "not answered", answer.Tokens);
+    });
 }).RequireRateLimiting("ai");
 
 api.MapPost("/listing", async (ListingRequest request, IAiUsage usage, HttpContext context, CancellationToken cancel) =>
@@ -220,9 +269,9 @@ api.MapPost("/listing", async (ListingRequest request, IAiUsage usage, HttpConte
         {
             ["text"] = [$"Paste the listing's text: 50 to {ListingReader.MostLength} characters."],
         });
-    return await UseAi(usage, cancel, async c => await reader.Read(text, c) is { } read
-        ? Results.Ok(read)
-        : Results.Problem("Couldn't read that listing.", statusCode: StatusCodes.Status422UnprocessableEntity));
+    return await UseAi("listing", usage, cancel, async c => await reader.Read(text, c) is { } read
+        ? new(Results.Ok(read), "read", read.Tokens)
+        : new(Results.Problem("Couldn't read that listing.", statusCode: StatusCodes.Status422UnprocessableEntity), "unreadable", null));
 }).RequireRateLimiting("ai");
 
 app.Run();
@@ -232,23 +281,37 @@ static IResult AiUnavailable() =>
 
 // Counts the use against today's limit, then gives up after 55 seconds at most: Firebase Hosting,
 // in front of the site on its own domain, waits 60 seconds for an answer.
-async Task<IResult> UseAi(IAiUsage usage, CancellationToken cancel, Func<CancellationToken, Task<IResult>> work)
+// Each use is logged with how it went, how long it took, its tokens and what it cost.
+async Task<IResult> UseAi(string feature, IAiUsage usage, CancellationToken cancel, Func<CancellationToken, Task<AiOutcome>> work)
 {
+    var started = Stopwatch.GetTimestamp();
     if (!await usage.TryUse(ai.DailyLimit, cancel))
+    {
+        LogAi(feature, "daily limit", started, null);
         return Results.Problem("Today's questions have all been used. Try again tomorrow.",
             statusCode: StatusCodes.Status429TooManyRequests);
+    }
     using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancel);
     limit.CancelAfter(TimeSpan.FromSeconds(55));
     try
     {
-        return await work(limit.Token);
+        var done = await work(limit.Token);
+        LogAi(feature, done.Outcome, started, done.Tokens);
+        return done.Result;
     }
     catch (Exception error) when (error is AnthropicException or OperationCanceledException && !cancel.IsCancellationRequested)
     {
         app.Logger.LogWarning("The AI service failed: {Problem}", error.Message);
+        LogAi(feature, "failed", started, null);
         return Results.Problem("The AI service didn't answer. Try again later.", statusCode: StatusCodes.Status502BadGateway);
     }
 }
+
+void LogAi(string feature, string outcome, long started, AiTokens? tokens) =>
+    events.LogInformation(
+        "{Event} {Feature}: {Outcome} in {Ms} ms; tokens {InputTokens} in, {OutputTokens} out, {CacheReadTokens} cache read, {CacheWriteTokens} cache written; ${CostUsd}",
+        "ai", feature, outcome, Math.Round(Stopwatch.GetElapsedTime(started).TotalMilliseconds), tokens?.Input,
+        tokens?.Output, tokens?.CacheRead, tokens?.CacheWrite, tokens is null ? null : AiPrices.Dollars(ai.Model, tokens));
 
 // The visitor's address (see VisitorAddress). Only the number of entries is logged, never the
 // addresses: enough to check the rule against real traffic.
@@ -265,3 +328,6 @@ public sealed record ListingRequest(string? Text);
 
 /// <summary>Visible to the tests, which start the app in memory.</summary>
 public partial class Program;
+
+/// <summary>A use of the AI: the answer to send, how it went (for the logs), and its tokens.</summary>
+sealed record AiOutcome(IResult Result, string Outcome, AiTokens? Tokens);

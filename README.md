@@ -40,6 +40,7 @@ A Keras neural network makes the estimates; it beat scikit-learn's gradient-boos
 | Load (one PC, not the live site) | Over 400 requests a second from memory, no errors; cold from a hard disk, about 20 | [load test](docs/load-test.md) |
 | Security review | 5 problems fixed | [security](docs/security.md) |
 | Accessibility (WCAG 2.2 AA) | 4 problems fixed | [accessibility](docs/accessibility.md) |
+| Watching the live site | Targets: 99.5% of requests work, 95% of searches and estimates within a second; timings logged without anything about visitors | [observability](docs/observability.md) |
 
 ## Limits
 

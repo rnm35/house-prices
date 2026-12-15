@@ -37,6 +37,9 @@ Questions too short to answer were sent from one computer: they are turned away 
 count against the day's 20 uses, but the hourly limit still counts them. The logs record only how
 many entries `X-Forwarded-For` had, never the addresses.
 
+The app's other log lines (searches, estimates, AI uses) hold only timings, counts and outcomes:
+not the address searched for, the home's id or what was asked. See [observability](observability.md).
+
 **Straight to run.app** (15 December 2026): the header had 1 entry with nothing sent, and 2 with a
 made-up address in front. So Google's front end adds exactly one entry, the visitor's own, at the
 end. Before the fix, after five requests under one made-up address, the next under a new made-up
