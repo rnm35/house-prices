@@ -1,7 +1,8 @@
 # House prices
 
 Estimates what a home in England or Wales would sell for, with a range meant to be right 80% of the time.
-Online for all of England and Wales, on Google Cloud: https://house-prices-xdslzgf2ea-nw.a.run.app.
+Online for all of England and Wales, on Google Cloud: https://houseprices.manrajsandhu.dev.
+Firebase Hosting answers on that domain and passes every request to Cloud Run.
 Deployed automatically when checks pass on main.
 
 ```

@@ -1,6 +1,6 @@
 # The monthly scorecard
 
-The site publishes how close its estimates have been, at [/scorecard](https://house-prices-xdslzgf2ea-nw.a.run.app/scorecard)
+The site publishes how close its estimates have been, at [/scorecard](https://houseprices.manrajsandhu.dev/scorecard)
 (`GET /api/scorecard` for the numbers).
 
 ## What is scored
