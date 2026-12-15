@@ -360,3 +360,7 @@ button.link {
 .flags li {
   margin-bottom: 0.35rem;
 }
+
+.answer-text {
+  white-space: pre-line;
+}

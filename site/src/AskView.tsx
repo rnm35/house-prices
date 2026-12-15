@@ -109,14 +109,45 @@ export function AskView() {
   )
 }
 
+const BULLET = /^\s*(?:[-*•]|\d+[.)])\s+/
+
+/**
+ * The model's plain-text answer: blank lines split paragraphs, lines starting "- " (or "1.")
+ * become a list, and other line breaks are kept.
+ */
+export function AnswerText({ text }: { text: string }) {
+  return text
+    .trim()
+    .split(/\n\s*\n/)
+    .map((block, i) => {
+      const lines = block.split('\n').filter((line) => line.trim() !== '')
+      const items = lines.filter((line) => BULLET.test(line))
+      if (items.length === 0)
+        return (
+          <p key={i} className="answer-text">
+            {block}
+          </p>
+        )
+      const intro = lines.slice(0, lines.indexOf(items[0]))
+      return (
+        <div key={i}>
+          {intro.length > 0 && <p className="answer-text">{intro.join('\n')}</p>}
+          <ul>
+            {lines.slice(intro.length).map((line, j) => (
+              <li key={j}>{line.replace(BULLET, '')}</li>
+            ))}
+          </ul>
+        </div>
+      )
+    })
+}
+
 function Answer({ question, answer }: { question: string; answer: AskAnswer }) {
   const id = useId()
   return (
     <section className="card" aria-labelledby={`${id}-title`}>
       <h3 id={`${id}-title`}>{question}</h3>
-      {answer.answer.split(/\n\s*\n/).map((paragraph, i) => (
-        <p key={i}>{paragraph}</p>
-      ))}
+      <AnswerText text={answer.answer} />
       {answer.queries.length > 0 && (
         <details>
           <summary>
