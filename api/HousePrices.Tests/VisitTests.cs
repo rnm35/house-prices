@@ -37,6 +37,7 @@ public class VisitTests
         var site = Directory.CreateTempSubdirectory("site");
         File.WriteAllText(Path.Combine(site.FullName, "index.html"), "<!doctype html><div id=\"root\"></div>");
         File.WriteAllText(Path.Combine(site.FullName, "privacy.html"), "<!doctype html><h1>Privacy</h1>");
+        File.WriteAllText(Path.Combine(site.FullName, "districts.json"), "[" + string.Join(",", Enumerable.Repeat("[\"DH5 9\",1,2,3,4]", 500)) + "]");
         var visits = new FakeVisits(broken);
         var app = new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
         {
@@ -56,6 +57,22 @@ public class VisitTests
         var request = new HttpRequestMessage(HttpMethod.Get, url);
         if (agent is not null) request.Headers.UserAgent.ParseAdd(agent);
         return client.SendAsync(request);
+    }
+
+    [Fact]
+    public async Task The_sites_files_are_sent_compressed_but_the_APIs_answers_are_not()
+    {
+        var (client, _) = Start();
+        async Task<string> Encoding(string url)
+        {
+            var request = new HttpRequestMessage(HttpMethod.Get, url);
+            request.Headers.AcceptEncoding.ParseAdd("br, gzip");
+            var response = await client.SendAsync(request);
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            return string.Join(",", response.Content.Headers.ContentEncoding);
+        }
+        Assert.Equal("br", await Encoding("/districts.json"));
+        Assert.Equal("", await Encoding("/api/homes/3"));
     }
 
     [Fact]

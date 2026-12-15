@@ -3,10 +3,10 @@ import { type DistrictMapData, getDistricts } from './api'
 import { type District, SHADES, nearest, shadeOf } from './districts'
 import { month, pounds, roughly } from './format'
 
-const RADIUS = 7
+const RADIUS = 4
 
 /**
- * Every postcode district as a dot at its middle, shaded by its median sale price over the last
+ * Every postcode sector (like DH5 9) as a dot at its middle, shaded by its median sale price over the last
  * year. Pointing at a dot (or tapping it) names the district; clicking it, or tapping it again,
  * starts a search there. The same figures are summed up in words for screen readers.
  */
@@ -35,7 +35,7 @@ export function DistrictMap({ onChoose }: { onChoose: (district: string) => void
     [data],
   )
 
-  // Drawn once: re-drawing 2,000 dots on every movement of the pointer would be slow.
+  // Drawn once: re-drawing 8,000 dots on every movement of the pointer would be slow.
   const dots = useMemo(
     () => districts.map((d) => <circle key={d.name} cx={d.x} cy={d.y} r={RADIUS} fill={SHADES[d.shade]} />),
     [districts],
@@ -87,7 +87,7 @@ export function DistrictMap({ onChoose }: { onChoose: (district: string) => void
             sales
           </>
         ) : (
-          'Point at or tap a district to see its prices'
+          'Point at or tap an area to see its prices'
         )}
       </p>
       <figcaption>
@@ -99,11 +99,11 @@ export function DistrictMap({ onChoose }: { onChoose: (district: string) => void
           <span>over {roughly(data.bands[3])}</span>
         </span>
         <span>
-          Median sale price by postcode district, {period}.
+          Median sale price by postcode sector, {period}.
           <span className="visually-hidden">
             {' '}
-            Dearest: {named(byPrice.slice(0, 3))}. Cheapest: {named(byPrice.slice(-3).reverse())}. A fifth of districts
-            have a median under {roughly(data.bands[0])}, and a fifth over {roughly(data.bands[3])}.
+            Dearest: {named(byPrice.slice(0, 3))}. Cheapest: {named(byPrice.slice(-3).reverse())}. A fifth of postcode
+            sectors have a median under {roughly(data.bands[0])}, and a fifth over {roughly(data.bands[3])}.
           </span>
         </span>
       </figcaption>

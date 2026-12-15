@@ -144,7 +144,7 @@ export default function App() {
                 )}
               </div>
               {landing && (
-                <DistrictMap onChoose={(district) => setFill((f) => ({ text: `${district} `, n: (f?.n ?? 0) + 1 }))} />
+                <DistrictMap onChoose={(district) => setFill((f) => ({ text: district, n: (f?.n ?? 0) + 1 }))} />
               )}
             </div>
             {landing && (

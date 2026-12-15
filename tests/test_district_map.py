@@ -5,7 +5,7 @@ import polars as pl
 from houseprices.district_map import FEWEST, districts
 
 
-def test_districts_take_the_last_year_and_need_enough_sales():
+def test_sectors_take_the_last_year_and_need_enough_sales():
     sales = pl.DataFrame(
         {
             "date": [date(2026, 10, 30)] * FEWEST
@@ -28,7 +28,7 @@ def test_districts_take_the_last_year_and_need_enough_sales():
     found, period = districts(sales, postcodes)
     assert period == {"from": "2025-10-31", "to": "2026-10-30"}
     rows = {r["district"]: r for r in found.to_dicts()}
-    assert rows["DH5"]["median"] == 100_000  # sales from 2024 left out
-    assert rows["DH5"]["sales"] == FEWEST
-    assert rows["DH5"]["east"] == 430_100.0  # the middle of its postcodes
-    assert rows["TS1"]["sales"] == FEWEST
+    assert rows["DH5 9"]["median"] == 100_000  # sales from 2024 left out
+    assert rows["DH5 9"]["sales"] == FEWEST
+    assert rows["DH5 9"]["east"] == 430_100.0  # the middle of its postcodes
+    assert rows["TS1 1"]["sales"] == FEWEST

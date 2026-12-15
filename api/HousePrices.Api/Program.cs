@@ -1,3 +1,5 @@
+using System.IO.Compression;
+using Microsoft.AspNetCore.ResponseCompression;
 using System.Threading.RateLimiting;
 using Anthropic;
 using Anthropic.Exceptions;
@@ -71,6 +73,17 @@ builder.Services.AddRateLimiter(o =>
 builder.Services.AddMemoryCache(o => o.SizeLimit = 200_000_000);  // bytes of tiles kept
 builder.Services.AddHttpClient<MapTiles>(c => c.Timeout = TimeSpan.FromSeconds(10));
 
+// The site's own files are sent compressed: the map's data shrinks from about 230 KB to under 80 KB.
+// Not the API's answers: compressing those buys little, and compressed answers that echo what a
+// visitor sent can leak secrets (BREACH). The site's files hold none.
+builder.Services.AddResponseCompression(o =>
+{
+    o.EnableForHttps = true;
+    o.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(["image/svg+xml"]);
+});
+builder.Services.Configure<BrotliCompressionProviderOptions>(o => o.Level = CompressionLevel.Fastest);
+builder.Services.Configure<GzipCompressionProviderOptions>(o => o.Level = CompressionLevel.Fastest);
+
 var app = builder.Build();
 // Read the streets for address searches as soon as the app starts, not on the first search.
 // Not where the test fake stands in for the database.
@@ -104,6 +117,7 @@ app.Use(async (context, next) =>
 });
 app.UseRateLimiter();
 // The React site, built into wwwroot by `npm run build` in site/.
+app.UseWhen(c => !c.Request.Path.StartsWithSegments("/api"), site => site.UseResponseCompression());
 app.UseDefaultFiles();
 app.UseStaticFiles();
 // The scorecard is a page of the same site, at its own address.

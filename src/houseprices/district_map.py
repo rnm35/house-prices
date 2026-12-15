@@ -1,5 +1,7 @@
-"""The home page's map: every postcode district's median sale price over the last year, as dots
-at the district's middle, written as a small JSON file the site serves itself."""
+"""The home page's map: every postcode sector's median sale price over the last year (a sector is
+a district plus the first figure of the rest, like DH5 9), as dots at the sector's middle, written
+as a JSON file the site serves itself. Sectors rather than districts, so the dots fill the country:
+large rural districts left gaps."""
 
 import json
 from datetime import timedelta
@@ -8,17 +10,19 @@ from pathlib import Path
 import polars as pl
 
 WIDTH = 1000  # the map's width in its own units; the height follows the shape
-FEWEST = 10  # sales a district needs in the year to get a median
+FEWEST = 5  # sales a sector needs in the year to get a median
 
 
 def districts(sales: pl.DataFrame, postcodes: pl.DataFrame) -> tuple[pl.DataFrame, dict]:
-    """Each district's median price and sales over the year to the latest sale, placed at the
-    middle of its postcodes (British National Grid metres)."""
+    """Each sector's median price and sales over the year to the latest sale, placed at the
+    middle of its postcodes (British National Grid metres). The column is still called district."""
     latest = sales["date"].max()
     start = latest - timedelta(days=365)  # type: ignore[operator]
     recent = (
         sales.filter(pl.col("date") > start, pl.col("postcode").is_not_null())
-        .with_columns(district=pl.col("postcode").str.split(" ").list.first())
+        .with_columns(
+            district=pl.col("postcode").str.slice(0, pl.col("postcode").str.len_chars() - 2)
+        )
         .group_by("district")
         .agg(median=pl.col("price").median(), sales=pl.len())
         .filter(pl.col("sales") >= FEWEST)
@@ -26,6 +30,8 @@ def districts(sales: pl.DataFrame, postcodes: pl.DataFrame) -> tuple[pl.DataFram
     middles = (
         postcodes.with_columns(
             district=pl.col("postcode_key").str.slice(0, pl.col("postcode_key").str.len_chars() - 3)
+            + " "
+            + pl.col("postcode_key").str.slice(pl.col("postcode_key").str.len_chars() - 3, 1)
         )
         .group_by("district")
         .agg(east=pl.col("east").mean(), north=pl.col("north").mean())
@@ -74,7 +80,7 @@ def preview(map_file: Path, out: Path, fonts: Path = Path("C:/Windows/Fonts")) -
     left = 1200 - 40 - data["width"] * scale
     for _, x, y, median, _ in data["districts"]:
         shade = sum(median > b for b in data["bands"])
-        cx, cy, r = left + x * scale, 30 + y * scale, 3.2
+        cx, cy, r = left + x * scale, 30 + y * scale, 2.1
         draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=SHADES[shade])
     ink, muted, accent = "#1d2733", "#56616e", "#8f560e"
     draw.text((70, 70), "House prices", font=font("segoeuib.ttf", 34), fill=accent)

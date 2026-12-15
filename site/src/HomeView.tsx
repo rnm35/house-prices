@@ -1,6 +1,5 @@
-import { useEffect, useId, useState } from 'react'
+import { Suspense, lazy, useEffect, useId, useState } from 'react'
 import { type HomeAnswer, type MapInfo, NotFound, type Sale, getHome, getMap, getSimilarSales } from './api'
-import { SalesMap } from './SalesMap'
 import {
   askingVerdict,
   change,
@@ -13,6 +12,10 @@ import {
   tenure,
   titleCase,
 } from './format'
+
+// The street map (and Leaflet, which draws it) is fetched only when a home is shown, so the home
+// page loads quicker.
+const SalesMap = lazy(() => import('./SalesMap').then((m) => ({ default: m.SalesMap })))
 
 type State =
   | { kind: 'loading' }
@@ -61,7 +64,11 @@ export function HomeView({ id }: { id: number }) {
       <EstimateCard home={home} />
       <Why home={home} />
       <AskingCheck home={home} />
-      {map && <SalesMap home={home} sales={sales} map={map} />}
+      {map && (
+        <Suspense fallback={null}>
+          <SalesMap home={home} sales={sales} map={map} />
+        </Suspense>
+      )}
       <SimilarSales sales={sales} />
     </article>
   )
