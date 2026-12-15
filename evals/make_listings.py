@@ -7,8 +7,11 @@ to say it doesn't apply ("not in a flood zone", "lease extended to 999 years"), 
 flagged. Check the file by eye before relying on it: each listing should say what its "expect"
 says, and nothing else alarming.
 
-Needs ANTHROPIC_API_KEY; costs about a dollar. Real addresses and postcodes come from the local
-database (as the asker login), so reading a listing can be checked to find the home.
+Needs ANTHROPIC_API_KEY; costs about a dollar. The addresses are made up: the listings invent
+problems (knotweed, flood risk, cladding...), which mustn't be pinned on real homes. Each keeps
+a real town and postcode district from a home in the local database (read as the asker login),
+so it reads naturally, but gets a street that doesn't exist in that town and a postcode that
+doesn't exist anywhere (checked against Code-Point Open, every live postcode in Great Britain).
 """
 
 import json
@@ -74,12 +77,83 @@ TYPE_WORDS = {
 }
 
 
+STREET_NAMES = [
+    "Larchmere",
+    "Brindlewood",
+    "Kestrel Fold",
+    "Thornbury Rise",
+    "Marlowe",
+    "Fenwick",
+    "Ashcombe",
+    "Hollin Bank",
+    "Wrenfield",
+    "Copperbeech",
+    "Saltmarsh",
+    "Elderwood",
+    "Merriden",
+    "Oakhanger",
+    "Blackthorn",
+    "Willowmere",
+    "Harebell",
+    "Stonechat",
+    "Quarrybank",
+    "Linnet",
+    "Coldharbour Fields",
+    "Sedgemoor View",
+    "Bramblegate",
+    "Foxglove",
+]
+STREET_KINDS = [
+    "Road",
+    "Lane",
+    "Close",
+    "Way",
+    "Gardens",
+    "Drive",
+    "Crescent",
+    "Avenue",
+    "Grove",
+    "Court",
+]
+
+
+def made_up(
+    real: list[tuple[str, str, str, str]], db: psycopg.Connection[Any], postcodes: set[str]
+) -> list[tuple[str, str, str, str]]:
+    """The same towns and postcode districts, with a street and postcode that don't exist."""
+    rng = random.Random(1612)
+    out = []
+    for number, _street, town, postcode in real:
+        while True:
+            street = f"{rng.choice(STREET_NAMES)} {rng.choice(STREET_KINDS)}"
+            taken = db.execute(
+                "select 1 from sales where district = upper(%s) and street = upper(%s) limit 1",
+                (town, street),
+            ).fetchone()
+            if not taken:
+                break
+        outward = postcode.split()[0]
+        while True:
+            inward = f"{rng.randint(1, 9)}{rng.choice('ABDEFGHJLNPQRSTUWXYZ')}{rng.choice('ABDEFGHJLNPQRSTUWXYZ')}"
+            if f"{outward}{inward}" not in postcodes:
+                break
+        out.append((number, street, town, f"{outward} {inward}"))
+    return out
+
+
 def homes(count: int) -> list[tuple[str, str, str, str]]:
-    """Real addresses to write listings for: house number, street, town and postcode."""
+    """Addresses to write listings for: house number, street, town and postcode, made up."""
+    import pyarrow.parquet as pq
+
     env = os.environ
     dsn = (
         f"host={env.get('PGHOST', 'localhost')} port={env.get('PGPORT', '5432')} "
         f"dbname={env['PGDATABASE']} user=asker password={env['ASKER_PASSWORD']}"
+    )
+    postcodes = set(
+        pq.read_table("data/postcodes.parquet", columns=["postcode_key"])[
+            "postcode_key"
+        ].to_pylist()
     )
     with psycopg.connect(dsn) as db:
         rows = db.execute(
@@ -88,7 +162,11 @@ def homes(count: int) -> list[tuple[str, str, str, str]]:
             "order by md5(postcode || paon) limit %s",
             (count,),
         ).fetchall()
-    return [(p, s.title(), d.title(), c) for p, s, d, c in rows]
+        postcodes |= {
+            r[0].replace(" ", "") for r in db.execute("select distinct postcode from sales")
+        }
+        real = [(p, s.title(), d.title(), c) for p, s, d, c in rows]
+        return made_up(real, db, postcodes)
 
 
 def spec(n: int, home: tuple[str, str, str, str]) -> dict[str, Any]:

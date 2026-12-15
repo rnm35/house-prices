@@ -91,11 +91,17 @@ the judge what the model saw, the same answers were graded again (`eval-ask --re
 `evals/make_listings.py` chooses each listing's facts and warning signs, so the right answers
 are known, and a model writes the listing's words from them. A quarter have no warning signs,
 and almost half mention a sign only to rule it out ("not in a flood risk area", "lease extended
-to 999 years"), which must not be flagged. The listings were checked by eye before use.
+to 999 years"), which must not be flagged. A sample was checked by eye.
 
-**Result: 100 of 100** (15 December 2026, Claude Haiku 5.5): every detail of every listing
+The addresses are made up. Each keeps a real town and postcode district, so it reads naturally,
+but has a street that doesn't exist in that town and a postcode that doesn't exist anywhere
+(checked against Ordnance Survey's list of every live postcode). The first version used real
+homes, which would have pinned invented problems such as knotweed or cladding on real people's
+houses; it was replaced before the code was made public.
+
+**Result: 100 of 100** (15 December 2026, with the made-up addresses; Claude Haiku 5.5): every detail of every listing
 right, and all 128 warning signs found with none flagged wrongly, including every sign only
-mentioned to rule it out. A listing took 3.1 seconds at the median and about $0.0002.
+mentioned to rule it out. A listing took 2.3 seconds at the median and about $0.0002.
 
 That is a ceiling for this test, not a promise: these listings were written to state their facts
 clearly. Real listings are vaguer ("lease to be confirmed", "some updating required"), so the
