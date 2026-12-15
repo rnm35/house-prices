@@ -29,6 +29,7 @@ RECENT_MONTHS = 24  # sales kept for "similar sales nearby"
 DERIVED = {"type_code", "freehold", "is_flat"}  # worked out by the API from the address details
 SCHEMA = Path(__file__).with_name("schema.sql")
 SWAP = Path(__file__).with_name("swap.sql")
+ASK = Path(__file__).with_name("ask.sql")
 Counties = list[str] | None
 Areas = list[str] | None
 BATCH_SALES = 4_200_000  # sales read per batch: about 3 GB of memory at the most
@@ -361,6 +362,39 @@ def swap_in(dsn: str = "") -> None:
             grant_reader(cur, password)
         elif cur.execute("select 1 from pg_roles where rolname = 'reader'").fetchone():
             cur.execute("grant select on homes, recent_sales, about, streets to reader")
+        prepare_asking(cur)
+
+
+def prepare_asking(cur: Any) -> None:
+    """What "Ask the data" reads, and the `asker` login that reads it (with ASKER_PASSWORD set).
+
+    The login sees only the `ask` schema, can't change anything, and gives up on a query after
+    a few seconds.
+    """
+    from psycopg import sql
+
+    if password := os.environ.get("ASKER_PASSWORD"):
+        exists = cur.execute("select 1 from pg_roles where rolname = 'asker'").fetchone()
+        verb = sql.SQL("alter" if exists else "create")
+        cur.execute(
+            sql.SQL("{} role asker login connection limit 4 password {}").format(
+                verb, sql.Literal(password)
+            )
+        )
+        database = cur.execute("select current_database()").fetchone()[0]
+        cur.execute(
+            sql.SQL("grant connect on database {} to asker").format(sql.Identifier(database))
+        )
+        cur.execute("alter role asker set default_transaction_read_only = on")
+        cur.execute("alter role asker set statement_timeout = '8s'")
+        cur.execute("alter role asker set search_path = ask")
+    cur.execute(ASK.read_text(encoding="utf-8"))
+
+
+def ask_setup(dsn: str = "") -> None:
+    """Build what "Ask the data" reads without loading anything."""
+    with _connect(dsn) as db:
+        prepare_asking(db.cursor())
 
 
 def grant_reader(cur: Any, password: str) -> None:

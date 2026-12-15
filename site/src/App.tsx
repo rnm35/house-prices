@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { type About, getAbout } from './api'
+import { AskView } from './AskView'
 import { day } from './format'
 import { HomeView } from './HomeView'
+import { ListingView } from './ListingView'
 import { ScorecardView } from './ScorecardView'
 import { Search } from './Search'
 
@@ -11,8 +13,22 @@ const homeFromUrl = () => {
   return Number.isInteger(id) && id > 0 ? id : null
 }
 
-/** The scorecard has its own address, /scorecard; everything else is the search. */
-const onScorecard = () => window.location.pathname === '/scorecard'
+/** The other pages have their own addresses; everything else is the search. */
+const PAGES = ['/scorecard', '/ask', '/listing']
+const otherPage = () => (PAGES.includes(window.location.pathname) ? window.location.pathname : null)
+
+function OtherPage({ path }: { path: string }) {
+  if (path === '/ask') return <AskView />
+  if (path === '/listing') return <ListingView />
+  return <ScorecardView />
+}
+
+const LINKS = [
+  ['/', 'Find a home'],
+  ['/ask', 'Ask the data'],
+  ['/listing', 'Read a listing'],
+  ['/scorecard', 'Accuracy'],
+] as const
 
 export default function App() {
   const [homeId, setHomeId] = useState(homeFromUrl)
@@ -30,6 +46,8 @@ export default function App() {
     setHomeId(id)
   }
 
+  const page = otherPage()
+  const here = page ?? '/'
   return (
     <>
       <header>
@@ -38,15 +56,21 @@ export default function App() {
           Estimates for homes in {about && about.counties !== 'all' ? place(about.counties) : 'England and Wales'}, from
           past sales.
         </p>
+        <nav aria-label="Pages">
+          <ul>
+            {LINKS.map(([href, name]) => (
+              <li key={href}>
+                <a href={href} aria-current={href === here ? 'page' : undefined}>
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </header>
       <main>
-        {onScorecard() ? (
-          <>
-            <p>
-              <a href="/">Find a home</a>
-            </p>
-            <ScorecardView />
-          </>
+        {page ? (
+          <OtherPage path={page} />
         ) : (
           <>
             <Search onChoose={(address) => choose(address.id)} />

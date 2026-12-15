@@ -13,8 +13,10 @@ resource "google_project_iam_member" "app_sql" {
 
 resource "google_secret_manager_secret_iam_member" "app" {
   for_each = {
-    reader = google_secret_manager_secret.db["db-reader-password"].id
-    os     = google_secret_manager_secret.os_maps_key.id
+    reader    = google_secret_manager_secret.db["db-reader-password"].id
+    asker     = google_secret_manager_secret.db["db-asker-password"].id
+    os        = google_secret_manager_secret.os_maps_key.id
+    anthropic = google_secret_manager_secret.anthropic_api_key.id
   }
   secret_id = each.value
   role      = "roles/secretmanager.secretAccessor"
@@ -81,6 +83,25 @@ resource "google_cloud_run_v2_service" "app" {
         value_source {
           secret_key_ref {
             secret  = google_secret_manager_secret.os_maps_key.secret_id
+            version = "latest"
+          }
+        }
+      }
+      # The AI features: the model's key, and the password of the login its queries run as.
+      env {
+        name = "ANTHROPIC_API_KEY"
+        value_source {
+          secret_key_ref {
+            secret  = google_secret_manager_secret.anthropic_api_key.secret_id
+            version = "latest"
+          }
+        }
+      }
+      env {
+        name = "ASKER_PASSWORD"
+        value_source {
+          secret_key_ref {
+            secret  = google_secret_manager_secret.db["db-asker-password"].secret_id
             version = "latest"
           }
         }

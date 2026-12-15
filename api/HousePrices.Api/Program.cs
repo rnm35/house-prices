@@ -1,3 +1,6 @@
+using System.Threading.RateLimiting;
+using Anthropic;
+using Anthropic.Exceptions;
 using HousePrices.Api;
 using HousePrices.Model;
 using Npgsql;
@@ -33,6 +36,35 @@ if (args.FirstOrDefault() == "score")
     return;
 }
 
+// The AI features, when an Anthropic API key is set (ANTHROPIC_API_KEY). Asking the data also
+// needs the `asker` login's password (ASKER_PASSWORD): that login can read only the ask schema.
+var ai = AiSettings.From(builder.Configuration);
+builder.Services.AddSingleton(ai);
+builder.Services.AddSingleton<IAiUsage>(s => new PostgresAiUsage(s.GetRequiredService<NpgsqlDataSource>()));
+if (builder.Configuration["ANTHROPIC_API_KEY"] is { Length: > 0 } anthropicKey)
+{
+    builder.Services.AddSingleton(_ => new AnthropicClient { ApiKey = anthropicKey, Timeout = TimeSpan.FromSeconds(60) });
+    builder.Services.AddSingleton<IListingReader>(s => new ListingReader(
+        s.GetRequiredService<AnthropicClient>(), s.GetRequiredService<IHomeStore>(), ai));
+    if (Environment.GetEnvironmentVariable("ASKER_PASSWORD") is { Length: > 0 })
+        builder.Services.AddSingleton<IAsker>(s => new Asker(
+            s.GetRequiredService<AnthropicClient>(),
+            new AskDatabase(NpgsqlDataSource.Create(AskDatabase.FromSettings(Environment.GetEnvironmentVariable))),
+            ai));
+}
+// A few uses an hour for each visitor, so one person can't use up the day's allowance at once.
+// Kept in memory only, by the address the request came from; nothing is stored.
+builder.Services.AddRateLimiter(o =>
+{
+    o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    o.AddPolicy("ai", context => RateLimitPartition.GetFixedWindowLimiter(
+        Visitor(context), _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = Math.Max(1, ai.PerVisitorHourly),
+            Window = TimeSpan.FromHours(1),
+        }));
+});
+
 // Map tiles: the key comes from OsMaps:Key (or the OsMaps__Key environment setting).
 builder.Services.AddMemoryCache(o => o.SizeLimit = 200_000_000);  // bytes of tiles kept
 builder.Services.AddHttpClient<MapTiles>(c => c.Timeout = TimeSpan.FromSeconds(10));
@@ -65,11 +97,14 @@ app.Use(async (context, next) =>
         await context.RequestServices.GetRequiredService<IVisits>()
             .CountQuietly(context, VisitCounting.Page, app.Logger);
 });
+app.UseRateLimiter();
 // The React site, built into wwwroot by `npm run build` in site/.
 app.UseDefaultFiles();
 app.UseStaticFiles();
 // The scorecard is a page of the same site, at its own address.
 app.MapFallbackToFile("/scorecard", "index.html");
+app.MapFallbackToFile("/ask", "index.html");
+app.MapFallbackToFile("/listing", "index.html");
 
 var api = app.MapGroup("/api");
 
@@ -138,7 +173,70 @@ api.MapGet("/about", async (IHomeStore store, CancellationToken cancel) =>
 // How close the estimates shown were to the sales each monthly file added. Public.
 api.MapGet("/scorecard", async (IScorecard scorecard, CancellationToken cancel) => Results.Ok(await scorecard.Read(cancel)));
 
+// The AI features: whether they are on, and how many uses are left today.
+api.MapGet("/ai", async (IAiUsage usage, HttpContext context, CancellationToken cancel) => Results.Ok(new
+{
+    Ask = context.RequestServices.GetService<IAsker>() is not null,
+    Listing = context.RequestServices.GetService<IListingReader>() is not null,
+    ai.Model,
+    ai.DailyLimit,
+    LeftToday = Math.Max(0, ai.DailyLimit - await usage.UsedToday(cancel)),
+}));
+
+api.MapPost("/ask", async (AskRequest request, IAiUsage usage, HttpContext context, CancellationToken cancel) =>
+{
+    if (context.RequestServices.GetService<IAsker>() is not { } asker) return AiUnavailable();
+    var question = request.Question?.Trim() ?? "";
+    if (question.Length is < 5 or > 300)
+        return Results.ValidationProblem(new Dictionary<string, string[]> { ["question"] = ["Ask in 5 to 300 characters."] });
+    return await UseAi(usage, cancel, async c => Results.Ok(await asker.Ask(question, c)));
+}).RequireRateLimiting("ai");
+
+api.MapPost("/listing", async (ListingRequest request, IAiUsage usage, HttpContext context, CancellationToken cancel) =>
+{
+    if (context.RequestServices.GetService<IListingReader>() is not { } reader) return AiUnavailable();
+    var text = request.Text?.Trim() ?? "";
+    if (text.Length is < 50 or > ListingReader.MostLength)
+        return Results.ValidationProblem(new Dictionary<string, string[]>
+        {
+            ["text"] = [$"Paste the listing's text: 50 to {ListingReader.MostLength} characters."],
+        });
+    return await UseAi(usage, cancel, async c => await reader.Read(text, c) is { } read
+        ? Results.Ok(read)
+        : Results.Problem("Couldn't read that listing.", statusCode: StatusCodes.Status422UnprocessableEntity));
+}).RequireRateLimiting("ai");
+
 app.Run();
+
+static IResult AiUnavailable() =>
+    Results.Problem("This isn't switched on here.", statusCode: StatusCodes.Status503ServiceUnavailable);
+
+// Counts the use against today's limit, then gives up after a minute and a half at most.
+async Task<IResult> UseAi(IAiUsage usage, CancellationToken cancel, Func<CancellationToken, Task<IResult>> work)
+{
+    if (!await usage.TryUse(ai.DailyLimit, cancel))
+        return Results.Problem("Today's questions have all been used. Try again tomorrow.",
+            statusCode: StatusCodes.Status429TooManyRequests);
+    using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancel);
+    limit.CancelAfter(TimeSpan.FromSeconds(90));
+    try
+    {
+        return await work(limit.Token);
+    }
+    catch (Exception error) when (error is AnthropicException or OperationCanceledException && !cancel.IsCancellationRequested)
+    {
+        app.Logger.LogWarning("The AI service failed: {Problem}", error.Message);
+        return Results.Problem("The AI service didn't answer. Try again later.", statusCode: StatusCodes.Status502BadGateway);
+    }
+}
+
+// The visitor's address: Cloud Run puts it first in X-Forwarded-For.
+static string Visitor(HttpContext context) =>
+    context.Request.Headers["X-Forwarded-For"].ToString().Split(',')[0].Trim() is { Length: > 0 } forwarded
+        ? forwarded : context.Connection.RemoteIpAddress?.ToString() ?? "";
+
+public sealed record AskRequest(string? Question);
+public sealed record ListingRequest(string? Text);
 
 /// <summary>Visible to the tests, which start the app in memory.</summary>
 public partial class Program;

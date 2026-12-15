@@ -1,0 +1,2097 @@
+[
+ {
+  "id": 1,
+  "text": "Offered to the market with freehold tenure, this charming three-bedroom semi-detached bungalow at 17 Marlowe Avenue, North Devon, EX34 3XS, presents a superb opportunity to acquire single-storey living in a sought-after setting at an asking price of \u00a3377,000. The well-proportioned accommodation comprises three bedrooms, inviting living space and a practical layout that will appeal to downsizers, first-time buyers and families alike, complemented by private garden space ideal for relaxing or entertaining. Prospective purchasers should note that Japanese knotweed has been identified within the garden and on the neighbouring boundary, and a professional treatment plan is in place to manage and eradicate the growth, with full details available from the agent upon request. Offering further peace of mind, the property benefits from an EWS1 form rated A1, confirming no cladding issues. Conveniently positioned for the stunning North Devon coastline, local amenities and transport links, this delightful home combines comfort, convenience and coastal lifestyle in equal measure. Early viewing is highly recommended to fully appreciate everything this attractive bungalow has to offer. Contact our office today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 377000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "EX34 3XS"
+   },
+   "flags": [
+    "japanese_knotweed"
+   ]
+  },
+  "address": "17 Marlowe Avenue, North Devon",
+  "reassure": [
+   "cladding"
+  ]
+ },
+ {
+  "id": 2,
+  "text": "Offered to the market with a sitting tenant in place, this deceptively spacious three-bedroom ground floor flat on the charming Larchmere Road, East Suffolk, presents a rare opportunity to secure a foothold in this highly sought-after locale. Available on a shared ownership basis, the asking price of \u00a378,000 represents a 40% share of the property, with rent payable on the remaining 60%, offering an accessible route into the market for the discerning purchaser. Internally, the accommodation briefly comprises three well-proportioned bedrooms arranged on a single level, with the convenience of ground floor living throughout. The property is held on a leasehold basis with 61 years remaining on the lease, under the 85-year mark, which purchasers should note. Reassuringly, the ground rent is a mere peppercorn. Nestled within easy reach of the picturesque East Suffolk countryside and local amenities, this well-situated home is sure to attract considerable interest. Early viewing is highly recommended to fully appreciate everything this delightful property has to offer. Contact our friendly sales team today to arrange your appointment and avoid disappointment.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 3,
+    "asking_price": 78000.0,
+    "floor_area_sqm": null,
+    "lease_years_left": 61,
+    "postcode": null
+   },
+   "flags": [
+    "shared_ownership",
+    "short_lease",
+    "sitting_tenant"
+   ]
+  },
+  "address": "1 Larchmere Road, East Suffolk",
+  "reassure": [
+   "high_ground_rent"
+  ]
+ },
+ {
+  "id": 3,
+  "text": "Offered to the market at an asking price of \u00a3216,000, this well-presented two-bedroom flat at 54 Linnet Road, Central Bedfordshire, MK43 3HA, represents a superb opportunity for first-time buyers, downsizers and investors alike. Boasting a share of freehold, the property affords purchasers a greater degree of control and peace of mind. The accommodation comprises a welcoming entrance hall, a bright and airy living space, a contemporary fitted kitchen, two generous bedrooms and a modern bathroom, all finished to a pleasing standard throughout. Ideally positioned within easy reach of local amenities, well-regarded schools and excellent transport links, the home combines convenience with comfortable modern living. Prospective purchasers should note that the building has identified cladding issues and no EWS1 form is currently available, which may affect mortgage lending options; buyers are advised to seek independent financial and legal advice accordingly. Early viewing is highly recommended to fully appreciate the space and potential on offer. Contact our sales team today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "F",
+    "bedrooms": 2,
+    "asking_price": 216000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "MK43 3HA"
+   },
+   "flags": [
+    "cladding"
+   ]
+  },
+  "address": "54 Linnet Road, Central Bedfordshire",
+  "reassure": []
+ },
+ {
+  "id": 4,
+  "text": "**Three-Bedroom Mid-Terrace Family Home - Blackthorn Way, Central Bedfordshire**\n\n**Asking Price: \u00a3370,000 | Freehold**\n\nWe are delighted to present this three-bedroom mid-terrace house at 4 Blackthorn Way, a welcoming home in a peaceful close in the heart of Central Bedfordshire.\n\nThe accommodation offers well-proportioned living space, ideal for growing families, first-time buyers looking for room to expand, or those seeking a practical home in a friendly residential setting. The three bedrooms give flexibility for family life, guests or a dedicated home office.\n\nBuyers can proceed with confidence. The property is offered freehold, and the building holds an EWS1 form rated A1, confirming there are no cladding issues.\n\nBlackthorn Way enjoys a quiet residential feel while remaining well placed for the wider amenities, schools and transport links that Central Bedfordshire offers.\n\nEarly viewing is highly recommended to appreciate everything this home has to offer. Please contact our office to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 370000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": []
+  },
+  "address": "4 Blackthorn Way, Central Bedfordshire",
+  "reassure": [
+   "cladding"
+  ]
+ },
+ {
+  "id": 5,
+  "text": "**8 Coldharbour Fields Way, Camden, NW8 9WT**\n**Guide Price: \u00a3420,000**\n\n- Two-bedroom semi-detached house\n- Freehold\n- Generous internal floor area of 138.4 sq m (approx.)\n- Bright, well-proportioned living accommodation\n- Private rear garden\n- Sought-after Camden location close to shops, caf\u00e9s and green spaces\n- Excellent transport links into central London\n- **For sale by Modern Method of Auction. A reservation fee applies.**\n\nThis charming freehold semi-detached home on Coldharbour Fields Way offers 138.4 square metres of versatile living space with two comfortable bedrooms, making it an ideal choice for couples, small families or those seeking room to work from home in one of North London's most vibrant neighbourhoods. The property is offered for sale by Modern Method of Auction with a reservation fee payable by the buyer, so please contact our office for full auction details and to arrange your viewing.",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "F",
+    "bedrooms": 2,
+    "asking_price": 420000,
+    "floor_area_sqm": 138.4,
+    "lease_years_left": null,
+    "postcode": "NW8 9WT"
+   },
+   "flags": [
+    "auction"
+   ]
+  },
+  "address": "8 Coldharbour Fields Way, Camden",
+  "reassure": []
+ },
+ {
+  "id": 6,
+  "text": "**27 Copperbeech Grove, North East Lincolnshire**\n\n- Three-bedroom end of terrace house\n- Asking price: \u00a3170,000\n- Tenure: freehold\n- Non-standard construction: timber frame\n- Subject to a local occupancy restriction\n- For sale by auction\n- Popular residential avenue setting\n- Ideal for families or local buyers looking to put down roots\n\nOffered for sale by auction, this three-bedroom end of terrace home on Copperbeech Grove presents a welcome opportunity to secure a freehold property in a well-regarded part of North East Lincolnshire, and buyers should note that it is of timber frame construction. The property is subject to a local occupancy restriction, so interested parties are advised to contact our office to discuss eligibility and arrange a viewing at their earliest convenience.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 170000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": [
+    "auction",
+    "non_standard_construction",
+    "occupancy_restriction"
+   ]
+  },
+  "address": "27 Copperbeech Grove, North East Lincolnshire",
+  "reassure": []
+ },
+ {
+  "id": 7,
+  "text": "**Four-Bedroom Detached Bungalow on Sedgemoor View Close, Dartford**\n\nOffered at \u00a3870,000, this four-bedroom detached bungalow at 28 Sedgemoor View Close, Dartford, DA9 8DQ, provides single-level living in a well-regarded residential setting.\n\nExtending to 964 sq ft, the accommodation is arranged entirely on one floor. Four bedrooms offer flexibility for families, guests or a dedicated home office, while the living space provides a welcoming setting for everyday life and entertaining. The detached position adds a sense of privacy and space.\n\nSedgemoor View Close is conveniently placed for Dartford's local amenities, shops and transport links, with easy access to the wider area for commuting and leisure.\n\nThe property is offered freehold, giving buyers full ownership of both the home and the land it stands on.\n\nEarly viewing is highly recommended to appreciate everything this detached bungalow has to offer. Contact us today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "D",
+    "tenure": "F",
+    "bedrooms": 4,
+    "asking_price": 870000,
+    "floor_area_sqm": 89.6,
+    "lease_years_left": null,
+    "postcode": "DA9 8DQ"
+   },
+   "flags": []
+  },
+  "address": "28 Sedgemoor View Close, Dartford",
+  "reassure": []
+ },
+ {
+  "id": 8,
+  "text": "**11 Willowmere Avenue, Hastings**\n\n**Asking Price: \u00a3141,000**\n\n- Three-bedroom end of terrace house\n- Leasehold tenure with 74 years remaining on the lease\n- Sold with a sitting tenant in place\n- Popular residential setting in Hastings\n- Convenient for local shops, schools and transport links\n- Ideal purchase for buy-to-let investors\n\nSituated on the attractive residential street of Willowmere Avenue, this three-bedroom end of terrace house offers a welcome opportunity to acquire a home in a well-regarded part of Hastings, with the lease currently showing 74 years remaining and the property being sold with a sitting tenant in place. Early viewing is highly recommended, so please contact our office today to arrange an appointment or to request further details about this home.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "L",
+    "bedrooms": 3,
+    "asking_price": 141000,
+    "floor_area_sqm": null,
+    "lease_years_left": 74,
+    "postcode": null
+   },
+   "flags": [
+    "short_lease",
+    "sitting_tenant"
+   ]
+  },
+  "address": "11 Willowmere Avenue, Hastings",
+  "reassure": []
+ },
+ {
+  "id": 9,
+  "text": "**23 Blackthorn Avenue, Tewkesbury**\n**Asking Price: \u00a3230,000**\n\n- Five-bedroom end of terrace house\n- Freehold\n- Retirement property exclusively for buyers aged over 60\n- Bright and welcoming living room\n- Well-appointed kitchen with ample storage\n- Private garden, ideal for relaxing or light gardening\n- Quiet residential close\n- Convenient for Tewkesbury's historic town centre, shops and riverside walks\n- Close to local amenities and public transport links\n\nOffering generous accommodation across five bedrooms, this end of terrace home at Blackthorn Avenue provides plenty of room for visiting family, hobbies or a dedicated study, all within a peaceful setting designed for over-60s. Early viewing is highly recommended to appreciate the space, comfort and convenient location this lovely Tewkesbury home has to offer.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 5,
+    "asking_price": 230000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": [
+    "retirement"
+   ]
+  },
+  "address": "23 Blackthorn Avenue, Tewkesbury",
+  "reassure": []
+ },
+ {
+  "id": 10,
+  "text": "- 3-bedroom semi-detached house\n- 87 Coldharbour Fields Gardens, County Durham, DH1 8DB\n- Shared ownership: a 40% share is offered for sale, with rent payable on the remaining 60%\n- Asking price \u00a3161,000 for the 40% share\n- Freehold tenure\n- Generous floor area of 1,489 sq ft\n- Sold with a sitting tenant in place\n- Suitable for mortgage buyers\n\nThis spacious three-bedroom semi-detached home on Coldharbour Fields Gardens offers 1,489 sq ft of living space and is available on a shared ownership basis, with a 40% share for sale at \u00a3161,000 and rent payable on the remaining share. Please note that the property is sold with a sitting tenant in place, and it is suitable for buyers purchasing with a mortgage, so contact us today to arrange further details.",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 161000.0,
+    "floor_area_sqm": 138.3,
+    "lease_years_left": null,
+    "postcode": "DH1 8DB"
+   },
+   "flags": [
+    "shared_ownership",
+    "sitting_tenant"
+   ]
+  },
+  "address": "87 Coldharbour Fields Gardens, County Durham",
+  "reassure": [
+   "cash_buyers_only"
+  ]
+ },
+ {
+  "id": 11,
+  "text": "Offered to the market at an asking price of \u00a3116,000, this well-proportioned three-bedroom ground floor flat on Sedgemoor View Avenue, North Yorkshire, presents a superb opportunity for first-time buyers and downsizers alike, with early viewing highly recommended to fully appreciate the accommodation on offer. Extending to approximately 691 sq ft, the property affords a versatile layout briefly comprising a welcoming entrance hall, a bright and airy lounge, a fitted kitchen with ample wall and base units, three bedrooms and a family bathroom, all conveniently arranged on a single level for ease of living. Ideally positioned within a popular residential setting, the home sits within easy reach of local amenities, shops, schools and transport links, with the stunning North Yorkshire countryside close at hand for those who enjoy the great outdoors. Held on a leasehold basis, 3 Sedgemoor View Avenue represents excellent value for money in a sought-after location and is sure to attract strong interest. Contact the branch today to arrange your viewing.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 3,
+    "asking_price": 116000,
+    "floor_area_sqm": 64.2,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": []
+  },
+  "address": "3 Sedgemoor View Avenue, North Yorkshire",
+  "reassure": []
+ },
+ {
+  "id": 12,
+  "text": "**22 Fenwick Grove, Cheshire West And Chester, CW7 6JD**\n\n- Two-bedroom apartment\n- Asking price: \u00a3108,000\n- Tenure: Leasehold\n- Bright, open-plan living and dining area\n- Modern fitted kitchen with integrated appliances\n- Contemporary bathroom with shower over bath\n- Convenient for local shops, schools and transport links\n- Ideal for first-time buyers, downsizers or investors\n\nThis well-presented two-bedroom apartment on Fenwick Grove offers comfortable, low-maintenance living in a popular residential setting within easy reach of local amenities. Early viewing is highly recommended to appreciate everything this home has to offer, so contact our office today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 2,
+    "asking_price": 108000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "CW7 6JD"
+   },
+   "flags": []
+  },
+  "address": "22 Fenwick Grove, Cheshire West And Chester",
+  "reassure": []
+ },
+ {
+  "id": 13,
+  "text": "**Beautifully Renovated Two-Bedroom Apartment \u2013 Blackthorn Court, Southampton**\n\nOffered at \u00a3295,000, this stylish two-bedroom apartment at 140 Blackthorn Court was fully renovated last year and is ready to move straight into, with no work required. Fresh, modern and finished to a high standard throughout, it would suit first-time buyers, downsizers or anyone seeking a low-maintenance home in a well-connected part of Southampton.\n\nThe accommodation offers a welcoming living area, a contemporary kitchen, a smart bathroom and two well-proportioned bedrooms, all benefiting from the recent comprehensive refurbishment. Blackthorn Court is conveniently placed for local shops, amenities and transport links into the city centre.\n\n**Important information for buyers:** The property is leasehold, with 52 years remaining on the lease. The ground rent is \u00a3350 per annum. The building is of non-standard construction (timber frame). Buyers should consider these points when arranging a mortgage and seek advice from their solicitor and lender.\n\nEarly viewing is highly recommended to appreciate the quality of the renovation. Contact our office today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 2,
+    "asking_price": 295000,
+    "floor_area_sqm": null,
+    "lease_years_left": 52,
+    "postcode": null
+   },
+   "flags": [
+    "high_ground_rent",
+    "non_standard_construction",
+    "short_lease"
+   ]
+  },
+  "address": "140 Blackthorn Court, Southampton",
+  "reassure": [
+   "needs_work"
+  ]
+ },
+ {
+  "id": 14,
+  "text": "**1 Bed Maisonette For Sale \u2013 30 Brindlewood Close, Ashfield, NG15 1NY \u2013 \u00a3177,000**\n\nHi all! We're selling our lovely 1 bedroom maisonette on Brindlewood Close and thought we'd go the private route. It's been a really happy home for us and we're sad to be leaving, honestly.\n\nIt's a good size at 714 sq ft, so there's loads more room than you'd expect from a one bed. The bedroom fits a double easily and there's plenty of space to spread out in the living area too. Ashfield's a friendly spot and we've always found it handy for getting about.\n\nJust so your fully in the picture from the start: it's leasehold with 79 years left on the lease, so under 85 years. Also, the building has cladding issues and there's no EWS1 form, which we know can matter for some mortgage lenders, so best to check with yours early on.\n\nAsking \u00a3177,000. Happy to show anyone round, just drop us a message and we'll sort a time that works for you. Thanks for lookng!",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 1,
+    "asking_price": 177000,
+    "floor_area_sqm": 66.3,
+    "lease_years_left": 79,
+    "postcode": "NG15 1NY"
+   },
+   "flags": [
+    "cladding",
+    "short_lease"
+   ]
+  },
+  "address": "30 Brindlewood Close, Ashfield",
+  "reassure": []
+ },
+ {
+  "id": 15,
+  "text": "Hi all! We're selling our lovely little 3 bed detached cottage at 46 Brindlewood Gardens, City Of Plymouth, and thought we'd do it ourselves rather than go through an agent.\n\nAsking \u00a3610,000, freehold, and its about 829 sq ft inside. It's cosy rather than huge, but it's got three proper bedrooms and plenty of character. We've been really happy here.\n\nA couple of things we want to be upfront about. The cottage sits in a flood risk zone, and it has flooded before, so please factor that in and ask us anything you want about it. It also comes with an agricultural occupancy tie, which means whoever lives here needs to meet the occupancy conditions. Do check you qualify before you fall in love with the place!\n\nOn the plus side, it's suitable for mortgage buyers, so you don't need to be a cash buyer.\n\nViewings are welcome, just drop us a message and we'll sort a time that suits. Thanks for looking!",
+  "expect": {
+   "details": {
+    "type": "D",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 610000,
+    "floor_area_sqm": 77.0,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": [
+    "flood_risk",
+    "occupancy_restriction"
+   ]
+  },
+  "address": "46 Brindlewood Gardens, City Of Plymouth",
+  "reassure": [
+   "cash_buyers_only"
+  ]
+ },
+ {
+  "id": 16,
+  "text": "**For Sale by Owner \u2013 2 Bed Flat, 2 Bramblegate Court, Cheshire East, ST7 7HH \u2013 \u00a3330,000**\n\nHi all! We're selling our lovely 2 bedroom flat on Bramblegate Court and thought we'd skip the agents and do it ourselves. It's been a really happy home for us and we're sad to be leaving, honestly!\n\nBoth bedrooms are a good size, there's a comfy living room that gets loads of light in the afternoons, and the kitchen is a nice spot for a morning cuppa. The close itself is quiet and friendly, and the neighbours are great. Lots of nice walks nearby too, which is perfect if you've got a dog.\n\nA couple of things to be upfront about so there's no suprises. The flat is of non-standard construction, as it's a timber frame build. It's leasehold, on a 125-year lease that started in 1925, so there's under 85 years left on it. Worth having a chat with your solicitor and mortgage lender about both of those before you get too excited!\n\nAsking price is \u00a3330,000. Give us a message if you'd like to come and have a look around, we're happy to show you round at a time that suits you. Thanks for reading!",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 2,
+    "asking_price": 330000,
+    "floor_area_sqm": null,
+    "lease_years_left": 24,
+    "postcode": "ST7 7HH"
+   },
+   "flags": [
+    "non_standard_construction",
+    "short_lease"
+   ]
+  },
+  "address": "2 Bramblegate Court, Cheshire East",
+  "reassure": []
+ },
+ {
+  "id": 17,
+  "text": "**3 Bed Semi-Detached Bungalow \u2013 16 Coldharbour Fields Drive, Birmingham B27 7DQ \u2013 \u00a3263,000**\n\nHi all! We're selling our lovely bungalow privately so no agent fees to worry about. It's a 3 bedroom semi-detached bungalow on Coldharbour Fields Drive and honestly it's been a really happy home for us. Everything's on one level which we've found so handy, and the three bedrooms give loads of flexibilty, whether you want a guest room, a home office or a little hobby space.\n\nIt's freehold too, so no ground rent or anything like that to think about.\n\nWe're asking \u00a3263,000 which we think is a fair price for the area. Its a nice spot and we'll be sad to leave, but we're ready for our next adventure!\n\nIf you'd like to come and have a look round just drop us a message and we'll sort a time that suits. Happy to answer any questions, no silly questions here. Serious enquiries only please, and no time wasters (sorry, had a few already lol).\n\nThanks for looking!",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 263000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "B27 7DQ"
+   },
+   "flags": []
+  },
+  "address": "16 Coldharbour Fields Drive, Birmingham",
+  "reassure": []
+ },
+ {
+  "id": 18,
+  "text": "**3 Copperbeech Drive, West Devon**\n\n- Three-bedroom flat\n- Asking price: \u00a3233,000\n- Internal floor area: 65.3 square metres\n- Tenure: Leasehold\n- Lease: 125-year lease from 1925\n- Set within a traditional terrace in West Devon\n- Convenient for local shops, schools and countryside walks\n\nThis three-bedroom flat at 3 Copperbeech Drive offers 65.3 square metres of living space, giving buyers a flexible layout suited to families, sharers or those who need a home office. It is offered leasehold on a 125-year lease granted in 1925, so the remaining term is well under 85 years, and early viewing is recommended to appreciate this West Devon home.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 3,
+    "asking_price": 233000,
+    "floor_area_sqm": 65.3,
+    "lease_years_left": 24,
+    "postcode": null
+   },
+   "flags": [
+    "short_lease"
+   ]
+  },
+  "address": "3 Copperbeech Drive, West Devon",
+  "reassure": []
+ },
+ {
+  "id": 19,
+  "text": "**6 Quarrybank Grove, Leeds**\n**Asking Price: \u00a3150,000**\n\n- Three-bedroom town house\n- Freehold\n- Spacious living room with plenty of natural light\n- Modern fitted kitchen with dining area\n- Family bathroom\n- Private rear garden, ideal for relaxing or entertaining\n- Convenient for local shops, schools and transport links\n- Easy access to Leeds city centre\n\nThis well-presented three-bedroom town house on Quarrybank Grove offers comfortable living across multiple floors, making it an excellent choice for growing families, first-time buyers or anyone seeking a home with room to breathe in a popular Leeds setting. Offered freehold at an asking price of \u00a3150,000, early viewing is highly recommended to appreciate everything this attractive home has to offer.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 150000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": []
+  },
+  "address": "6 Quarrybank Grove, Leeds",
+  "reassure": []
+ },
+ {
+  "id": 20,
+  "text": "**1 Sedgemoor View Crescent, West Suffolk, CB9 5SR**\n**Asking Price: \u00a3350,000**\n\n- One-bedroom ground floor flat\n- Share of freehold tenure\n- Approximately 449 sq ft of internal floor space\n- Requires full modernisation and renovation throughout\n- A blank canvas ready to be styled to your own taste\n- Convenient ground floor living with no stairs to the front door\n- Ideal for first-time buyers, downsizers or investors seeking a project\n\nThis one-bedroom ground floor flat at 1 Sedgemoor View Crescent offers around 449 sq ft of living space and comes with the added benefit of a share of the freehold. The property is in need of full modernisation, presenting an exciting opportunity for a buyer to renovate and create a home that reflects their own style and preferences.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "F",
+    "bedrooms": 1,
+    "asking_price": 350000,
+    "floor_area_sqm": 41.7,
+    "lease_years_left": null,
+    "postcode": "CB9 5SR"
+   },
+   "flags": [
+    "needs_work"
+   ]
+  },
+  "address": "1 Sedgemoor View Crescent, West Suffolk",
+  "reassure": []
+ },
+ {
+  "id": 21,
+  "text": "Hiya! We're selling our lovely 1 bed flat at 53 Stonechat Court, Bournemouth, Christchurch And Poole, BH11 2XS, and thought we'd skip the agents and do it ourselves.\n\nAsking price is \u00a3240,000. It's leasehold with 90 years left on the lease.\n\nIt's been a really happy first home for us. The bedroom is a good size, the lounge gets nice light in the afternoons, and the kitchen has plenty of cupboard space. Local shops, buses and green spaces are all close by, and the beach is an easy trip away.\n\nJust so everyones fully in the picture: the building is of non-standard construction, a timber frame. Also, Japanese knotweed has been found in the garden. There is a professional treatment plan in place, and we're happy to share all the paperwork with you.\n\nViewings are welcome most evenings and weekends. Give us a message and we'll sort a time that suits. Thanks for looking, and we hope you love the place as much as we have!",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 1,
+    "asking_price": 240000,
+    "floor_area_sqm": null,
+    "lease_years_left": 90,
+    "postcode": "BH11 2XS"
+   },
+   "flags": [
+    "japanese_knotweed",
+    "non_standard_construction"
+   ]
+  },
+  "address": "53 Stonechat Court, Bournemouth, Christchurch And Poole",
+  "reassure": []
+ },
+ {
+  "id": 22,
+  "text": "**Stylish Two-Bedroom Apartment on Coldharbour Fields Grove \u2013 \u00a3270,000**\n\n82 Coldharbour Fields Grove, Chesterfield, S43 8XY\n\nThis well-presented two-bedroom apartment sits on a popular residential road in Chesterfield. It offers comfortable, practical living space suited to a range of buyers. The bright accommodation includes two bedrooms and a welcoming living area. Local amenities, schools and transport links are all within easy reach.\n\nThe property is offered leasehold with 999 years remaining on the lease, which gives long-term security of tenure.\n\n**Important information for buyers:** The property is subject to a local occupancy restriction. Occupation is limited to people who meet specific local residency or employment criteria. Prospective buyers should confirm their eligibility before proceeding. The ground rent is currently \u00a3300 per annum and doubles every 10 years. Buyers are advised to take independent legal advice on these terms.\n\nAsking price: \u00a3270,000. Early viewing is recommended. Please contact our office to arrange an appointment.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 2,
+    "asking_price": 270000,
+    "floor_area_sqm": null,
+    "lease_years_left": 999,
+    "postcode": "S43 8XY"
+   },
+   "flags": [
+    "high_ground_rent",
+    "occupancy_restriction"
+   ]
+  },
+  "address": "82 Coldharbour Fields Grove, Chesterfield",
+  "reassure": []
+ },
+ {
+  "id": 23,
+  "text": "Nestled on the ever-popular Oakhanger Road in the heart of sought-after Ealing, this charming three-bedroom detached cottage at number 76 presents a rare opportunity to acquire a truly delightful home brimming with character and kerb appeal. Offered freehold and guided at \u00a3648,000, the property boasts well-proportioned accommodation arranged over a thoughtfully configured layout, featuring a welcoming reception space perfect for both relaxing and entertaining, a well-appointed kitchen, and three inviting bedrooms ideal for families, professionals or those seeking a peaceful bolt-hole. Enjoying a wealth of period-style charm alongside contemporary convenience, this attractive detached home sits within easy reach of excellent local amenities, highly regarded schools, leafy green spaces and superb transport links into central London. Combining village-style tranquillity with vibrant town living, this enchanting cottage represents an exceptional chance to secure a standout home in one of West London's most desirable locations, and early viewing is highly recommended to avoid disappointment.",
+  "expect": {
+   "details": {
+    "type": "D",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 648000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": []
+  },
+  "address": "76 Oakhanger Road, Ealing",
+  "reassure": []
+ },
+ {
+  "id": 24,
+  "text": "**Spacious One-Bedroom Apartment in a Popular Chelmsford Setting \u2013 \u00a3214,000**\n\nOffered at an asking price of \u00a3214,000, this generously proportioned one-bedroom apartment at 5 Ashcombe Avenue, Chelmsford, CM1 2FE, is an excellent opportunity for first-time buyers, downsizers and investors alike.\n\nExtending to an impressive 739 sq ft, the accommodation feels bright and welcoming throughout. A well-planned layout offers a comfortable living area ideal for relaxing or entertaining, a practical kitchen, a modern bathroom and a well-sized double bedroom with plenty of space for storage.\n\nAshcombe Avenue enjoys a pleasant residential setting, with Chelmsford's shops, restaurants, parks and leisure facilities close at hand. The city's excellent transport links make commuting straightforward, including convenient connections towards London.\n\nThe property is offered leasehold, with 106 years remaining on the lease.\n\nCombining space, comfort and a highly convenient location, this apartment is sure to attract strong interest. Early viewing is highly recommended. Contact us today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 1,
+    "asking_price": 214000,
+    "floor_area_sqm": 68.7,
+    "lease_years_left": 106,
+    "postcode": "CM1 2FE"
+   },
+   "flags": []
+  },
+  "address": "5 Ashcombe Avenue, Chelmsford",
+  "reassure": []
+ },
+ {
+  "id": 25,
+  "text": "**Charming Three-Bedroom Retirement Bungalow \u2013 Merriden Avenue, Calderdale**\n\n**Asking Price: \u00a3400,000 | Freehold**\n\nOffered for sale is this delightful three-bedroom semi-detached bungalow at 39 Merriden Avenue, Calderdale. It is a retirement property, available exclusively to buyers aged over 60, and suits those seeking comfortable single-level living in a peaceful setting.\n\nThe welcoming accommodation is all on one floor, giving easy, practical day-to-day living. A bright lounge offers a relaxing space to unwind or entertain family and friends, while the kitchen provides a pleasant setting for preparing meals. Three bedrooms offer flexibility: use them as guest rooms, a hobby room or a quiet study.\n\nMerriden Avenue enjoys a convenient Calderdale location, within reach of local amenities and the beautiful surrounding countryside the area is known for. The property is sold freehold, offering peace of mind and long-term security.\n\nA home of this kind is rarely available, and early viewing is highly recommended to appreciate everything this bungalow has to offer. Contact our office today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 400000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": [
+    "retirement"
+   ]
+  },
+  "address": "39 Merriden Avenue, Calderdale",
+  "reassure": []
+ },
+ {
+  "id": 26,
+  "text": "**55 Linnet Drive, East Lindsey | Asking Price \u00a3420,000**\n\n- Five-bedroom detached cottage\n- Freehold tenure\n- Fully renovated last year and needs no work\n- Generous, flexible living space ideal for family life\n- Charming cottage character paired with modern finishes\n- Private gardens offering space to relax and entertain\n- Convenient location within the attractive East Lindsey district\n\nThis beautifully presented five-bedroom detached cottage combines timeless rural charm with the peace of mind that comes from a complete renovation last year, so buyers can simply move in and enjoy it without lifting a finger. Offered freehold at an asking price of \u00a3420,000, it is a rare opportunity to secure a spacious, ready-to-enjoy family home in East Lindsey, and early viewing is highly recommended.",
+  "expect": {
+   "details": {
+    "type": "D",
+    "tenure": "F",
+    "bedrooms": 5,
+    "asking_price": 420000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": []
+  },
+  "address": "55 Linnet Drive, East Lindsey",
+  "reassure": [
+   "needs_work"
+  ]
+ },
+ {
+  "id": 27,
+  "text": "**Shared Ownership: 40% Share of a Two-Bedroom Town House on Linnet Lane**\n\n**148 Linnet Lane, North Northamptonshire | \u00a3144,000 (40% share)**\n\nWe are delighted to offer a 40% share of this attractive two-bedroom town house through a shared ownership scheme. It is an excellent opportunity for first-time buyers or anyone looking for an affordable step onto the property ladder.\n\nArranged over multiple floors, the home offers a practical, well-proportioned layout. Two bedrooms provide flexibility for a growing household, a guest room or a home office. The living spaces suit both relaxed evenings and entertaining friends.\n\nLinnet Lane sits in a pleasant residential setting within North Northamptonshire, with local amenities and transport links close at hand.\n\n**Key Details**\n- Shared ownership: a 40% share is offered for sale\n- Rent is payable on the remaining 60% share\n- Two bedrooms\n- Town house\n- Tenure: freehold\n- Asking price: \u00a3144,000 for the 40% share\n\nPlease note that eligibility criteria for shared ownership may apply. Contact our team today to find out more or to arrange a viewing.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 2,
+    "asking_price": 144000.0,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": [
+    "shared_ownership"
+   ]
+  },
+  "address": "148 Linnet Lane, North Northamptonshire",
+  "reassure": []
+ },
+ {
+  "id": 28,
+  "text": "**Charming One-Bedroom Ground Floor Flat \u2013 Oakhanger Avenue, CW9 5SU**\n\n**Asking Price: \u00a3130,000 | Leasehold**\n\nSet on Oakhanger Avenue in Cheshire West and Chester, this one-bedroom ground floor flat offers 53.4 square metres of well-proportioned accommodation. It is an ideal opportunity for those seeking a manageable home with the convenience of ground floor living.\n\nThe property is offered leasehold with 106 years remaining on the lease, giving buyers long-term peace of mind. Inside, the layout is practical and welcoming, with a comfortable bedroom and living space suited to relaxed everyday life.\n\nBuyers will be reassured that the property is not located in a flood risk area and has never flooded.\n\n**Please note:** This property is subject to an agricultural occupancy tie or local occupancy restriction. Prospective purchasers should ensure they meet the relevant eligibility criteria before proceeding, and we recommend seeking independent legal advice.\n\nEarly viewing is highly recommended. Please contact our office to arrange an appointment.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 1,
+    "asking_price": 130000,
+    "floor_area_sqm": 53.4,
+    "lease_years_left": 106,
+    "postcode": "CW9 5SU"
+   },
+   "flags": [
+    "occupancy_restriction"
+   ]
+  },
+  "address": "74 Oakhanger Avenue, Cheshire West And Chester",
+  "reassure": [
+   "flood_risk"
+  ]
+ },
+ {
+  "id": 29,
+  "text": "Lovely 1 bed flat on Harebell Grove \u2013 priced to sell!\n\nHi all, we're selling our cosy one bedroom flat at 69 Harebell Grove, Tendring, CO15 8UN and thought we'd pop up a quick advert ourselves. It's been a really happy home for us and we're sad to be leaving it!\n\nThe flat is 48.5 square metres, so there's a good amount of space for one person or a couple. The bedroom is a nice size and the living area gets loads of light in the afternoons, which we've always loved.\n\nAsking price is \u00a3274,000. Please note it's being sold by auction (the modern method of auction, so there's a reservation fee payable by the buyer). It's leasehold with 68 years left on the lease, so under 85 years. Just so your aware of that from the start.\n\nFor peace of mind, the building has an EWS1 form rated A1, so there are no cladding issues at all.\n\nIt's in a great spot on Harebell Grove and close to everything you need. If you'd like to come and have a look or have any questions, just get in touch. We're happy to chat!",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 1,
+    "asking_price": 274000,
+    "floor_area_sqm": 48.5,
+    "lease_years_left": 68,
+    "postcode": "CO15 8UN"
+   },
+   "flags": [
+    "auction",
+    "short_lease"
+   ]
+  },
+  "address": "69 Harebell Grove, Tendring",
+  "reassure": [
+   "cladding"
+  ]
+ },
+ {
+  "id": 30,
+  "text": "Offered to the market with no onward chain, this beautifully presented four bedroom semi-detached family home at 72 Oakhanger Grove, Basingstoke and Deane, RG27 6JL, is available at an asking price of \u00a3330,000. It is held freehold and is sure to appeal to a range of buyers seeking generous living space in a sought-after semi-rural setting. The accommodation briefly comprises a welcoming entrance hall, a bright and spacious sitting room and a well-appointed kitchen/dining room ideal for modern family living. Upstairs are four well-proportioned bedrooms and a family bathroom. Outside, the property benefits from off-road parking and an enclosed rear garden, perfect for entertaining and alfresco dining. The home is conveniently positioned for local amenities, well-regarded schooling and excellent commuter links. Please note the property is subject to an agricultural occupancy tie, restricting occupation to persons employed, or last employed, locally in agriculture or forestry, and their dependants. Interested parties are advised to satisfy themselves as to their eligibility prior to viewing. Early viewing is highly recommended to fully appreciate the space and setting on offer.",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "F",
+    "bedrooms": 4,
+    "asking_price": 330000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "RG27 6JL"
+   },
+   "flags": [
+    "occupancy_restriction"
+   ]
+  },
+  "address": "72 Oakhanger Grove, Basingstoke And Deane",
+  "reassure": []
+ },
+ {
+  "id": 31,
+  "text": "Offered to the market with no onward chain implied, this deceptively spacious three-bedroom semi-detached family home at 5 Kestrel Fold Court, Wrexham, LL11 5XU, enjoys a tucked-away cul-de-sac position within this highly sought-after residential enclave and is guided at \u00a3430,000. Boasting an impressive 170.4 square metres of versatile, well-proportioned accommodation, the property offers a welcoming entrance hall, generous reception space ideal for both family living and entertaining, a well-appointed kitchen, and three well-sized bedrooms, perfect for growing families, professional couples or those seeking room to work from home. Sold freehold, the home sits conveniently placed for local amenities, well-regarded schooling and excellent commuter links into Wrexham town centre and beyond. Buyers will be reassured to note that the property is not located within a flood risk area and has never flooded, offering complete peace of mind. Early viewing is highly recommended to fully appreciate the space, setting and potential on offer in this ever-popular location. Contact the sole agents today to arrange your appointment to view.",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 430000,
+    "floor_area_sqm": 170.4,
+    "lease_years_left": null,
+    "postcode": "LL11 5XU"
+   },
+   "flags": []
+  },
+  "address": "5 Kestrel Fold Court, Wrexham",
+  "reassure": [
+   "flood_risk"
+  ]
+ },
+ {
+  "id": 32,
+  "text": "**FOR SALE BY MODERN METHOD OF AUCTION \u2013 SHARED OWNERSHIP (40% SHARE)** Offered to the market via the Modern Method of Auction, subject to a reservation fee, is this deceptively spacious two-bedroom semi-detached residence on Quarrybank Court, Wakefield, available on a shared ownership basis with a 40% share for sale at \u00a3160,000 and rent payable on the remaining share. Boasting an impressive 159.6 square metres of internal accommodation, this well-proportioned family home occupies a sought-after residential position conveniently placed for local amenities, schooling and commuter links. The versatile layout briefly comprises generous reception space, kitchen and two well-appointed double bedrooms, offering ample scope for buyers to stamp their own mark. Externally the property benefits from its semi-detached setting within an established and popular grove. Tenure is freehold. Early viewing is highly recommended to fully appreciate the size and potential on offer at 121 Quarrybank Court. Shared ownership eligibility criteria apply. Please note this property is sold by auction under the Modern Method of Auction, and a reservation fee is payable by the purchaser. Contact the branch today to arrange your viewing.",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "F",
+    "bedrooms": 2,
+    "asking_price": 160000.0,
+    "floor_area_sqm": 159.6,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": [
+    "auction",
+    "shared_ownership"
+   ]
+  },
+  "address": "121 Quarrybank Court, Wakefield",
+  "reassure": []
+ },
+ {
+  "id": 33,
+  "text": "**Spacious Five-Bedroom Family Home on Fenwick Drive \u2013 \u00a3290,000**\n\nWelcome to 34 Fenwick Drive, Northumberland, NE25 2DW, a generously proportioned five-bedroom mid-terrace house offering flexible space for growing families, home workers or anyone who simply wants more room to live.\n\nArranged over multiple floors, the home provides five bedrooms alongside welcoming living areas, giving every member of the household space to relax, study or unwind. Its mid-terrace setting within a quiet close makes it a practical and appealing choice for everyday family life in this sought-after corner of Northumberland.\n\nThe property is offered leasehold with 118 years remaining on the lease. Buyers should note that the ground rent is high, at over \u00a3250 per year, and full details are available from the agent on request. The property is suitable for mortgage buyers, giving purchasers welcome peace of mind when arranging finance.\n\nOffered at an asking price of \u00a3290,000, this is a rare opportunity to secure a five-bedroom home in Northumberland. Early viewing is highly recommended. Contact our team today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "L",
+    "bedrooms": 5,
+    "asking_price": 290000,
+    "floor_area_sqm": null,
+    "lease_years_left": 118,
+    "postcode": "NE25 2DW"
+   },
+   "flags": [
+    "high_ground_rent"
+   ]
+  },
+  "address": "34 Fenwick Drive, Northumberland",
+  "reassure": [
+   "cash_buyers_only"
+  ]
+ },
+ {
+  "id": 34,
+  "text": "**Three-Bedroom Mid-Terrace Retirement Home with Exciting Renovation Potential \u2013 Stonechat Crescent, Leeds**\n\n**Asking Price: \u00a3330,000 | Freehold**\n\nWelcome to 1 Stonechat Crescent, a three-bedroom mid-terrace house in Leeds offered for sale. This is a retirement property, available exclusively to buyers aged over 60. It offers a rare chance to create a comfortable later-life home tailored to your own taste.\n\nThe property requires full modernisation throughout. It is a blank canvas for anyone keen to put their own stamp on a home, with three bedrooms giving flexibility for guests, hobbies or a home office.\n\nPlease note that Japanese knotweed has been identified in the garden. A professional treatment plan is in place, and further details are available from our office on request.\n\nFor reassurance, the property is suitable for mortgage buyers. It is offered freehold, giving you full ownership of your new home.\n\nEarly viewing is recommended. Contact us today to arrange your visit.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 330000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": [
+    "japanese_knotweed",
+    "needs_work",
+    "retirement"
+   ]
+  },
+  "address": "1 Stonechat Crescent, Leeds",
+  "reassure": [
+   "cash_buyers_only"
+  ]
+ },
+ {
+  "id": 35,
+  "text": "**27 Quarrybank Close, Worcester, WR2 8YQ. Guide Price \u00a3110,000.** Offered to the market is this deceptively spacious five-bedroom mid-terrace home, perfectly positioned on the ever-popular west side of the city with easy access to local amenities, schools and excellent transport links into Worcester city centre. Extending to approximately 67.4 square metres (725 sq ft), the versatile accommodation offers an abundance of bedroom space, making it ideal for growing families, savvy investors or first-time buyers looking to get a foot on the ladder at a competitive price point. The property is offered leasehold, held on the balance of a 125-year lease commencing in 1925, with a ground rent of \u00a3300 per annum. Prospective purchasers should note that the property lies within a designated flood risk zone and are advised to make their own enquiries regarding insurance. Early viewing is highly recommended to fully appreciate the generous room count and enviable location on offer. Call today to arrange your viewing.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "L",
+    "bedrooms": 5,
+    "asking_price": 110000,
+    "floor_area_sqm": 67.4,
+    "lease_years_left": 24,
+    "postcode": "WR2 8YQ"
+   },
+   "flags": [
+    "flood_risk",
+    "high_ground_rent",
+    "short_lease"
+   ]
+  },
+  "address": "27 Quarrybank Close, Worcester",
+  "reassure": []
+ },
+ {
+  "id": 36,
+  "text": "**64 Larchmere Avenue, Lewisham**\n**Asking Price: \u00a3280,000**\n\n- One-bedroom maisonette\n- Share of freehold\n- Service charge: \u00a33,240 per annum\n- Set over its own private entrance and layout, offering a sense of separation from neighbours\n- Bright reception room ideal for relaxing or entertaining\n- Well-proportioned double bedroom\n- Convenient for Lewisham's shops, caf\u00e9s and weekly market\n- Excellent transport links via Lewisham DLR and mainline stations, with easy access into central London\n- Close to local green spaces including Hilly Fields and Manor House Gardens\n\nOffered at \u00a3280,000 on a share of freehold basis, this one-bedroom maisonette on Larchmere Avenue presents a fantastic opportunity for first-time buyers or investors looking to secure a foothold in one of south-east London's most well-connected neighbourhoods. Please note the service charge of \u00a33,240 per year, and contact our Lewisham office today to arrange your viewing.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "F",
+    "bedrooms": 1,
+    "asking_price": 280000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": [
+    "high_service_charge"
+   ]
+  },
+  "address": "64 Larchmere Avenue, Lewisham",
+  "reassure": []
+ },
+ {
+  "id": 37,
+  "text": "**FOR SALE BY OWNER \u2013 27 Sedgemoor View Way, Wirral, CH63 7ZW**\n\nHi all! We're selling our lovely 3 bedroom semi-detached house on Sedgemoor View Way and thought we'd pop an advert up ourselves before going down the agent route.\n\nIt's a really roomy place, about 1509 sq ft in total, so there's loads of space for a growing family, a home office, or just somewhere to put all your stuff (we certainly managed to fill it!). All three bedrooms are a good size, and the living areas are great for having friends and family round.\n\nThe house is **freehold**, so no leases or ground rent to worry about. Asking price is **\u00a3328,000**.\n\nJust to reassure anyone who's been burnt before, this is a completly normal private treaty sale, **not an auction**. No bidding wars or ticking clocks, just a straightforward sale at your own pace.\n\nSedgemoor View Way is a friendly road and we've been really happy here. We'd love to see it go to someone who'll enjoy it as much as we have.\n\nIf you'd like to come for a nosey, drop us a message and we'll sort a time that suits. Serious enquires only please. Thanks for looking!",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 328000,
+    "floor_area_sqm": 140.2,
+    "lease_years_left": null,
+    "postcode": "CH63 7ZW"
+   },
+   "flags": []
+  },
+  "address": "27 Sedgemoor View Way, Wirral",
+  "reassure": [
+   "auction"
+  ]
+ },
+ {
+  "id": 38,
+  "text": "**189 Bramblegate Grove, St Helens**\n\n- Two-bedroom semi-detached bungalow\n- Asking price: \u00a3239,000\n- Freehold\n- Approximately 721 sq ft of single-storey living space\n- Cash buyers only, as the property may not be mortgageable\n- Requires full modernisation and renovation throughout\n- Ideal project for those looking to create a home to their own taste\n\nThis two-bedroom semi-detached bungalow on Bramblegate Grove offers a fantastic opportunity for buyers seeking a project, with approximately 721 sq ft of accommodation all on one level. Please note that the property is offered to cash buyers only and requires full modernisation, so early viewing is recommended to appreciate its potential.",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "F",
+    "bedrooms": 2,
+    "asking_price": 239000,
+    "floor_area_sqm": 67.0,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": [
+    "cash_buyers_only",
+    "needs_work"
+   ]
+  },
+  "address": "189 Bramblegate Grove, St Helens",
+  "reassure": []
+ },
+ {
+  "id": 39,
+  "text": "Hiya! We're selling our lovely 3 bed town house at 52 Thornbury Rise Way, Warrington, WA2 3YG, and thought we'd do it ourselves rather than go through an agent. Asking \u00a3239,000.\n\nIt's freehold, so no ground rent or service charges to worry about. Three bedrooms over a few floors, which is perfect for a family or anyone who needs a home office. We've been really happy here and the neighbours are great, proper friendly close where everyone says hello.\n\nNow for the important bits so theres no surprises. The house has a local occupancy restriction, which means buyers need to meet the local connection criteria to live here. Please check you qualify before viewing! Also, the property is in a flood risk zone and has flooded in the past, so do factor that into your insurance enquiries.\n\nHandy for local shops, schools and good road links into town and the motorways. Plenty to do nearby and a nice quiet spot to come home too.\n\nGive us a ring or drop a message to arrange a viewing. Cheers!",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 239000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "WA2 3YG"
+   },
+   "flags": [
+    "flood_risk",
+    "occupancy_restriction"
+   ]
+  },
+  "address": "52 Thornbury Rise Way, Warrington",
+  "reassure": []
+ },
+ {
+  "id": 40,
+  "text": "**LOT 12**\n\n**14 Kestrel Fold Way, North Yorkshire, YO8 1NW**\n\n**Guide Price: \u00a380,000**\n\n**For Sale by Auction**\n\nA two-bedroom ground floor flat offered for sale by public auction, presenting an excellent opportunity for investors seeking an income-producing property in North Yorkshire.\n\nThe property is sold with a sitting tenant in place, providing a buyer with an immediate rental income from completion.\n\n**Tenure:** Leasehold. The property is held on a 99-year lease from 1980.\n\n**Building Safety:** For added reassurance, the building benefits from an EWS1 form rated A1, confirming there are no cladding issues.\n\n**Accommodation:** Two bedrooms, all on the ground floor.\n\n**Viewing:** Strictly by appointment through the auctioneers.\n\n**Legal Pack:** Available for inspection prior to the auction. Prospective purchasers are advised to review all documentation before bidding.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 2,
+    "asking_price": 80000,
+    "floor_area_sqm": null,
+    "lease_years_left": 53,
+    "postcode": "YO8 1NW"
+   },
+   "flags": [
+    "auction",
+    "short_lease",
+    "sitting_tenant"
+   ]
+  },
+  "address": "14 Kestrel Fold Way, North Yorkshire",
+  "reassure": [
+   "cladding"
+  ]
+ },
+ {
+  "id": 41,
+  "text": "**Lovely 2-Bed Apartment \u2013 14 Marlowe Way, North Yorkshire \u2013 \u00a3269,000**\n\nHi all! We're selling our flat ourselves, so no fancy agent talk here, just the honest lowdown from us.\n\nIt's a really nice 2 bedroom apartment on Marlowe Way, and we've been so happy here. Both bedrooms are a good size, and the living space gets loads of lovely light in the afternoons. It's perfect for a couple, a small family or anyone wanting a bit of extra room for a home office or guests.\n\nThe boring but important bits: it's leasehold, with 79 years left on the lease (so yes, under 85 years, worth knowing for your mortgage and solicitor). The service charge is \u00a33,350 a year.\n\nThe area is great. There are friendly neighbours, nice walks nearby and plenty of local shops and caf\u00e9s, so you definately won't be short of things to do. North Yorkshire is a beautiful part of the world to call home!\n\nAsking price is \u00a3269,000. If you'd like to come for a nosey, just drop us a message and we'll sort a time that suits. Happy to answer any questions, so don't be shy!\n\nThanks for looking :)",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 2,
+    "asking_price": 269000,
+    "floor_area_sqm": null,
+    "lease_years_left": 79,
+    "postcode": null
+   },
+   "flags": [
+    "high_service_charge",
+    "short_lease"
+   ]
+  },
+  "address": "14 Marlowe Way, North Yorkshire",
+  "reassure": []
+ },
+ {
+  "id": 42,
+  "text": "**35 Quarrybank Lane, Caerphilly, CF83 7ZP**\n**Asking Price: \u00a3220,000**\n\n- Three-bedroom semi-detached bungalow\n- Freehold tenure\n- Convenient single-storey living throughout\n- Not in a flood risk area and has never flooded\n- Popular residential street in Caerphilly\n- Easy reach of local shops, schools and amenities\n- Good transport links towards Cardiff and the surrounding valleys\n- Viewing highly recommended\n\nThis well-presented three-bedroom semi-detached bungalow on Quarrybank Lane offers comfortable, practical living on one level, making it an ideal choice for families, downsizers and first-time buyers alike. With the reassurance of a freehold tenure and a location outside any flood risk area, this appealing home in the heart of Caerphilly is sure to attract strong interest, so early viewing is advised.",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 220000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "CF83 7ZP"
+   },
+   "flags": []
+  },
+  "address": "35 Quarrybank Lane, Caerphilly",
+  "reassure": [
+   "flood_risk"
+  ]
+ },
+ {
+  "id": 43,
+  "text": "Offered to the market via the Modern Method of Auction, subject to a reservation fee, this well-presented three-bedroom semi-detached bungalow at 8 Foxglove Way is nestled within a sought-after South Norfolk setting and represents a superb opportunity for those seeking retirement living, being exclusively available to purchasers aged over 60. Boasting a guide price of \u00a3270,000 and offered freehold, the property enjoys a desirable position within a peaceful residential cul-de-sac, conveniently placed for local amenities, village shops and transport links. Internally, the accommodation flows beautifully on a single level, comprising an inviting entrance hall, a generous light-filled lounge, a well-appointed kitchen and three well-proportioned bedrooms, complemented by a contemporary bathroom. Externally, the home benefits from attractive gardens ideal for relaxing and entertaining, along with off-road parking. Combining comfort, convenience and low-maintenance living in a charming countryside location, this delightful bungalow must be viewed to be fully appreciated. Early viewing is highly recommended to avoid disappointment.",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 270000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": [
+    "auction",
+    "retirement"
+   ]
+  },
+  "address": "8 Foxglove Way, South Norfolk",
+  "reassure": []
+ },
+ {
+  "id": 44,
+  "text": "**12 Kestrel Fold Grove, Rushcliffe, NG2 2UW**\n\n- Two-bedroom apartment\n- Asking price: \u00a3230,000\n- Internal floor area: 741 sq ft\n- Tenure: leasehold, with 74 years remaining on the lease\n- Japanese knotweed has been identified in the garden, and a professional treatment plan is in place\n- Popular Rushcliffe location with good access to local amenities and transport links\n- Bright, well-proportioned living space throughout\n\nThis two-bedroom apartment offers 741 sq ft of comfortable accommodation in a sought-after Rushcliffe setting, making it an excellent choice for first-time buyers, downsizers or investors. Please note that the lease has 74 years remaining and that Japanese knotweed has been found in the garden and is being managed under a treatment plan, so early viewing is recommended to appreciate everything this home has to offer.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 2,
+    "asking_price": 230000,
+    "floor_area_sqm": 68.8,
+    "lease_years_left": 74,
+    "postcode": "NG2 2UW"
+   },
+   "flags": [
+    "japanese_knotweed",
+    "short_lease"
+   ]
+  },
+  "address": "12 Kestrel Fold Grove, Rushcliffe",
+  "reassure": []
+ },
+ {
+  "id": 45,
+  "text": "**3 Bed Semi-Detached Bungalow \u2013 60 Blackthorn Court, Blaby \u2013 \u00a3200,000**\n\nHi there! We're selling our 3 bedroom semi-detached bungalow on Blackthorn Court in Blaby, and thought we'd skip the fancy agent talk and just tell you about it ourselves.\n\nIt's a really roomy place, about 1350 sq ft in total, which is a good size for a bungalow. Everything is on one level, so it's nice and easy to get around. Three proper bedrooms too, so there's plenty of space.\n\nImportant bit: the property is being sold **with a sitting tenant in place**, so please bear that in mind. It's probably best suited to an investor or someone looking to buy with a tenant already living there.\n\nIt's freehold, so there's no lease to worry about.\n\nAsking price is \u00a3200,000. If your intrested, or just want a chat about it, please get in touch. We're happy to answer any questions and we'd definately like to hear from you!\n\nThanks for looking :)",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 200000,
+    "floor_area_sqm": 125.4,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": [
+    "sitting_tenant"
+   ]
+  },
+  "address": "60 Blackthorn Court, Blaby",
+  "reassure": []
+ },
+ {
+  "id": 46,
+  "text": "**4 Stonechat Gardens, Stafford, ST16 8XG**\n**Asking Price: \u00a3350,000**\n\n- Four-bedroom mid-terrace house\n- Freehold tenure\n- Suitable for mortgage buyers\n- Spacious family accommodation across two floors\n- Bright, welcoming living spaces\n- Convenient Stafford location close to local amenities and transport links\n- Ideal for growing families or those seeking extra space\n\nOffering four bedrooms in a popular part of Stafford, this mid-terrace home combines practical family living with easy access to schools, shops and the town centre. Early viewing is highly recommended to appreciate everything this freehold property has to offer.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 4,
+    "asking_price": 350000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "ST16 8XG"
+   },
+   "flags": []
+  },
+  "address": "4 Stonechat Gardens, Stafford",
+  "reassure": [
+   "cash_buyers_only"
+  ]
+ },
+ {
+  "id": 47,
+  "text": "**Four-Bedroom Semi-Detached Bungalow with Exciting Potential \u2013 Brindlewood Avenue, Stroud**\n\n**Guide Price \u00a3416,000 | Freehold**\n\nOffered to the market at 18 Brindlewood Avenue, Stroud, GL6 4AA, this four-bedroom semi-detached bungalow presents a rare opportunity for buyers looking to create a home tailored entirely to their own taste.\n\nPlease note that the property requires full modernisation and renovation throughout, making it ideal for those with vision who are seeking a rewarding project. All accommodation is arranged on a single level, offering flexible living space that could suit families, downsizers or anyone wanting the convenience of bungalow living.\n\nBuyers should be aware that the property is of non-standard timber frame construction. We recommend that interested parties discuss this with their mortgage lender and surveyor at an early stage.\n\nFor your reassurance, this is a normal private treaty sale and is not being offered at auction, allowing a straightforward purchasing process. The property is offered freehold.\n\nSet in a peaceful close within the popular Stroud area, this home is well worth viewing. Contact us today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "F",
+    "bedrooms": 4,
+    "asking_price": 416000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "GL6 4AA"
+   },
+   "flags": [
+    "needs_work",
+    "non_standard_construction"
+   ]
+  },
+  "address": "18 Brindlewood Avenue, Stroud",
+  "reassure": [
+   "auction"
+  ]
+ },
+ {
+  "id": 48,
+  "text": "Offered to the market is this deceptively spacious four-bedroom semi-detached bungalow, ideally positioned on the sought-after Willowmere Grove in the heart of Fylde, providing a superb opportunity to step onto the property ladder via shared ownership, with a 40% share available for \u00a3104,000 and a modest rent payable on the remaining share. Boasting an impressive 1,207 sq ft of versatile single-storey accommodation, this generously proportioned home is perfect for growing families, downsizers or those seeking flexible living, with four well-appointed bedrooms and light-filled reception space throughout. Held on a freehold basis, the property further offers welcome peace of mind, being situated outside any designated flood risk area and having never flooded. Conveniently placed for local amenities, schooling and excellent transport links, 9 Willowmere Grove represents a rare chance to secure a substantial bungalow at an accessible price point. Early viewing is highly recommended to fully appreciate the space and potential on offer. Contact the agent today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "F",
+    "bedrooms": 4,
+    "asking_price": 104000.0,
+    "floor_area_sqm": 112.1,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": [
+    "shared_ownership"
+   ]
+  },
+  "address": "9 Willowmere Grove, Fylde",
+  "reassure": [
+   "flood_risk"
+  ]
+ },
+ {
+  "id": 49,
+  "text": "**For Sale Privately: Gorgeous 3-Bed Detached Cottage, 54 Wrenfield Road, Dorset, \u00a3710,000**\n\nHi all! We're selling our lovely little cottage and honestly we'll be sad to go. It's a proper detached cottage with three good-sized bedrooms, a cosy lounge that's perfect for winter nights, and a kitchen where we've had many a Sunday roast. The garden is a real sun trap in the afternoons and the village is friendly and quiet.\n\nNow for the boring but important bits, because we'd rather be upfront. The property is leasehold, on a 99-year lease that started in 1965. Ground rent is \u00a3450 a year. Also, Japanese knotweed has been found in the garden. We've got a professional treatment plan in place with a specialist firm, and we're happy to share all the paperwork so you can see exactly whats being done.\n\nAsking price is \u00a3710,000. We're happy to chat, answer any questions or show you round at a time that suits. Just drop us a message and we'll get back to you asap. Thanks for looking!",
+  "expect": {
+   "details": {
+    "type": "D",
+    "tenure": "L",
+    "bedrooms": 3,
+    "asking_price": 710000,
+    "floor_area_sqm": null,
+    "lease_years_left": 38,
+    "postcode": null
+   },
+   "flags": [
+    "high_ground_rent",
+    "japanese_knotweed",
+    "short_lease"
+   ]
+  },
+  "address": "54 Wrenfield Road, Dorset",
+  "reassure": []
+ },
+ {
+  "id": 50,
+  "text": "**Shared Ownership: 40% Share of a One-Bedroom Maisonette Ready for Renovation \u2013 Ashcombe Close, EX8 3GY**\n\n**\u00a3132,000 (40% share)**\n\nThis one-bedroom maisonette at 11 Ashcombe Close, East Devon, is offered through shared ownership. A 40% share is for sale for \u00a3132,000, with rent payable on the remaining share. It is an affordable way to step onto the property ladder in a sought-after part of East Devon.\n\nThe property extends to 48 square metres and is held on a share of freehold basis. It requires full modernisation throughout, giving the next owner a blank canvas to renovate and create a home tailored to their own taste and style. For buyers with vision, this is a rare chance to add value and put a personal stamp on every room.\n\nFor reassurance, this is a normal private treaty sale, not an auction, so buyers can proceed at a comfortable pace with the usual conveyancing process.\n\nAshcombe Close is a pleasant residential setting within easy reach of the amenities, coastline and countryside that make East Devon so popular.\n\nContact us today to arrange your viewing.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "F",
+    "bedrooms": 1,
+    "asking_price": 132000.0,
+    "floor_area_sqm": 48.0,
+    "lease_years_left": null,
+    "postcode": "EX8 3GY"
+   },
+   "flags": [
+    "needs_work",
+    "shared_ownership"
+   ]
+  },
+  "address": "11 Ashcombe Close, East Devon",
+  "reassure": [
+   "auction"
+  ]
+ },
+ {
+  "id": 51,
+  "text": "Offered to the market with the benefit of a full renovation completed last year, this beautifully presented one-bedroom maisonette at 7 Thornbury Rise Gardens, Isle of Wight, PO38 7UY, is ready to move straight into with no work required, making it an ideal first purchase, downsize or island bolthole. The thoughtfully refreshed accommodation flows seamlessly from a welcoming entrance into a bright, well-proportioned living space, complemented by a stylish contemporary kitchen, a generous double bedroom and a smartly appointed bathroom, all finished to an exacting standard throughout. Ideally positioned to enjoy the delights of the island's celebrated coastline, scenic walks and charming local amenities, the property offers a superb lifestyle opportunity in a sought-after setting. The property is offered leasehold on a 99-year lease commencing 1972, and buyers should note that a service charge of \u00a33,250 per annum is payable. Early viewing is highly recommended to fully appreciate the quality of finish on offer. Asking price \u00a3147,000.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 1,
+    "asking_price": 147000,
+    "floor_area_sqm": null,
+    "lease_years_left": 45,
+    "postcode": "PO38 7UY"
+   },
+   "flags": [
+    "high_service_charge",
+    "short_lease"
+   ]
+  },
+  "address": "7 Thornbury Rise Gardens, Isle Of Wight",
+  "reassure": [
+   "needs_work"
+  ]
+ },
+ {
+  "id": 52,
+  "text": "**3 Bed Town House For Sale \u2013 53 Copperbeech Gardens, South Kesteven, NG32 9PN \u2013 \u00a3110,000**\n\nHi all! We're selling our three bedroom town house on Copperbeech Gardens and thought we'd skip the estate agent and do it ourselves, so bear with us!\n\nPlease note: the house is being sold **with a sitting tenant in place**, so it would suit anyone looking for an investment or a property with a tenant already there from day one. No hunting around for someone to move in, which is a nice bonus if your'e after a buy-to-let.\n\nIt's **freehold**, so no ground rent or lease to worry about, and it's **suitable for mortgage buyers**, so you don't need to be a cash buyer to go for it.\n\nCopperbeech Gardens is a lovely spot in South Kesteven, and the house has three bedrooms spread over the town house layout. Asking price is **\u00a3110,000**, which we think is a fair price for what it is.\n\nIf you're intrested or have any questions just drop us a message and we'll get back to you as soon as we can. Thanks for looking!",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 110000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "NG32 9PN"
+   },
+   "flags": [
+    "sitting_tenant"
+   ]
+  },
+  "address": "53 Copperbeech Gardens, South Kesteven",
+  "reassure": [
+   "cash_buyers_only"
+  ]
+ },
+ {
+  "id": 53,
+  "text": "**LOT 14: 70 Saltmarsh Road, Newcastle Upon Tyne, NE2 7GQ**\n\n**Asking Price: \u00a3144,000 (for a 40% share)**\n\n**Tenure: Freehold**\n\nOffered for sale by auction, this three-bedroom mid-terrace house in Newcastle Upon Tyne is a welcome opportunity for buyers looking to step onto the property ladder.\n\n**Shared Ownership:** Please note this property is offered on a shared ownership basis. The asking price of \u00a3144,000 is for a 40% share only. Rent is payable on the remaining 60% share.\n\n**Construction:** The property is of non-standard construction, being timber frame built. Prospective purchasers should consider this when arranging finance.\n\n**EWS1:** For added reassurance, the building holds an EWS1 form rated A1, confirming there are no cladding issues.\n\nThe accommodation comprises three bedrooms arranged over a traditional mid-terrace layout, set within the established residential setting of Saltmarsh Road.\n\n**Auction Information:** This lot is sold by auction. Interested parties are advised to review the legal pack and make their own enquiries before bidding. Viewing is strongly recommended.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 144000.0,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "NE2 7GQ"
+   },
+   "flags": [
+    "auction",
+    "non_standard_construction",
+    "shared_ownership"
+   ]
+  },
+  "address": "70 Saltmarsh Road, Newcastle Upon Tyne",
+  "reassure": [
+   "cladding"
+  ]
+ },
+ {
+  "id": 54,
+  "text": "Offered to the market at an asking price of \u00a3400,000, this well-proportioned three-bedroom semi-detached family home at 46 Copperbeech Grove, Solihull, extends to approximately 1,024 sq ft and is held freehold. It is ideally positioned for local amenities, highly regarded schooling and excellent commuter links. The accommodation boasts a welcoming entrance hall, a bright and airy reception space, a well-appointed kitchen, three generous bedrooms and a family bathroom, together with an enclosed rear garden perfect for alfresco entertaining. Prospective purchasers should note that the property is of timber-frame construction. Japanese knotweed has also been identified within the rear garden, and a professional treatment plan is in place, with full details available upon request. Please note this is a conventional private treaty sale and not an auction, offering buyers a straightforward and familiar purchasing process. Early viewing is highly recommended to fully appreciate the space and location on offer, so call now to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 400000,
+    "floor_area_sqm": 95.1,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": [
+    "japanese_knotweed",
+    "non_standard_construction"
+   ]
+  },
+  "address": "46 Copperbeech Grove, Solihull",
+  "reassure": [
+   "auction"
+  ]
+ },
+ {
+  "id": 55,
+  "text": "**FOR SALE BY OWNER - 18 Fenwick Gardens, Coventry, CV6 3UU**\n\nHi all! We're selling our lovely 3 bedroom town house on Fenwick Gardens and wanted to do it ourselves rather than going through an agent, so here goes!\n\n**Asking price: \u00a3180,000**\n**Tenure: Freehold**\n\nThree good bedrooms over a few floors, so there's plenty of space for a family, flatmates or a home office. It's been a really happy home for us and we'll definately miss it.\n\nA couple of important things to be upfront about:\n\n- **CASH BUYERS ONLY.** The property may not be mortgageable, so we can only accept offers from cash buyers.\n- **The house has flooded before and is in a flood risk zone.** Please factor this in and check insurance before you make an offer.\n\nOn a positive note, we had a survey done and it found **no Japanese knotweed**, so no worries there!\n\nViewings are welcome. Just drop us a message and we'll find a time that suits. Serious cash buyers only please, and thanks for taking the time to read our advert!",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 180000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "CV6 3UU"
+   },
+   "flags": [
+    "cash_buyers_only",
+    "flood_risk"
+   ]
+  },
+  "address": "18 Fenwick Gardens, Coventry",
+  "reassure": [
+   "japanese_knotweed"
+  ]
+ },
+ {
+  "id": 56,
+  "text": "**Charming One-Bedroom Ground Floor Flat with Share of Freehold \u2013 Quarrybank Close, Coventry**\n\nGuide Price: \u00a3310,000\n\nWelcome to 18 Quarrybank Close, CV6 9SP, a beautifully presented one-bedroom ground floor flat offering 498 sq ft of well-planned living space. Ideal for first-time buyers, downsizers or investors, this home combines comfort and convenience in a popular residential setting.\n\nThe accommodation flows naturally from a welcoming entrance into a bright living area, perfect for relaxing or entertaining. The kitchen is thoughtfully arranged to make the most of the space, while the double bedroom provides a peaceful retreat at the end of the day. Ground floor living offers easy, step-free access.\n\nThe property is offered with a share of freehold, giving owners a greater say in the running of the building. For added peace of mind, a survey has confirmed that no Japanese knotweed is present.\n\nQuarrybank Close enjoys convenient access to local shops, amenities and transport links, with Coventry city centre within easy reach.\n\nEarly viewing is highly recommended. Contact us today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "F",
+    "bedrooms": 1,
+    "asking_price": 310000,
+    "floor_area_sqm": 46.3,
+    "lease_years_left": null,
+    "postcode": "CV6 9SP"
+   },
+   "flags": []
+  },
+  "address": "18 Quarrybank Close, Coventry",
+  "reassure": [
+   "japanese_knotweed"
+  ]
+ },
+ {
+  "id": 57,
+  "text": "Offered to the market at \u00a3100,000 is this well-presented one-bedroom flat at 25 Fenwick Court, Newport, NP20 1PN, an ideal opportunity for first-time buyers, downsizers and savvy purchasers alike seeking a manageable home in a popular and convenient residential setting. The property is held on a leasehold basis with a generous 125 years remaining on the lease, offering excellent long-term security and peace of mind. Internally, the accommodation comprises an inviting living space, a well-proportioned double bedroom, a practical kitchen and a bathroom, all arranged to make the most of the available space and ready for the incoming owner to add their own personal touches. Ideally positioned within easy reach of Newport city centre's wide range of shops, caf\u00e9s, schools and leisure amenities, the location also benefits from excellent transport links, including Newport railway station and swift access to the M4 corridor for commuters heading towards Cardiff, Bristol and beyond. Properties of this type in such a sought-after area rarely remain available for long, and an early viewing is highly recommended to fully appreciate everything this delightful home has to offer. Contact the sole agents today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 1,
+    "asking_price": 100000,
+    "floor_area_sqm": null,
+    "lease_years_left": 125,
+    "postcode": "NP20 1PN"
+   },
+   "flags": []
+  },
+  "address": "25 Fenwick Court, Newport",
+  "reassure": []
+ },
+ {
+  "id": 58,
+  "text": "Hiya! Selling our lovely 2 bed maisonette at 10 Elderwood Avenue, Barnet, HA8 2RY and thought we'd skip the agents and do it ourselves.\n\nIt's a cosy 480 sq ft. Two proper bedrooms, so it's great for a couple, a small family, or anyone who wants a spare room for guests or working from home. We've been really happy here and the area's been brilliant for us. Shops, parks and transport are all handy, and the neighbours are friendly too.\n\nAsking price is \u00a3122,000.\n\nThe boring but important bits. It's leasehold with 68 years left on the lease, so just to be upfront, that's under 85 years. Do have a chat with your solicitor or mortgage lender about what that means for you. On the plus side, the ground rent is a peppercorn, so there's basically nothing to pay there, which is one less thing to worry about!\n\nViewings are welcome, evenings and weekends suit us best. Drop us a message and we'll get somthing sorted. No time wasters please, but genuine questions are always welcome :)\n\nThanks for looking!",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 2,
+    "asking_price": 122000,
+    "floor_area_sqm": 44.6,
+    "lease_years_left": 68,
+    "postcode": "HA8 2RY"
+   },
+   "flags": [
+    "short_lease"
+   ]
+  },
+  "address": "10 Elderwood Avenue, Barnet",
+  "reassure": [
+   "high_ground_rent"
+  ]
+ },
+ {
+  "id": 59,
+  "text": "31 Wrenfield Court, Epping Forest\nAsking Price: \u00a3330,000\n\n- Three-bedroom ground floor flat\n- Leasehold with 150 years remaining on the lease\n- Convenient ground floor living with no stairs to climb\n- Survey confirmed no Japanese knotweed was found\n- Located in the popular Epping Forest area\n- Ideal for first-time buyers, families or downsizers\n\nThis well-proportioned three-bedroom ground floor flat on Wrenfield Court offers comfortable, practical living in the sought-after Epping Forest area, with the peace of mind of a long 150-year lease and a survey confirming no Japanese knotweed. Early viewing is highly recommended, so please contact our office today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 3,
+    "asking_price": 330000,
+    "floor_area_sqm": null,
+    "lease_years_left": 150,
+    "postcode": null
+   },
+   "flags": []
+  },
+  "address": "31 Wrenfield Court, Epping Forest",
+  "reassure": [
+   "japanese_knotweed"
+  ]
+ },
+ {
+  "id": 60,
+  "text": "Hiya! Selling our lovely 5 bed detached cottage at 9 Merriden Avenue, Barnet, NW7 6JD, and we're hoping to find the right person for it.\n\nAsking price is \u00a3123,000, and that's for a 40% share. It's shared ownership, so you buy 40% and pay rent on the remaining 60%. The tenure is freehold.\n\nPlease note it's being sold with a sitting tenant in place, so you won't be moving in straight away. Just want to be upfront about that!\n\nIt also needs full modernisation and renovation throughout. It's honestly a proper project, so it's ideal if you've got vision and fancy putting your own stamp on somewhere. Theres loads of potential with five bedrooms to play with.\n\nGood news for anyone worried about finance: it's suitable for mortgage buyers, so you don't need to be a cash buyer.\n\nMerriden Avenue is a nice spot and Barnet has plenty going for it. Shops, green spaces and good links into town are all close by.\n\nHappy to answer any questions or arrange a chat, just drop us a mesage. No time wasters please, but genuine enquiries very welcome!",
+  "expect": {
+   "details": {
+    "type": "D",
+    "tenure": "F",
+    "bedrooms": 5,
+    "asking_price": 123000.0,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "NW7 6JD"
+   },
+   "flags": [
+    "needs_work",
+    "shared_ownership",
+    "sitting_tenant"
+   ]
+  },
+  "address": "9 Merriden Avenue, Barnet",
+  "reassure": [
+   "cash_buyers_only"
+  ]
+ },
+ {
+  "id": 61,
+  "text": "**Well-Presented One-Bedroom Maisonette on Hollin Bank Grove, Hornchurch**\n\n79 Hollin Bank Grove, Havering, RM11 9HQ | Asking Price \u00a3260,000\n\nWe are delighted to offer this charming one-bedroom maisonette on Hollin Bank Grove, a well-regarded residential setting within the London Borough of Havering. Providing 52.7 square metres of thoughtfully arranged living space, this home would suit first-time buyers, downsizers and investors alike.\n\nThe accommodation offers a welcoming reception room, ideal for both relaxing and entertaining, alongside a well-proportioned kitchen and a comfortable double bedroom that serves as a peaceful retreat at the end of the day. A bathroom completes the layout, with the maisonette format giving a pleasing sense of privacy and a home that feels very much your own.\n\nThe property is offered leasehold with a generous 150 years remaining on the lease, providing excellent long-term security and peace of mind.\n\nHollin Bank Grove is conveniently placed for local shops, caf\u00e9s, schools and green spaces, with transport links nearby for straightforward access to the wider area and beyond.\n\nEarly viewing is highly recommended to fully appreciate everything this lovely home has to offer.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 1,
+    "asking_price": 260000,
+    "floor_area_sqm": 52.7,
+    "lease_years_left": 150,
+    "postcode": "RM11 9HQ"
+   },
+   "flags": []
+  },
+  "address": "79 Hollin Bank Grove, Havering",
+  "reassure": []
+ },
+ {
+  "id": 62,
+  "text": "**Spacious Four-Bedroom Detached Bungalow \u2013 Quarrybank Lane, Stockport**\n\n**\u00a3570,000 | Freehold**\n\nSet on Quarrybank Lane in Stockport (SK3 3WD), this generous four-bedroom detached bungalow offers an impressive 1,855 sq ft of single-storey living, ideal for those seeking space and flexibility.\n\nThe layout provides four well-proportioned bedrooms alongside welcoming reception space, making it equally suited to family life, entertaining or anyone wanting the convenience of everything on one level. Its detached setting adds a pleasing sense of privacy.\n\n**Important information for buyers:** The property is of non-standard construction, being timber frame built. It is subject to a local occupancy restriction, and prospective purchasers should ensure they meet its requirements. As the property may not be mortgageable, it is offered to **cash buyers only**.\n\nOffered freehold, this is a rare chance to acquire a substantial detached bungalow in a popular Stockport location. Early viewing is highly recommended. Please contact our office to arrange an appointment.",
+  "expect": {
+   "details": {
+    "type": "D",
+    "tenure": "F",
+    "bedrooms": 4,
+    "asking_price": 570000,
+    "floor_area_sqm": 172.3,
+    "lease_years_left": null,
+    "postcode": "SK3 3WD"
+   },
+   "flags": [
+    "cash_buyers_only",
+    "non_standard_construction",
+    "occupancy_restriction"
+   ]
+  },
+  "address": "3 Quarrybank Lane, Stockport",
+  "reassure": []
+ },
+ {
+  "id": 63,
+  "text": "**15 Marlowe Gardens, Kirklees, HD3 6XZ**\n**Asking Price: \u00a3101,000**\n\n- Four-bedroom town house\n- Freehold tenure\n- Fully renovated last year, ready to move straight into with no work required\n- Private garden\n- Japanese knotweed has been identified in the garden, and a professional treatment plan is in place\n- Popular residential location within Kirklees\n- Viewing highly recommended\n\nThis four-bedroom freehold town house on Marlowe Gardens was fully renovated last year, offering a buyer the chance to move straight in with no work needed. Please note that Japanese knotweed has been found in the garden and is being managed under a professional treatment plan, full details of which are available from our office on request.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 4,
+    "asking_price": 101000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "HD3 6XZ"
+   },
+   "flags": [
+    "japanese_knotweed"
+   ]
+  },
+  "address": "15 Marlowe Gardens, Kirklees",
+  "reassure": [
+   "needs_work"
+  ]
+ },
+ {
+  "id": 64,
+  "text": "**Spacious Three-Bedroom Shared Ownership Maisonette \u2013 Hollin Bank Avenue, Bexley**\n\n**\u00a397,000 (40% share)**\n\nOffered via shared ownership, this well-proportioned three-bedroom maisonette on Hollin Bank Avenue, Bexley, gives buyers a practical route onto the property ladder. The asking price of \u00a397,000 is for a 40% share, with rent payable on the remaining 60%.\n\nThe home has 688 sq ft of accommodation arranged over its own levels, with three bedrooms that suit families, sharers or anyone needing a home office. The property is leasehold with 125 years remaining on the lease.\n\nBuyers should note that the property is of timber frame construction. They should also be aware that it lies within a designated flood risk zone and has flooded in the past. We recommend that buyers discuss both points with their mortgage lender and insurer early on.\n\nFor added reassurance, the building holds an EWS1 form rated A1, confirming there are no cladding issues.\n\nHollin Bank Avenue is well placed for Bexley's local shops, schools and transport links. Early viewing is advised.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 3,
+    "asking_price": 97000.0,
+    "floor_area_sqm": 63.9,
+    "lease_years_left": 125,
+    "postcode": null
+   },
+   "flags": [
+    "flood_risk",
+    "non_standard_construction",
+    "shared_ownership"
+   ]
+  },
+  "address": "88 Hollin Bank Avenue, Bexley",
+  "reassure": [
+   "cladding"
+  ]
+ },
+ {
+  "id": 65,
+  "text": "**LOT 14**\n\n**139 Elderwood Grove, Bedford, MK43 1TN**\n\n**Guide Price: \u00a3317,000**\n\n**Leasehold | Ground Floor Flat | 2 Bedrooms | 62.2 sq m (approx.)**\n\nOffered for sale by public auction, this two-bedroom ground floor flat provides 62.2 square metres of well-proportioned living space in a convenient Elderwood Grove location.\n\nThe accommodation comprises an entrance hall, a bright reception room, a kitchen, two bedrooms and a bathroom. Ground floor living offers easy, step-free access, making the property an appealing choice for a wide range of buyers.\n\n**Important Notice:** This property is subject to an agricultural occupancy tie and local occupancy restriction. Occupation is limited to persons meeting the qualifying criteria. Prospective bidders must satisfy themselves that they meet these conditions before bidding.\n\n**Tenure:** Leasehold.\n\n**Method of Sale:** This lot is sold by auction. Exchange of contracts takes place on the fall of the hammer. Prospective purchasers are advised to read the legal pack and to attend a viewing prior to the auction.\n\n**Viewings:** Strictly by appointment through the auctioneers.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 2,
+    "asking_price": 317000,
+    "floor_area_sqm": 62.2,
+    "lease_years_left": null,
+    "postcode": "MK43 1TN"
+   },
+   "flags": [
+    "auction",
+    "occupancy_restriction"
+   ]
+  },
+  "address": "139 Elderwood Grove, Bedford",
+  "reassure": []
+ },
+ {
+  "id": 66,
+  "text": "**6 Wrenfield Way, North Hertfordshire, SG8 9YR**\n\n- Asking price: \u00a3341,000\n- Two-bedroom ground floor flat\n- Floor area: 44.4 square metres\n- Tenure: leasehold\n- Lease: 99-year lease from 1980\n- Service charge: \u00a33,250 per year\n- Japanese knotweed found in the garden, with a professional treatment plan in place\n- Ground floor living with garden access\n\nThis two-bedroom ground floor flat at 6 Wrenfield Way offers 44.4 square metres of living space in a popular North Hertfordshire setting. Buyers should note that the property is held on a 99-year lease that began in 1980, that the service charge is \u00a33,250 per year, and that Japanese knotweed has been identified in the garden and is being managed under a professional treatment plan, with full details available from the agent on request.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 2,
+    "asking_price": 341000,
+    "floor_area_sqm": 44.4,
+    "lease_years_left": 53,
+    "postcode": "SG8 9YR"
+   },
+   "flags": [
+    "high_service_charge",
+    "japanese_knotweed",
+    "short_lease"
+   ]
+  },
+  "address": "6 Wrenfield Way, North Hertfordshire",
+  "reassure": []
+ },
+ {
+  "id": 67,
+  "text": "Offered to the market at \u00a3290,000 is this beautifully presented one-bedroom ground floor apartment, ideally positioned on the ever-popular Harebell Gardens, West Northamptonshire, NN3 4DP, and sure to appeal to first-time buyers, downsizers and savvy investors alike. Boasting well-proportioned accommodation throughout, the property benefits from the convenience of ground floor living, a welcoming entrance hall, a bright and airy reception space perfect for relaxing or entertaining, a well-appointed kitchen, a generous double bedroom and a contemporary bathroom. Held on a leasehold basis with an impressive 150 years remaining on the lease, the home offers genuine peace of mind and long-term security. Harebell Gardens enjoys a sought-after residential setting within easy reach of local amenities, shops, well-regarded schools, green spaces and excellent transport links, with Northampton town centre and major road networks readily accessible for the commuter. Opportunities of this calibre in such a convenient location are rarely available, and early viewing is highly recommended to fully appreciate the lifestyle on offer. Contact the sole agents today to arrange your viewing.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 1,
+    "asking_price": 290000,
+    "floor_area_sqm": null,
+    "lease_years_left": 150,
+    "postcode": "NN3 4DP"
+   },
+   "flags": []
+  },
+  "address": "94 Harebell Gardens, West Northamptonshire",
+  "reassure": []
+ },
+ {
+  "id": 68,
+  "text": "Nestled within the sought-after Marlowe Crescent, this deceptively spacious three-bedroom maisonette at 125 Marlowe Crescent, Gwynedd, LL55 7FF, presents a rare opportunity to acquire a well-proportioned home offering approximately 741 sq ft of versatile living accommodation, ideal for first-time buyers, growing families and astute investors alike. Arranged over two floors and boasting its own private entrance, the property affords a welcoming hallway, a light-filled reception room perfect for both relaxing and entertaining, a well-appointed kitchen and three generously sized bedrooms, complemented by a family bathroom. Offered leasehold with a generous 106 years remaining on the lease, the home enjoys a convenient setting within easy reach of local amenities, schooling and transport links, with the stunning Snowdonia landscape and the Menai coastline right on the doorstep. Early viewing is highly recommended to fully appreciate the space and lifestyle on offer. Guide price \u00a3270,000.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 3,
+    "asking_price": 270000,
+    "floor_area_sqm": 68.8,
+    "lease_years_left": 106,
+    "postcode": "LL55 7FF"
+   },
+   "flags": []
+  },
+  "address": "125 Marlowe Crescent, Gwynedd",
+  "reassure": []
+ },
+ {
+  "id": 69,
+  "text": "**Four-Bedroom Detached Cottage with Exciting Potential \u2013 Bramblegate Way, Ashfield**\n\n**Asking Price: \u00a3752,000 | Freehold**\n\nOffered to the market is this charming four-bedroom detached cottage at 3 Bramblegate Way, Ashfield, NG17 6BB, an exceptional opportunity for buyers seeking a home they can truly make their own.\n\nExtending to approximately 124.9 square metres, the property offers generous and versatile accommodation across its layout, with four well-proportioned bedrooms suited to family living, home working or welcoming guests. Its detached position and cottage character lend it a timeless appeal that is rarely found.\n\nThe property requires full modernisation and renovation throughout, presenting a rare blank canvas for those wishing to design and create a bespoke home tailored entirely to their own taste and lifestyle. With vision and investment, this cottage has the potential to become a truly special residence.\n\nAshfield is well placed for local amenities, schools and transport links, making Bramblegate Way a convenient setting for everyday life.\n\nOffered freehold. Early viewing is highly recommended to appreciate the scope and potential on offer.",
+  "expect": {
+   "details": {
+    "type": "D",
+    "tenure": "F",
+    "bedrooms": 4,
+    "asking_price": 752000,
+    "floor_area_sqm": 124.9,
+    "lease_years_left": null,
+    "postcode": "NG17 6BB"
+   },
+   "flags": [
+    "needs_work"
+   ]
+  },
+  "address": "3 Bramblegate Way, Ashfield",
+  "reassure": []
+ },
+ {
+  "id": 70,
+  "text": "**Spacious Three-Bedroom Retirement Bungalow, Exclusively for the Over-60s**\n\n*14 Sedgemoor View Drive, Isle of Wight, PO31 2UN | Guide Price \u00a3194,000 | Freehold*\n\nOffered for sale exclusively to buyers aged 60 and over, this three-bedroom semi-detached bungalow combines generous single-level living with the peace of mind of a dedicated retirement setting. Spanning an impressive 1,995 sq ft, it offers a rare amount of space for those looking to downsize without compromise.\n\nThe accommodation flows comfortably, with three well-proportioned bedrooms that can serve as guest rooms, a hobby space or a quiet study. The welcoming living areas are ideal for relaxing or entertaining family and friends, and the all-on-one-floor layout makes everyday life easy and convenient.\n\nSet on Sedgemoor View Drive, the property enjoys a pleasant position on the Isle of Wight, close to local amenities, coastal walks and the relaxed island lifestyle that makes the area so popular with those enjoying retirement.\n\nOffered freehold, this is an excellent opportunity to secure a substantial retirement home in a sought-after island location. Early viewing is highly recommended.",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 194000,
+    "floor_area_sqm": 185.3,
+    "lease_years_left": null,
+    "postcode": "PO31 2UN"
+   },
+   "flags": [
+    "retirement"
+   ]
+  },
+  "address": "14 Sedgemoor View Drive, Isle Of Wight",
+  "reassure": []
+ },
+ {
+  "id": 71,
+  "text": "Nestled on the ever-popular Quarrybank Close in the heart of Hinckley and Bosworth, this beautifully presented three-bedroom town house at 42 Quarrybank Close, LE10 7UP, is offered to the market at an asking price of \u00a3384,000 and represents a superb opportunity for growing families, professionals and savvy buyers alike. Boasting a generous 162.0 square metres of versatile living space arranged over multiple floors, the property offers well-proportioned reception areas, a stylish kitchen ideal for entertaining, and three well-appointed bedrooms providing ample room to grow. Held freehold, the home offers complete peace of mind, further enhanced by the reassurance that it sits outside any designated flood risk area and has never flooded. Ideally positioned for local amenities, highly regarded schooling and excellent transport links, this deceptively spacious town house combines practical family living with contemporary comfort in a sought-after residential setting. Early viewing is highly recommended to fully appreciate the space, style and location on offer. Contact our friendly team today to arrange your appointment and avoid disappointment.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 384000,
+    "floor_area_sqm": 162.0,
+    "lease_years_left": null,
+    "postcode": "LE10 7UP"
+   },
+   "flags": []
+  },
+  "address": "42 Quarrybank Close, Hinckley And Bosworth",
+  "reassure": [
+   "flood_risk"
+  ]
+ },
+ {
+  "id": 72,
+  "text": "Offered to the market at an asking price of \u00a3110,000, this well-presented one-bedroom maisonette at 22 Copperbeech Grove, Doncaster, DN4 3QS, represents a superb opportunity for first-time buyers, downsizers and savvy investors alike. Enjoying its own private entrance, the accommodation briefly comprises a welcoming entrance hall, a bright and airy lounge, a stylish fitted kitchen with ample wall and base units, a generous double bedroom and a contemporary bathroom suite. Ideally positioned within easy reach of local amenities, well-regarded schools, excellent transport links and Doncaster town centre, the property is held on a leasehold basis with a generous 118 years remaining on the lease. Prospective purchasers should note that the property is located within a designated flood risk zone, and interested parties are advised to make their own enquiries regarding flood risk and insurance. Early viewing is highly recommended to fully appreciate the accommodation on offer. Contact the branch today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 1,
+    "asking_price": 110000,
+    "floor_area_sqm": null,
+    "lease_years_left": 118,
+    "postcode": "DN4 3QS"
+   },
+   "flags": [
+    "flood_risk"
+   ]
+  },
+  "address": "22 Copperbeech Grove, Doncaster",
+  "reassure": []
+ },
+ {
+  "id": 73,
+  "text": "Offered to the market with no onward chain implied nor stated, this deceptively spacious three-bedroom mid-terrace residence at 7 Coldharbour Fields Court, Pendle, BB18 4UE, presents a superb opportunity for first-time buyers, growing families and investors alike at an asking price of \u00a394,000. Extending to an impressive 1201 sq ft, the well-proportioned accommodation briefly comprises an inviting entrance, generous reception space and a practical kitchen to the ground floor, with three well-appointed bedrooms and a family bathroom to the first floor. Held freehold, the property enjoys a convenient position within easy reach of local amenities, schooling and transport links, with the picturesque Pendle countryside close at hand. Offering excellent value for money and boasting space rarely found at this price point, this charming home must be viewed to be fully appreciated. Early viewing is highly recommended to avoid disappointment.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 94000,
+    "floor_area_sqm": 111.6,
+    "lease_years_left": null,
+    "postcode": "BB18 4UE"
+   },
+   "flags": []
+  },
+  "address": "7 Coldharbour Fields Court, Pendle",
+  "reassure": []
+ },
+ {
+  "id": 74,
+  "text": "**FOR SALE BY OWNER \u2013 16 Fenwick Crescent, Wiltshire \u2013 \u00a3368,000**\n\nHello! We're selling our lovely home ourselves, so no fancy agent talk here, just the honest facts.\n\nThis is a really roomy 4 bedroom end of terrace house with a generous 123.5 square metres of living space. That's plenty of room for visiting grandkids, a hobby room, a proper study, or just somewhere to put all those books you keep meaning to read!\n\nPlease note this is a **retirement property for over-60s only**, so it's perfect if you're looking for a peacefull spot with like-minded neighbours. Being on the end of the terrace, it feels nice and private too.\n\nIt's **freehold**, so the property is all yours.\n\nThe rooms are bright and welcoming, and we've been very happy here. Honestly, it's a smashing place to settle down and enjoy life at a gentler pace.\n\nAsking price is **\u00a3368,000**. If you'd like to come and have a look round (kettle will be on!), just give us a ring or drop us a message and we'll sort out a time thats good for you.\n\nThanks for reading!",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 4,
+    "asking_price": 368000,
+    "floor_area_sqm": 123.5,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": [
+    "retirement"
+   ]
+  },
+  "address": "16 Fenwick Crescent, Wiltshire",
+  "reassure": []
+ },
+ {
+  "id": 75,
+  "text": "Hiya! We're selling our lovely 3 bed mid-terrace at 30 Bramblegate Court, Tewkesbury, and honestly we're going to miss it loads.\n\nIt's been a really happy home for us. Three bedrooms means there's room for the kids, a guest or a home office. Bramblegate Court is a friendly little spot and you're only a short stroll from the shops, pubs and all the history Tewkesbury has to offer.\n\nAsking price is \u00a3200,000.\n\nIt's leasehold, but don't let that put you off. The lease was recently extended, so there's now 999 years left on it. That should keep the grandkids' grandkids sorted!\n\nOne important thing to be upfront about: the property has a local occupancy restriction (an agricultural/local occupancy tie). That means there are rules about who can live here, so please check you meet the criteria before you get your heart set on it. Your solicitor can go through the details with you.\n\nIf it sounds like it could be you, drop us a message to arange a viewing. We're flexible on times and happy to put the kettle on. No timewasters please, but we're realy friendly!",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "L",
+    "bedrooms": 3,
+    "asking_price": 200000,
+    "floor_area_sqm": null,
+    "lease_years_left": 999,
+    "postcode": null
+   },
+   "flags": [
+    "occupancy_restriction"
+   ]
+  },
+  "address": "30 Bramblegate Court, Tewkesbury",
+  "reassure": [
+   "short_lease"
+  ]
+ },
+ {
+  "id": 76,
+  "text": "**Cash Buyers Only.** Offered to the market at an asking price of \u00a3340,000 is this deceptively spacious three-bedroom ground floor apartment, ideally positioned on Linnet Grove within the ever-popular Bracknell Forest catchment (GU47 9JY). Boasting three generous double bedrooms, versatile living accommodation and the convenience of ground floor access, this superb home lends itself perfectly to growing families, downsizers and savvy investors alike. Conveniently located for local amenities, highly regarded schooling and excellent commuter links, the property represents a fantastic opportunity to secure a substantial home in a sought-after setting. The property is offered leasehold with a healthy 125 years remaining on the lease. Please note: this property is being marketed to cash purchasers only, as it may not be suitable for mortgage lending. Early viewing is highly recommended to fully appreciate the space and location on offer. Contact the sole selling agents today to arrange your appointment and avoid disappointment.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 3,
+    "asking_price": 340000,
+    "floor_area_sqm": null,
+    "lease_years_left": 125,
+    "postcode": "GU47 9JY"
+   },
+   "flags": [
+    "cash_buyers_only"
+   ]
+  },
+  "address": "29 Linnet Grove, Bracknell Forest",
+  "reassure": []
+ },
+ {
+  "id": 77,
+  "text": "Hiya! Selling our lovely 4 bedroom detached cottage at 39 Fenwick Lane, Wirral, CH44 6DJ, and honestly we're going to miss it loads.\n\nAsking price is \u00a3124,000. Just to be totally upfront, this is a shared ownership sale, so you're buying a 40% share and paying rent on the remaining 60%. It's a great way to get a gorgeous detached home without stumping up the full whack. Tenure is freehold.\n\nPlease note it's a retirement property, so buyers need to be over 60.\n\nThe other thing we want to be honest about: the cottage is in a flood risk zone and it has flooded in the past, so do factor that in when your looking.\n\nThe good news is it was fully renovated last year, top to bottom, so there's absolutley nothing to do. Just move your bits in and put the kettle on! Four good sized bedrooms, cosy cottage feel, and a lovely spot on the Wirral.\n\nGive us a message if you'd like a look round. Happy to have a chat anytime!",
+  "expect": {
+   "details": {
+    "type": "D",
+    "tenure": "F",
+    "bedrooms": 4,
+    "asking_price": 124000.0,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "CH44 6DJ"
+   },
+   "flags": [
+    "flood_risk",
+    "retirement",
+    "shared_ownership"
+   ]
+  },
+  "address": "39 Fenwick Lane, Wirral",
+  "reassure": [
+   "needs_work"
+  ]
+ },
+ {
+  "id": 78,
+  "text": "Offered to the market with no onward chain is this well-proportioned two-bedroom apartment at 9 Merriden Grove, YO12 9AX, presenting a superb opportunity for first-time buyers, downsizers and investors alike at an asking price of \u00a3150,000. Extending to approximately 59.9 sq m (645 sq ft) of thoughtfully arranged accommodation, the property briefly comprises a welcoming entrance hall, a bright and airy open-plan lounge/diner, a contemporary fitted kitchen, two generous double bedrooms and a modern family bathroom, all finished to a pleasing standard throughout. Held on a leasehold basis with a healthy 118 years remaining on the lease, the home is ideally positioned for local amenities, schools and transport links in this sought-after North Yorkshire setting. Prospective purchasers should note that the property is situated within a designated flood risk zone, and further details are available upon request. Early viewing is highly recommended to fully appreciate everything this charming home has to offer. Contact the office today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 2,
+    "asking_price": 150000,
+    "floor_area_sqm": 59.9,
+    "lease_years_left": 118,
+    "postcode": "YO12 9AX"
+   },
+   "flags": [
+    "flood_risk"
+   ]
+  },
+  "address": "9 Merriden Grove, North Yorkshire",
+  "reassure": []
+ },
+ {
+  "id": 79,
+  "text": "Offered to the market with no onward chain is this deceptively spacious three-bedroom ground floor apartment, ideally positioned on the ever-popular Coldharbour Fields Lane in the heart of Tendring and boasting a smartly configured internal footprint of approximately 42.3 square metres (455 sq ft). Perfect for first-time buyers, downsizers and savvy investors alike, the accommodation briefly comprises a welcoming entrance hall, a bright and airy lounge, a well-appointed kitchen with ample wall and base units, three well-proportioned bedrooms and a contemporary bathroom suite. Enjoying the convenience of ground floor living with no stairs to contend with, the property also benefits from easy access to local shops, schools, amenities and excellent transport links. The apartment is offered on a leasehold basis, with a service charge of \u00a33,250 per annum. Early viewing is highly recommended to fully appreciate the space, location and lifestyle on offer. Asking price \u00a3200,000. Contact our friendly sales team today to arrange your appointment to view and avoid disappointment.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 3,
+    "asking_price": 200000,
+    "floor_area_sqm": 42.3,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": [
+    "high_service_charge"
+   ]
+  },
+  "address": "1 Coldharbour Fields Lane, Tendring",
+  "reassure": []
+ },
+ {
+  "id": 80,
+  "text": "**For sale by Modern Method of Auction. Guide price \u00a3233,000.** Presented to the market is this well-proportioned one-bedroom apartment at 14 Bramblegate Drive, Dover, CT15 8SZ, offering a generous 58.2 sq m (approx.) of internal accommodation, ideal for first-time buyers, downsizers and investors alike. The property comprises a welcoming entrance hall, a bright and airy open-plan living and dining space with a fitted kitchen area, a well-appointed double bedroom and a contemporary bathroom. It is conveniently positioned for local amenities, transport links and the coast. The apartment is offered on a leasehold basis with the added reassurance of a peppercorn ground rent. **Important: the building is understood to have cladding issues, and no EWS1 form is currently available. Buyers should take this into account, particularly regarding mortgage lending.** The property is sold via the Modern Method of Auction. A non-refundable reservation fee is payable by the successful buyer in addition to the purchase price. Early viewing is highly recommended to appreciate the space on offer. Contact the branch today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 1,
+    "asking_price": 233000,
+    "floor_area_sqm": 58.2,
+    "lease_years_left": null,
+    "postcode": "CT15 8SZ"
+   },
+   "flags": [
+    "auction",
+    "cladding"
+   ]
+  },
+  "address": "14 Bramblegate Drive, Dover",
+  "reassure": [
+   "high_ground_rent"
+  ]
+ },
+ {
+  "id": 81,
+  "text": "**16 Fenwick Avenue, Winchester, SO24 8LQ**\n**Asking Price: \u00a3200,000**\n\n- Three-bedroom end of terrace house\n- Freehold tenure\n- Located on a residential road in Winchester\n- Welcoming living room with plenty of natural light\n- Practical kitchen with space for dining\n- Family bathroom\n- Enclosed rear garden, ideal for relaxing or entertaining\n- Convenient for local shops, schools and transport links\n- **Please note: this property is in a flood risk zone and has flooded in the past**\n\nThis charming three-bedroom end of terrace home offers a fantastic opportunity for first-time buyers, growing families or investors looking to secure a freehold property in the sought-after city of Winchester. Early viewing is highly recommended, so please contact our office today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 200000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "SO24 8LQ"
+   },
+   "flags": [
+    "flood_risk"
+   ]
+  },
+  "address": "16 Fenwick Avenue, Winchester",
+  "reassure": []
+ },
+ {
+  "id": 82,
+  "text": "**FOR SALE BY OWNER: 19 Stonechat Drive, West Oxfordshire, OX29 5BR**\n\nHi there! We're selling our lovely 2 bedroom end of terrace house on Stonechat Drive and thought we'd skip the fancy agent talk and just tell you about it ourselves.\n\nThe house gives you a really decent 991 sq ft of space, which is more than you'd expect for a two bed. Being end of terrace, it's got that nice bit of extra feel to it. It's freehold too, so no ground rent or leasehold headaches to worry about.\n\nAsking price is **\u00a3238,000**.\n\nImportant bit, so please read: the house is being sold **with a sitting tenant in place**. That means the tenant stays living there after the sale, so it's ideal if your looking for a buy-to-let or an investment rather than somewhere to move into straight away.\n\nAnd just to reasure you, this is a completely normal private treaty sale, not an auction. No bidding wars or tight deadlines, just a straightforward sale at your own pace.\n\nGive us a message if you'd like more info. Happy to chat!",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 2,
+    "asking_price": 238000,
+    "floor_area_sqm": 92.1,
+    "lease_years_left": null,
+    "postcode": "OX29 5BR"
+   },
+   "flags": [
+    "sitting_tenant"
+   ]
+  },
+  "address": "19 Stonechat Drive, West Oxfordshire",
+  "reassure": [
+   "auction"
+  ]
+ },
+ {
+  "id": 83,
+  "text": "Offered to the market at \u00a3186,000 is this beautifully presented two-bedroom maisonette at 9 Fenwick Avenue, nestled within a sought-after South Cambridgeshire setting and boasting a generous 706 sq ft of well-proportioned accommodation. Perfect for first-time buyers, downsizers and investors alike, this deceptively spacious home enjoys a light-filled reception room, a well-appointed kitchen, two good-sized double bedrooms and a stylish bathroom, all arranged across a versatile layout that must be viewed to be fully appreciated. The property is offered leasehold with an impressive 999 years remaining on the lease, and buyers can enjoy complete peace of mind knowing the ground rent is a mere peppercorn. Ideally positioned for local amenities, highly regarded schooling and excellent commuter links into Cambridge and beyond, this charming maisonette represents a fantastic opportunity to secure a superb home in a highly desirable location. Early viewing is strongly recommended to avoid disappointment.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 2,
+    "asking_price": 186000,
+    "floor_area_sqm": 65.6,
+    "lease_years_left": 999,
+    "postcode": null
+   },
+   "flags": []
+  },
+  "address": "9 Fenwick Avenue, South Cambridgeshire",
+  "reassure": [
+   "high_ground_rent"
+  ]
+ },
+ {
+  "id": 84,
+  "text": "**22 Coldharbour Fields Lane, North Devon, EX32 2DR**\n\n- Three-bedroom town house\n- Asking price: \u00a3298,000\n- Freehold tenure\n- Approximately 1,310 sq ft of accommodation\n- Generous living space arranged over multiple floors\n- Quiet residential close setting\n- Convenient for local shops, schools and amenities\n- Easy reach of the North Devon coast and countryside\n\nOffering approximately 1,310 sq ft of well-proportioned living space, this three-bedroom freehold town house on Coldharbour Fields Lane is an excellent opportunity for families, professionals or anyone seeking room to grow in a sought-after corner of North Devon. Early viewing is highly recommended to appreciate the space and setting on offer, so contact our office today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 298000,
+    "floor_area_sqm": 121.7,
+    "lease_years_left": null,
+    "postcode": "EX32 2DR"
+   },
+   "flags": []
+  },
+  "address": "22 Coldharbour Fields Lane, North Devon",
+  "reassure": []
+ },
+ {
+  "id": 85,
+  "text": "**46 Quarrybank Crescent, Cardiff**\n\n- Three-bedroom ground floor flat\n- Asking price: \u00a3329,000\n- Leasehold, with 118 years remaining on the lease\n- Floor area: 68.0 square metres\n- Access to a garden\n- Japanese knotweed has been identified in the garden, and a professional treatment plan is in place\n- Suitable for mortgage buyers\n- Convenient Cardiff location close to local shops and amenities\n\nThis well-proportioned three-bedroom ground floor flat on Quarrybank Crescent offers 68.0 square metres of living space and a long 118-year lease, making it an appealing choice for families, professionals or first-time buyers looking for room to grow in Cardiff. Japanese knotweed has been found in the garden and is being managed under a professional treatment plan, and the property remains suitable for mortgage buyers, so early viewing is recommended to appreciate everything this home has to offer.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 3,
+    "asking_price": 329000,
+    "floor_area_sqm": 68.0,
+    "lease_years_left": 118,
+    "postcode": null
+   },
+   "flags": [
+    "japanese_knotweed"
+   ]
+  },
+  "address": "46 Quarrybank Crescent, Cardiff",
+  "reassure": [
+   "cash_buyers_only"
+  ]
+ },
+ {
+  "id": 86,
+  "text": "Offered to the market at \u00a3178,000 is this well-proportioned three-bedroom end of terrace home on Willowmere Lane, Cheshire East (SK9 9YB), ideally positioned for local amenities, schools and commuter links. The accommodation briefly comprises an inviting entrance hall, a generous lounge, a kitchen/diner perfect for family living and three bedrooms to the first floor, complemented by a family bathroom. Externally, the property enjoys a private rear garden, and its end of terrace position offers added side access. Prospective purchasers should note that Japanese knotweed has been identified within the garden. A professional treatment plan is in place to manage and eradicate it, and full details are available from the agent upon request. The property is offered leasehold with 79 years remaining on the lease, which is under 85 years. Buyers are advised to take this into account and to seek appropriate legal advice. Early viewing is highly recommended to fully appreciate the space and potential this attractive home has to offer. Contact the branch today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "L",
+    "bedrooms": 3,
+    "asking_price": 178000,
+    "floor_area_sqm": null,
+    "lease_years_left": 79,
+    "postcode": "SK9 9YB"
+   },
+   "flags": [
+    "japanese_knotweed",
+    "short_lease"
+   ]
+  },
+  "address": "28 Willowmere Lane, Cheshire East",
+  "reassure": []
+ },
+ {
+  "id": 87,
+  "text": "Lot 14: 17 Coldharbour Fields Avenue, Bolton\n\nGuide Price: \u00a3168,000\nTenure: Freehold\nAccommodation: 5 Bedrooms | Approx. 1,626 sq ft\n\nFor sale by Modern Method of Auction. A reservation fee applies.\n\nA spacious five-bedroom semi-detached family home on Coldharbour Fields Avenue, Bolton, offering generous accommodation across approximately 1,626 sq ft. The property suits growing families or anyone seeking flexible living space, with ample room for home working, guest accommodation or hobbies.\n\nBuyers can proceed with confidence: the building holds an EWS1 form rated A1, confirming no cladding issues.\n\nThe property sits within easy reach of local amenities, schools and transport links serving Bolton town centre and beyond. It is offered freehold, making this a fine opportunity to secure a substantial home at an attractive guide price.\n\nViewing is strongly recommended. Please contact our auction team to arrange an appointment, and to request the legal pack and full terms of sale.",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "F",
+    "bedrooms": 5,
+    "asking_price": 168000,
+    "floor_area_sqm": 151.1,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": [
+    "auction"
+   ]
+  },
+  "address": "17 Coldharbour Fields Avenue, Bolton",
+  "reassure": [
+   "cladding"
+  ]
+ },
+ {
+  "id": 88,
+  "text": "Offered to the market at an asking price of \u00a3100,000, this deceptively spacious three-bedroom town house on Wrenfield Close, Harlow, CM20 6AP, represents a fantastic opportunity for first-time buyers, growing families and investors alike. Arranged over three floors, the accommodation flows beautifully and offers versatile living space throughout. It is ideally positioned within easy reach of local amenities, well-regarded schools, the town centre and excellent transport links. The property is of non-standard construction, being of timber frame build, and buyers are advised to discuss mortgage options with their lender accordingly. Prospective purchasers will be reassured to note that the home is not situated within a flood risk area and has never flooded. Further benefits include freehold tenure, while the sought-after residential setting completes this appealing package. Early viewing is highly recommended to fully appreciate the space and potential on offer. Contact the sole agents today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 100000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "CM20 6AP"
+   },
+   "flags": [
+    "non_standard_construction"
+   ]
+  },
+  "address": "32 Wrenfield Close, Harlow",
+  "reassure": [
+   "flood_risk"
+  ]
+ },
+ {
+  "id": 89,
+  "text": "Situated on the ever-popular Hollin Bank Court in the heart of Redbridge, this deceptively spacious five-bedroom mid-terrace family home is offered to the market at an asking price of \u00a3246,000 and is sure to attract strong interest from growing families and savvy buyers alike. Held on a freehold basis, the property boasts generous, flexible accommodation arranged over multiple floors, with five well-proportioned bedrooms providing ample space for family living, home working or guests. Externally, the home enjoys a private rear garden offering excellent potential for outdoor entertaining. Buyers should note that Japanese knotweed has been identified within the garden, and a professional treatment plan is in place to manage and eradicate it, with full details available upon request. By way of reassurance, the property is not located within a flood risk area and has never flooded. Ideally positioned for local amenities, schools and transport links, this superb home represents a fantastic opportunity to secure a substantial freehold house in a sought-after location. Early viewing is highly recommended to fully appreciate the space on offer. Call now to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 5,
+    "asking_price": 246000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": [
+    "japanese_knotweed"
+   ]
+  },
+  "address": "38 Hollin Bank Court, Redbridge",
+  "reassure": [
+   "flood_risk"
+  ]
+ },
+ {
+  "id": 90,
+  "text": "Hiya! We're selling our lovely 2 bedroom town house at 27 Wrenfield Close, Liverpool, and thought we'd skip the fancy agent and do it ourselves.\n\nAsking price is \u00a3310,000 and the house is freehold, so no ground rent or service charges to worry about. It's been a really happy home for us and we're sad to go, but it's time for a new chapter!\n\nJust so everyone's clear from the start: this is for cash buyers only, as the property may not be mortgageable. Sorry to anyone hoping to get a mortgage, we'd rather be upfront than waste your time.\n\nDon't worry though, this is NOT an auction. It's a normal private treaty sale, so no bidding wars, no strict deadlines, and no pressure. Just a straightforward sale between us and you, with solicitors doing there bit as usual.\n\nWrenfield Close is a lovely spot and we've always felt right at home here. Viewings are welcome, so just drop us a message and we'll sort a time that suits. Hope to hear from you soon!\n\nCheers,\nThe current owners :)",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 2,
+    "asking_price": 310000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": [
+    "cash_buyers_only"
+   ]
+  },
+  "address": "27 Wrenfield Close, Liverpool",
+  "reassure": [
+   "auction"
+  ]
+ },
+ {
+  "id": 91,
+  "text": "Hiya! We're selling our lovely 2 bed apartment at 55 Blackthorn Lane, City Of Plymouth, and honestly we're going to miss it loads.\n\nIt's 607 sq ft, which doesn't sound massive on paper, but it's laid out really well so it feels proper roomy. Both bedrooms are good sizes. The second one's been a guest room and a home office at different times, so it's dead handy whatever you need it for.\n\nAsking price is \u00a3260,000. It's leasehold with 106 years left on the lease, so there's loads of time there and nothing to worry about. It's also suitable for mortgage buyers, so no faffing about if you're not a cash buyer. Just get your mortgage in principle sorted and your good to go!\n\nIt'd suit first time buyers, downsizers or anyone wanting a nice base in Plymouth. We've been really happy here and hope the next owners will be too.\n\nGive us a message if you fancy a look round. We're pretty flexible with viewings, evenings and weekends included. Cheers!",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 2,
+    "asking_price": 260000,
+    "floor_area_sqm": 56.4,
+    "lease_years_left": 106,
+    "postcode": null
+   },
+   "flags": []
+  },
+  "address": "55 Blackthorn Lane, City Of Plymouth",
+  "reassure": [
+   "cash_buyers_only"
+  ]
+ },
+ {
+  "id": 92,
+  "text": "Hi all, we're selling Mum's old place at 9 Oakhanger Drive, Shropshire, SY12 5QE, and thought we'd have a go at doing it ourselves before handing it to an agent!\n\nIt's a 3 bedroom semi-detached bungalow, all on one level, so it's great if you're thinking about later life, or if you just can't be doing with stairs. Being honest, it does need full modernisation. Think new kitchen, new bathroom, decorating throughout, the lot. It's a proper renovation project, but that means you can make it exactly how you want it and put your own stamp on it.\n\nThe asking price is \u00a3150,000 and it's freehold, so there's no ground rent or anything like that to worry about.\n\nJust to reassure people, this is a normal private treaty sale. It's NOT an auction, so there are no rushed deadlines or surprise fees. Make us a sensible offer and we'll take it from there.\n\nIts a lovely quiet spot and Mum was very happy here for years. We'd love it to go to someone who'll give it some TLC.\n\nDrop us a message to arrange a viewing. Happy to show you round any weekend!",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 150000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "SY12 5QE"
+   },
+   "flags": [
+    "needs_work"
+   ]
+  },
+  "address": "9 Oakhanger Drive, Shropshire",
+  "reassure": [
+   "auction"
+  ]
+ },
+ {
+  "id": 93,
+  "text": "**2 Bed Town House \u2013 17 Brindlewood Grove, South Hams, TQ10 1EQ \u2013 \u00a3370,000**\n\nHi all! We're selling our lovely 2 bedroom town house here at Brindlewood Grove and thought we'd pop the advert up ourselves. It's been a really happy home for us. The bedrooms are a good size, the living space is bright and cosy, and the South Hams countryside is right on the doorstep. It's perfect for weekend walks and the odd pub lunch!\n\nAsking price is \u00a3370,000.\n\nA few things to be upfront about so there are no suprises:\n\n- The property is **leasehold** and there are **74 years left on the lease**.\n- The house is of **non-standard construction**. It's **timber frame**, so worth mentioning to your mortgage lender early on.\n- The **ground rent is \u00a3300 a year**, which is on the higher side.\n\nWe're happy to answer any questions and you're very welcome to come and have a look around. Just drop us a message and we'll sort out a time that suits. Thanks for reading and hope to hear from you soon!",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "L",
+    "bedrooms": 2,
+    "asking_price": 370000,
+    "floor_area_sqm": null,
+    "lease_years_left": 74,
+    "postcode": "TQ10 1EQ"
+   },
+   "flags": [
+    "high_ground_rent",
+    "non_standard_construction",
+    "short_lease"
+   ]
+  },
+  "address": "17 Brindlewood Grove, South Hams",
+  "reassure": []
+ },
+ {
+  "id": 94,
+  "text": "**2 Bed Ground Floor Flat \u2013 25 Blackthorn Court, Warwick CV8 8ZP \u2013 \u00a3242,000**\n\nHi all! We're selling our 2 bedroom ground floor flat on Blackthorn Court and thought we'd have a go at doing it ourselves rather than going through an agent.\n\nLet's be upfront: it **needs full modernisation**. Kitchen, bathroom, decor, the lot. It's honestly a blank canvas, so if you've been looking for somewhere to put your own stamp on, this could definately be the one for you. No boring magnolia to live with, just whatever you fancy!\n\nThe flat is 44.7 square metres, with two bedrooms and everything on the ground floor, so there are no stairs to lug the shopping up. It's a nice quiet crescent and we've always liked the area. Warwick's a lovely town and there's plenty going on nearby.\n\nTenure is leasehold.\n\nAsking price is \u00a3242,000. Happy to chat about it, so just drop us a message and we'll get back to you as soon as we can. Viewings are welcome, and we're pretty flexible on times incuding weekends.\n\nThanks for looking!",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 2,
+    "asking_price": 242000,
+    "floor_area_sqm": 44.7,
+    "lease_years_left": null,
+    "postcode": "CV8 8ZP"
+   },
+   "flags": [
+    "needs_work"
+   ]
+  },
+  "address": "25 Blackthorn Court, Warwick",
+  "reassure": []
+ },
+ {
+  "id": 95,
+  "text": "**Bright Two-Bedroom Ground Floor Flat \u2013 Bramblegate Court, East Riding of Yorkshire**\n\n**Asking Price: \u00a3230,000 | Leasehold | 634 sq ft**\n\nOffered to the market is this well-proportioned two-bedroom ground floor flat at 54 Bramblegate Court, set in a pleasant residential corner of the East Riding of Yorkshire. Extending to 634 sq ft, the accommodation offers a comfortable living space, two bedrooms and the everyday convenience of step-free, ground-level living.\n\nThe property is held on a leasehold basis with 125 years remaining on the lease. Buyers can also take reassurance from the building's EWS1 form, which is rated A1 and confirms no cladding issues.\n\n**Please note:** this property is subject to an agricultural occupancy tie or local occupancy restriction. Prospective purchasers should ensure they meet the relevant eligibility criteria before proceeding, and we recommend seeking independent legal advice on the terms of the restriction.\n\nIdeal for those who qualify and are seeking a manageable, ready-to-enjoy home in the East Riding, this flat is well worth a closer look. Early viewing is highly recommended. Contact our office today to arrange your appointment.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 2,
+    "asking_price": 230000,
+    "floor_area_sqm": 58.9,
+    "lease_years_left": 125,
+    "postcode": null
+   },
+   "flags": [
+    "occupancy_restriction"
+   ]
+  },
+  "address": "54 Bramblegate Court, East Riding Of Yorkshire",
+  "reassure": [
+   "cladding"
+  ]
+ },
+ {
+  "id": 96,
+  "text": "Hiya! We're selling our lovely 2 bedroom town house at 10 Harebell Way, Leeds, LS16 3RW, and honestly we'll be sad to see it go. Asking price is \u00a3300,000 and it's freehold, so no faff there.\n\nJust so everyones clear from the start: this is being sold by modern method of auction, which means the buyer pays a reservation fee to secure it. Also, it's a retirement property, so it's for over-60s only. Perfect if you're looking for somewhere peaceful to settle.\n\nBeing upfront about one more thing: Japanese knotweed has been found in the garden. It's all in hand though. There's a professional treatment plan in place, so it's being sorted properly.\n\nThe good news is the whole house was fully renovated last year, top to bottom, so there's genuinely nothing to do. Just move in, put the kettle on and relax! It's a really nice spot with friendly neighbours and plenty going on nearby.\n\nGive us a shout if you'd like a look round. Happy to answer any questions, and we'll even have the biscuits ready. Thanks for reading!",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 2,
+    "asking_price": 300000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "LS16 3RW"
+   },
+   "flags": [
+    "auction",
+    "japanese_knotweed",
+    "retirement"
+   ]
+  },
+  "address": "10 Harebell Way, Leeds",
+  "reassure": [
+   "needs_work"
+  ]
+ },
+ {
+  "id": 97,
+  "text": "**Three-Bedroom Freehold Town House \u2013 Sedgemoor View Way, North Hertfordshire**\n\n**\u00a3110,000 | Freehold**\n\nOffered for sale at an attractive asking price, this three-bedroom town house at 29 Sedgemoor View Way, SG5 6DT, presents a superb opportunity for first-time buyers, growing families and investors alike.\n\nArranged over multiple floors in classic town house style, the property offers a practical layout that separates living and sleeping spaces. The ground floor provides welcoming reception space ideal for both relaxing and entertaining, while the upper floors host three bedrooms, giving flexibility for family living, guest accommodation or a dedicated home office.\n\nSedgemoor View Way enjoys a convenient North Hertfordshire setting, with the area's market towns, green open spaces and transport links close at hand, making it well suited to commuters and those seeking a balance of town and countryside living.\n\nSold freehold, this home combines affordability with the security of outright ownership. Early viewing is highly recommended. Please contact our office to arrange an appointment.",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 110000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": "SG5 6DT"
+   },
+   "flags": []
+  },
+  "address": "29 Sedgemoor View Way, North Hertfordshire",
+  "reassure": []
+ },
+ {
+  "id": 98,
+  "text": "**11 Sedgemoor View Close, Guildford, GU3 6DA**\n**Asking Price: \u00a3220,000**\n\n- One-bedroom maisonette\n- Leasehold tenure\n- 90 years remaining on the lease\n- Ground rent of \u00a3300 per annum, doubling every 25 years\n- Own front door\n- Bright, well-proportioned living space\n- Fitted kitchen\n- Modern bathroom\n- Quiet residential close\n- Convenient for Guildford town centre and mainline rail links\n- Ideal first purchase or investment\n\nThis one-bedroom maisonette on Sedgemoor View Close offers a comfortable and practical home in a peaceful setting, with easy access to Guildford's shops, restaurants and excellent transport connections to London and beyond. Buyers should note that the property is offered leasehold with 90 years remaining and a high, rising ground rent of \u00a3300 per annum that doubles every 25 years. Early viewing is recommended.",
+  "expect": {
+   "details": {
+    "type": "F",
+    "tenure": "L",
+    "bedrooms": 1,
+    "asking_price": 220000,
+    "floor_area_sqm": null,
+    "lease_years_left": 90,
+    "postcode": "GU3 6DA"
+   },
+   "flags": [
+    "high_ground_rent"
+   ]
+  },
+  "address": "11 Sedgemoor View Close, Guildford",
+  "reassure": []
+ },
+ {
+  "id": 99,
+  "text": "Hiya! We're selling our lovely 3 bedroom mid-terrace house at 31 Blackthorn Road, Horsham, and thought we'd skip the agents and do it ourselves.\n\nAsking price is \u00a390,000 and it's freehold, so no lease to worry about.\n\nJust so everyone knows up front, this is a retirement property for over-60s only, so it's perfect if you're looking for somewhere peaceful with like-minded neighbours. It's a really friendly little community and everyone says hello when you pass.\n\nFor peace of mind, the building has an EWS1 form rated A1, so there are no cladding issues at all. We know lots of people ask about that these days, so we're happy to show you the paperwork.\n\nThere are three good sized bedrooms, which is handy for having the grandkids to stay or turning one into a hobby room or study. Horsham town centre is close by for shops, cafes and the market.\n\nHonestly we've been so happy here and we'll be sad to leave. If you'd like to come and have a look round, just drop us a message and we'll put the kettle on.\n\nThanks for reading!",
+  "expect": {
+   "details": {
+    "type": "T",
+    "tenure": "F",
+    "bedrooms": 3,
+    "asking_price": 90000,
+    "floor_area_sqm": null,
+    "lease_years_left": null,
+    "postcode": null
+   },
+   "flags": [
+    "retirement"
+   ]
+  },
+  "address": "31 Blackthorn Road, Horsham",
+  "reassure": [
+   "cladding"
+  ]
+ },
+ {
+  "id": 100,
+  "text": "**3 Bed Semi for Sale \u2013 57 Linnet Close, Merton, SW19 2EG**\n\nHi all! We're selling our lovely 3-bedroom semi-detached house on Linnet Close. It's been a really happy home for us, and we're hoping it'll be the same for someone else.\n\n**Shared ownership:** Please note this is a shared ownership property. We're selling a **40% share** for **\u00a3136,000**, and you'd pay rent on the remaining 60% to the housing association. It's a great way to get onto the ladder in SW19 without needing the full price!\n\nThe house is **leasehold with 125 years left on the lease**, so plenty of time there.\n\n**Japanese knotweed:** To be upfront, Japanese knotweed has been found in the garden. We've got a professional treatment plan in place and we're happy to share all the paperwork so you can see exactly whats being done.\n\nThe house has three good-sized bedrooms, a lovely bit of outdoor space and it's on a friendly road. Merton is a great area with shops, parks and transport links close by.\n\nDrop us a message if you'd like to come and have a look or if you've got any questions. We're really flexable with viewing times!",
+  "expect": {
+   "details": {
+    "type": "S",
+    "tenure": "L",
+    "bedrooms": 3,
+    "asking_price": 136000.0,
+    "floor_area_sqm": null,
+    "lease_years_left": 125,
+    "postcode": "SW19 2EG"
+   },
+   "flags": [
+    "japanese_knotweed",
+    "shared_ownership"
+   ]
+  },
+  "address": "57 Linnet Close, Merton",
+  "reassure": []
+ }
+]

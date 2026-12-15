@@ -54,8 +54,15 @@ resource "random_password" "reader" {
   special = false
 }
 
+# The login "Ask the data" runs the model's queries as: it can read only the ask schema. Made in
+# the database by `houseprices ask-setup` with this password.
+resource "random_password" "asker" {
+  length  = 32
+  special = false
+}
+
 resource "google_secret_manager_secret" "db" {
-  for_each  = toset(["db-loader-password", "db-reader-password"])
+  for_each  = toset(["db-loader-password", "db-reader-password", "db-asker-password"])
   secret_id = each.value
   replication {
     auto {}
@@ -73,10 +80,25 @@ resource "google_secret_manager_secret_version" "reader" {
   secret_data = random_password.reader.result
 }
 
+resource "google_secret_manager_secret_version" "asker" {
+  secret      = google_secret_manager_secret.db["db-asker-password"].id
+  secret_data = random_password.asker.result
+}
+
 # The Ordnance Survey key: Terraform makes the place for it; its value is added with gcloud,
 # so it never appears in Terraform's files or state.
 resource "google_secret_manager_secret" "os_maps_key" {
   secret_id = "os-maps-key"
+  replication {
+    auto {}
+  }
+  depends_on = [google_project_service.on]
+}
+
+# The Anthropic API key for the AI features, made in the Anthropic Console: like the Ordnance
+# Survey key, only the place for it is made here; its value is added with gcloud.
+resource "google_secret_manager_secret" "anthropic_api_key" {
+  secret_id = "anthropic-api-key"
   replication {
     auto {}
   }

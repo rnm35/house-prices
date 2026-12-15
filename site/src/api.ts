@@ -128,3 +128,79 @@ export const getMap = (signal?: AbortSignal) =>
 export const getAbout = (signal?: AbortSignal) => get<About>('/api/about', signal)
 
 export const getScorecard = (signal?: AbortSignal) => get<Scorecard>('/api/scorecard', signal)
+
+/** The AI features: whether each is on here, and how many uses are left today for everyone. */
+export interface AiStatus {
+  ask: boolean
+  listing: boolean
+  model: string
+  dailyLimit: number
+  leftToday: number
+}
+
+/** A query the model ran: the first rows it gave, or why it failed. */
+export interface QueryRun {
+  sql: string
+  columns: string[]
+  rows: (string | number | boolean | null)[][]
+  more: boolean
+  problem: string | null
+}
+
+export interface AskAnswer {
+  answer: string
+  queries: QueryRun[]
+  answered: boolean
+}
+
+export interface ListingDetails {
+  address: string | null
+  postcode: string | null
+  type: string | null
+  tenure: string | null
+  bedrooms: number | null
+  askingPrice: number | null
+  floorAreaSqm: number | null
+  leaseYearsLeft: number | null
+}
+
+export interface ListingReading {
+  details: ListingDetails
+  flags: { flag: string; quote: string }[]
+  /** The loaded home the listing is for, if its address and postcode found one. */
+  home: Address | null
+}
+
+/** A refusal the visitor should read: the daily limit, too many tries, a question too short. */
+export class AiProblem extends Error {}
+
+async function post<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
+  const response = await fetch(path, {
+    method: 'POST',
+    signal,
+    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  if (response.ok) return (await response.json()) as T
+  throw new AiProblem(await problemText(response))
+}
+
+async function problemText(response: Response): Promise<string> {
+  if (response.status === 429) {
+    const detail = await response
+      .json()
+      .then((p: { detail?: string }) => p.detail)
+      .catch(() => undefined)
+    return detail ?? "You've asked a lot in the last hour. Please try again later."
+  }
+  if (response.status === 400) return 'Please write a little more.'
+  if (response.status === 503) return "This isn't switched on yet."
+  return 'Something went wrong. Please try again later.'
+}
+
+export const getAiStatus = (signal?: AbortSignal) => get<AiStatus>('/api/ai', signal)
+
+export const askTheData = (question: string, signal?: AbortSignal) => post<AskAnswer>('/api/ask', { question }, signal)
+
+export const readListing = (text: string, signal?: AbortSignal) =>
+  post<ListingReading>('/api/listing', { text }, signal)

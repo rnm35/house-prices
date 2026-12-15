@@ -278,3 +278,85 @@ th[scope='row'] {
   padding-top: 1rem;
   font-weight: 700;
 }
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+nav a[aria-current='page'] {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ask-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ask-row input {
+  flex: 1;
+}
+
+textarea {
+  width: 100%;
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid #8a96a3;
+  border-radius: 6px;
+}
+
+button {
+  font: inherit;
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #1f5f99;
+  background: #1f5f99;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+button.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #1f5f99;
+  text-decoration: underline;
+  text-align: left;
+}
+
+.query pre {
+  overflow-x: auto;
+  padding: 0.5rem;
+  background: #eef1f4;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+}
+
+.facts-list div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.facts-list dt {
+  min-width: 8rem;
+  color: #4a5866;
+}
+
+.facts-list dd {
+  margin: 0;
+}
+
+.flags li {
+  margin-bottom: 0.35rem;
+}

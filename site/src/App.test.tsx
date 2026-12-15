@@ -275,3 +275,124 @@ test('the footer links to the scorecard', async () => {
   render(<App />)
   expect(await screen.findByRole('link', { name: 'How accurate it has been' })).toHaveAttribute('href', '/scorecard')
 })
+
+const aiOn = { ask: true, listing: true, model: 'claude-haiku-5-5', dailyLimit: 20, leftToday: 17 }
+
+test('a question is answered, with the queries behind it', async () => {
+  window.history.replaceState(null, '', '/ask')
+  fakeApi({
+    '/api/about': { as_of: '2026-08-15', counties: 'all', model: null },
+    '/api/ai': aiOn,
+    '/api/ask': {
+      answer: '520 semis sold in DH1.\n\nMost were under £200,000.',
+      answered: true,
+      queries: [
+        {
+          sql: "select count(*) from sales where outward = 'DH1'",
+          columns: ['count'],
+          rows: [[520]],
+          more: false,
+          problem: null,
+        },
+        {
+          sql: 'select prise from sales',
+          columns: [],
+          rows: [],
+          more: false,
+          problem: 'column "prise" does not exist',
+        },
+      ],
+    },
+  })
+  render(<App />)
+  expect(await screen.findByText(/17 of 20 questions and listing reads left today/)).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Ask the data' })).toHaveAttribute('aria-current', 'page')
+  await userEvent.type(screen.getByLabelText('Your question'), 'How many semis sold in DH1?')
+  await userEvent.click(screen.getByRole('button', { name: 'Ask' }))
+
+  const answer = await screen.findByRole('region', { name: 'How many semis sold in DH1?' })
+  expect(within(answer).getByText('520 semis sold in DH1.')).toBeInTheDocument()
+  expect(within(answer).getByText('Most were under £200,000.')).toBeInTheDocument()
+  expect(within(answer).getByText(/How this was worked out \(2 queries\)/)).toBeInTheDocument()
+  expect(within(answer).getByRole('table')).toHaveTextContent('count520')
+  expect(within(answer).getByText(/It failed: column "prise" does not exist/)).toBeInTheDocument()
+})
+
+test('an example question can be asked with one click', async () => {
+  window.history.replaceState(null, '', '/ask')
+  fakeApi({
+    '/api/about': { as_of: '2026-08-15', counties: 'all', model: null },
+    '/api/ai': aiOn,
+    '/api/ask': { answer: 'Barking and Dagenham.', answered: true, queries: [] },
+  })
+  render(<App />)
+  await userEvent.click(
+    await screen.findByRole('button', { name: 'Which London boroughs had the lowest median prices?' }),
+  )
+  expect(await screen.findByText('Barking and Dagenham.')).toBeInTheDocument()
+  expect(asked).toContain('/api/ask')
+})
+
+test('when the day is used up, the visitor is told to come back tomorrow', async () => {
+  window.history.replaceState(null, '', '/ask')
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (path: string) =>
+      path === '/api/ask'
+        ? new Response(JSON.stringify({ detail: "Today's questions have all been used. Try again tomorrow." }), {
+            status: 429,
+          })
+        : path === '/api/ai'
+          ? new Response(JSON.stringify({ ...aiOn, leftToday: 0 }))
+          : new Response('', { status: 404 }),
+    ),
+  )
+  render(<App />)
+  await userEvent.type(await screen.findByLabelText('Your question'), 'How many sales in York?')
+  await userEvent.click(screen.getByRole('button', { name: 'Ask' }))
+  expect(await screen.findByRole('alert')).toHaveTextContent('Try again tomorrow')
+})
+
+test('where the AI features are off, the pages say so', async () => {
+  window.history.replaceState(null, '', '/listing')
+  fakeApi({ '/api/ai': { ...aiOn, ask: false, listing: false } })
+  render(<App />)
+  expect(await screen.findByText("This isn't switched on yet.")).toBeInTheDocument()
+  expect(screen.queryByLabelText("The listing's text")).not.toBeInTheDocument()
+})
+
+test('a listing is read into details and warning signs, linked to the home', async () => {
+  window.history.replaceState(null, '', '/listing')
+  fakeApi({
+    '/api/about': { as_of: '2026-08-15', counties: 'all', model: null },
+    '/api/ai': aiOn,
+    '/api/listing': {
+      details: {
+        address: '92 Toft Hill',
+        postcode: 'DL14 0JA',
+        type: 'F',
+        tenure: 'L',
+        bedrooms: 2,
+        askingPrice: 95_000,
+        floorAreaSqm: 55.2,
+        leaseYearsLeft: 61,
+      },
+      flags: [{ flag: 'short_lease', quote: '61 years remaining' }],
+      home: addresses[0],
+    },
+  })
+  render(<App />)
+  await userEvent.type(
+    await screen.findByLabelText("The listing's text"),
+    'A two bedroom flat with 61 years remaining. '.repeat(2),
+  )
+  await userEvent.click(screen.getByRole('button', { name: 'Read it' }))
+  const reading = await screen.findByRole('region', { name: 'What the listing says' })
+  expect(reading).toHaveTextContent('Asking price£95,000')
+  expect(reading).toHaveTextContent('Lease left61 years')
+  expect(reading).toHaveTextContent('Short lease: “61 years remaining”')
+  expect(within(reading).getByRole('link', { name: /See the estimate for 92 Toft Hill, DL14 0JA/ })).toHaveAttribute(
+    'href',
+    '/?home=7',
+  )
+})

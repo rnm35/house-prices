@@ -93,6 +93,17 @@ tiles and keeps copies for a week, so the key stays on the server and visitors' 
 Ordnance Survey. Put a key from the [OS Data Hub](https://osdatahub.os.uk/) (free OpenData plan) in
 `.env` as `OsMaps__Key`; without one the site works as before, with no map.
 
+### Ask the data and read a listing
+
+Two pages use an AI model (Claude Haiku 5.5, through Anthropic's C# SDK). **Ask the data**
+answers a question such as "Where near Durham can I buy a semi under £200k?" by writing SQL,
+running it as a login that can only read a few tables, and showing every query and its rows
+under the answer. **Read a listing** picks the details and 14 kinds of warning sign (short lease,
+shared ownership, cash buyers only...) out of a pasted estate agent's listing, quoting the words
+that show each, and links to the home's estimate. Both are limited to 20 uses a day across all
+visitors. Tested on 100 questions (99 right) and 100 invented listings (100 right): see
+[docs/ai.md](docs/ai.md) for how they are fenced in and how the tests were graded.
+
 ### The scorecard
 
 Every month the site checks itself against the sales Land Registry has just registered: each sale of a

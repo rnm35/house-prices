@@ -152,6 +152,20 @@ def main() -> None:
     n.add_argument("--most", type=int, default=4_200_000, help="sales read per batch")
     n.add_argument("--no-swap", action="store_true", help="leave the new tables for swap-in")
     commands.add_parser("swap-in", help="put tables from load-country --no-swap in use")
+    commands.add_parser("ask-setup", help='build what "Ask the data" may read, and its login')
+    for name, what in (("eval-ask", "questions"), ("eval-listings", "listings")):
+        e = commands.add_parser(name, help=f"test an AI feature of the running API on its {what}")
+        e.add_argument("--url", default="http://localhost:5080")
+        e.add_argument(
+            "--items",
+            type=Path,
+            default=Path(f"evals/{'ask' if what == 'questions' else 'listings'}.json"),
+        )
+        e.add_argument("--out", type=Path, default=Path(f"results/{name.replace('-', '_')}.json"))
+        if name == "eval-ask":
+            e.add_argument(
+                "--regrade", action="store_true", help="grade the last run's answers again"
+            )
     k = commands.add_parser("check-loaded", help="Python's estimates for some loaded homes")
     k.add_argument("--model", type=Path, default=Path("model"))
     k.add_argument("--out", type=Path, default=Path("model/loaded_check.json"))
@@ -169,6 +183,20 @@ def main() -> None:
         return
     if args.command == "load-country":
         load_country(args.sales, args.postcodes, args.period, args.most, not args.no_swap)
+        return
+    if args.command in ("eval-ask", "eval-listings"):
+        from . import ai_eval
+
+        if args.command == "eval-ask" and args.regrade:
+            print(json.dumps(ai_eval.regrade_ask(args.url, args.out), indent=1))
+            return
+        run = ai_eval.eval_ask if args.command == "eval-ask" else ai_eval.eval_listings
+        print(json.dumps(run(args.url, args.items, args.out), indent=1))
+        return
+    if args.command == "ask-setup":
+        from .serving import ask_setup
+
+        ask_setup()
         return
     if args.command == "swap-in":
         from .serving import swap_in

@@ -18,15 +18,27 @@ public static class LocalDatabase
     public static readonly string Root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../.."));
     public static readonly string Model = Path.Combine(Root, "model");
     public static readonly string Check = Path.Combine(Model, "loaded_check.json");
+    private static readonly Dictionary<string, string> Settings = ReadSettings();
     public static readonly string? ConnectionString = Read();
+
+    /// <summary>The login "Ask the data" uses, if ASKER_PASSWORD is set up (houseprices ask-setup).</summary>
+    public static readonly string? AskerConnectionString =
+        ConnectionString is not null && Settings.ContainsKey("ASKER_PASSWORD")
+            ? AskDatabase.FromSettings(Settings.GetValueOrDefault) : null;
+
+    private static Dictionary<string, string> ReadSettings()
+    {
+        var env = Path.Combine(Root, ".env");
+        return File.Exists(env)
+            ? File.ReadAllLines(env).Select(l => l.Split('=', 2)).Where(p => p.Length == 2)
+                .ToDictionary(p => p[0].Trim(), p => p[1].Trim().Trim('"'))
+            : [];
+    }
 
     private static string? Read()
     {
-        var env = Path.Combine(Root, ".env");
-        if (!File.Exists(env) || !File.Exists(Check)) return null;
-        var settings = File.ReadAllLines(env).Select(l => l.Split('=', 2)).Where(p => p.Length == 2)
-            .ToDictionary(p => p[0].Trim(), p => p[1].Trim().Trim('"'));
-        var text = PostgresHomeStore.FromSettings(settings.GetValueOrDefault) + ";Timeout=3";
+        if (Settings.Count == 0 || !File.Exists(Check)) return null;
+        var text = PostgresHomeStore.FromSettings(Settings.GetValueOrDefault) + ";Timeout=3";
         try
         {
             using var db = new NpgsqlConnection(text);
