@@ -107,3 +107,40 @@ mentioned to rule it out. A listing took 2.3 seconds at the median and about $0.
 That is a ceiling for this test, not a promise: these listings were written to state their facts
 clearly. Real listings are vaguer ("lease to be confirmed", "some updating required"), so the
 page tells visitors to check the listing itself.
+
+### Which model: Haiku, Sonnet or Opus
+
+The same 200 tests, run on 15 December 2026 on each current Claude model, one run each, with
+the same judge (Claude Opus 5.5) for every model. Only `Ai:Model` changed; the prompts, tools
+and limits were the same. Full results are in `results/models/`.
+
+| Model | Questions right | Listings right | Median time (question / listing) | Slowest (question / listing) | Cost per 1,000 questions | Cost per 1,000 listings |
+|---|---:|---:|---|---|---:|---:|
+| **Haiku 5.5** (in use) | 97 | 100 | 2.5 s / 2.1 s | 8.6 s / 3.4 s | **$0.31** | **$0.23** |
+| Sonnet 5.5 | 100 | 99 | 3.0 s / 1.8 s | 12.0 s / 4.0 s | $4.11 | $2.81 |
+| Opus 5.5 | 99 | 100 | 4.3 s / 2.2 s | 18.1 s / 10.2 s | $9.02 | $5.34 |
+
+What went wrong:
+
+- **Haiku, 3 questions.** One was the County Durham question above, which Opus also "missed" the
+  same way. One was "Where near Durham can I buy a semi under £200k?": this time it gave the
+  medians of all semis rather than those under £200k (it got this right in the earlier run,
+  which is the answer the home page shows). And in "Will prices in Manchester go up?" it rightly
+  wouldn't forecast, but described one of its own results wrongly. 4 of its 119 queries failed
+  and were fixed by the model itself (Sonnet 2 of 111, Opus none of 104).
+- **Sonnet, 1 listing.** It flagged "cash buyers only" because a listing said cladding "may
+  affect mortgage lending options". That's a reasonable worry but not what the listing says.
+  Sonnet also handled the County Durham question best, answering one way and explaining the other.
+- **Opus** missed only the County Durham question, and was the slowest: its slowest listing
+  took 10 seconds.
+
+**Decision: stay on Haiku.** The models differ by one to three answers in 100, which is about how
+much Haiku varies between runs on its own (99 in its first run, 97 in this one). Telling them
+apart would take far more questions. Haiku is the fastest, and costs 13 times less than Sonnet
+and 29 times less than Opus per question. At the site's limit of 20 uses a day, a month costs
+about $0.20 on Haiku, $2 on Sonnet and $4 on Opus, so cost alone wouldn't decide it at this size.
+What does is that every answer shows the SQL it ran, so a slip like the semis one can be checked.
+If the limit were raised, or answers were used without their queries shown, Sonnet would be the
+one to try for Ask the data: no misses on questions, and fewer failed queries.
+
+The comparison cost about $4, including the judging.
