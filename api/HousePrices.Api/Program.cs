@@ -216,14 +216,15 @@ app.Run();
 static IResult AiUnavailable() =>
     Results.Problem("This isn't switched on here.", statusCode: StatusCodes.Status503ServiceUnavailable);
 
-// Counts the use against today's limit, then gives up after a minute and a half at most.
+// Counts the use against today's limit, then gives up after 55 seconds at most: Firebase Hosting,
+// in front of the site on its own domain, waits 60 seconds for an answer.
 async Task<IResult> UseAi(IAiUsage usage, CancellationToken cancel, Func<CancellationToken, Task<IResult>> work)
 {
     if (!await usage.TryUse(ai.DailyLimit, cancel))
         return Results.Problem("Today's questions have all been used. Try again tomorrow.",
             statusCode: StatusCodes.Status429TooManyRequests);
     using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancel);
-    limit.CancelAfter(TimeSpan.FromSeconds(90));
+    limit.CancelAfter(TimeSpan.FromSeconds(55));
     try
     {
         return await work(limit.Token);

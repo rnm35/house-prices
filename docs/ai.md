@@ -46,8 +46,9 @@ Each use costs money, so a public site needs limits:
   so two visitors can't both take the last one. Past it, the pages say to try again tomorrow.
 - At most 5 uses an hour for each visitor, counted in memory by IP address, so one person
   can't use up the day at once. Nothing about visitors is stored (see the privacy page).
-- Requests are capped (a question at 300 characters, a listing at 8,000) and give up after 90
-  seconds.
+- Requests are capped (a question at 300 characters, a listing at 8,000) and give up after 55
+  seconds, inside the 60 seconds Firebase Hosting waits in front of the site (the slowest
+  test question took 9).
 
 The limits are settings (`Ai:DailyLimit`, `Ai:PerVisitorHourly`) and the model is `Ai:Model`.
 Without `ANTHROPIC_API_KEY` both pages say they aren't switched on.

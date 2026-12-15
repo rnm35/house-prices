@@ -11,6 +11,10 @@ terraform {
       source  = "hashicorp/google"
       version = "~> 7.0"
     }
+    google-beta = {
+      source  = "hashicorp/google-beta"
+      version = "~> 7.0"
+    }
     random = {
       source  = "hashicorp/random"
       version = "~> 3.6"
@@ -19,6 +23,14 @@ terraform {
 }
 
 provider "google" {
+  project               = var.project_id
+  region                = var.region
+  billing_project       = var.project_id
+  user_project_override = true
+}
+
+# Firebase Hosting's resources are only in the beta provider (see hosting.tf).
+provider "google-beta" {
   project               = var.project_id
   region                = var.region
   billing_project       = var.project_id
