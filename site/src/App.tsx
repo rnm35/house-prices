@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { type About, getAbout } from './api'
 import { AskView } from './AskView'
+import { DistrictMap } from './DistrictMap'
 import { day } from './format'
 import { HomeView } from './HomeView'
 import { ListingView } from './ListingView'
@@ -23,6 +24,16 @@ function OtherPage({ path }: { path: string }) {
   return <ScorecardView />
 }
 
+const GITHUB = 'https://github.com/rnm35/house-prices'
+
+/** What each page is for, shown as cards on the home page. */
+const CARDS = [
+  ['/', 'Find a home', 'An estimate, its likely range, why, and similar sales nearby', false],
+  ['/ask', 'Ask the data', 'Questions about sales, answered with the SQL shown', true],
+  ['/listing', 'Read a listing', "Warning signs picked out of an agent's description", true],
+  ['/scorecard', 'Accuracy', "Checked against each month's new sales, in public", false],
+] as const
+
 const LINKS = [
   ['/', 'Find a home'],
   ['/ask', 'Ask the data'],
@@ -33,6 +44,7 @@ const LINKS = [
 export default function App() {
   const [homeId, setHomeId] = useState(homeFromUrl)
   const [about, setAbout] = useState<About | null>(null)
+  const [fill, setFill] = useState<{ text: string; n: number }>()
 
   useEffect(() => {
     const onBack = () => setHomeId(homeFromUrl())
@@ -52,14 +64,20 @@ export default function App() {
     const name = LINKS.find(([href]) => href === page)?.[1]
     document.title = name ? `${name} · House prices` : 'House prices'
   }, [page])
+  const where = about && about.counties !== 'all' ? place(about.counties) : 'England and Wales'
+  const landing = !page && homeId === null
   return (
     <>
-      <header>
-        <h1>What would it sell for?</h1>
-        <p>
-          Estimates for homes in {about && about.counties !== 'all' ? place(about.counties) : 'England and Wales'}, from
-          past sales.
-        </p>
+      <header className="topbar">
+        {page ? (
+          <h1 className="brand">
+            <a href="/">House prices</a>
+          </h1>
+        ) : (
+          <a className="brand" href="/">
+            House prices
+          </a>
+        )}
         <nav aria-label="Pages">
           <ul>
             {LINKS.map(([href, name]) => (
@@ -77,12 +95,55 @@ export default function App() {
           <OtherPage path={page} />
         ) : (
           <>
-            <Search onChoose={(address) => choose(address.id)} />
+            <div className={landing ? 'hero' : undefined}>
+              <div>
+                <h1>What would it sell for?</h1>
+                <p className="lede">Estimates for any home in {where}, learned from 30 million past sales.</p>
+                <Search fill={fill} onChoose={(address) => choose(address.id)} />
+                {landing && (
+                  <dl className="numbers">
+                    <div>
+                      <dt>typical miss</dt>
+                      <dd>8.8%</dd>
+                    </div>
+                    <div>
+                      <dt>of prices inside the range</dt>
+                      <dd>80%</dd>
+                    </div>
+                    <div>
+                      <dt>checked in public</dt>
+                      <dd>Monthly</dd>
+                    </div>
+                  </dl>
+                )}
+              </div>
+              {landing && (
+                <DistrictMap onChoose={(district) => setFill((f) => ({ text: `${district} `, n: (f?.n ?? 0) + 1 }))} />
+              )}
+            </div>
+            {landing && (
+              <ul className="cards">
+                {CARDS.map(([href, name, what, ai]) => (
+                  <li key={href}>
+                    <a href={href === '/' ? '#search' : href}>
+                      <strong>
+                        {name}
+                        {ai && <span className="tag">AI</span>}
+                      </strong>
+                      <span>{what}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
             {homeId !== null && <HomeView key={homeId} id={homeId} />}
           </>
         )}
       </main>
       <footer>
+        <p className="credit">
+          Built by Manraj Sandhu · <a href={GITHUB}>Code on GitHub</a> · <a href={`${GITHUB}#readme`}>How it's built</a>
+        </p>
         {about && <p>Estimates as of {day(about.as_of)}.</p>}
         <p>
           Not a valuation or advice. <a href="/scorecard">How accurate it has been</a>. No cookies, no tracking:{' '}

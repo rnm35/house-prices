@@ -204,3 +204,15 @@ export const askTheData = (question: string, signal?: AbortSignal) => post<AskAn
 
 export const readListing = (text: string, signal?: AbortSignal) =>
   post<ListingReading>('/api/listing', { text }, signal)
+
+/** The home page's map: [district, x, y, median price, sales] on a grid width wide, y downwards. */
+export type DistrictMapData = {
+  from: string
+  to: string
+  width: number
+  height: number
+  bands: number[]
+  districts: [string, number, number, number, number][]
+}
+
+export const getDistricts = (signal?: AbortSignal) => get<DistrictMapData>('/districts.json', signal)

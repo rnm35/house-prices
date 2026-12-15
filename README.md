@@ -65,6 +65,7 @@ Needs [uv](https://docs.astral.sh/uv/) and about 15 GB of disk space.
 uv run dagster job execute -m houseprices.pipeline.definitions -j update   # download, check and clean
 uv run houseprices evaluate data/sales.parquet data/postcodes.parquet --track   # train and score
 uv run houseprices export data/sales.parquet data/postcodes.parquet model     # save as ONNX
+uv run houseprices district-map data/sales.parquet data/postcodes.parquet      # the home page's map
 uv run --group viewer mlflow ui --backend-store-uri sqlite:///mlruns/runs.db   # see past runs
 ```
 

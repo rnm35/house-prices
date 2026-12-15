@@ -81,7 +81,7 @@ afterEach(() => vi.unstubAllGlobals())
 test('says where estimates cover and when they are from', async () => {
   render(<App />)
   expect(await screen.findByText('Estimates as of 15 August 2026.')).toBeInTheDocument()
-  expect(screen.getByText(/homes in County Durham/)).toBeInTheDocument()
+  expect(screen.getByText(/any home in County Durham/)).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'privacy' })).toHaveAttribute('href', '/privacy.html')
 })
 

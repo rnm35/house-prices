@@ -2,8 +2,17 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { type Address, searchAddresses } from './api'
 import { homeType, label } from './format'
 
-/** An address box that suggests homes as you type. Works by keyboard: arrows, Enter, Escape. */
-export function Search({ onChoose }: { onChoose: (address: Address) => void }) {
+/**
+ * An address box that suggests homes as you type. Works by keyboard: arrows, Enter, Escape.
+ * `fill` puts text in the box from elsewhere (a district picked on the map); `n` changes each time.
+ */
+export function Search({
+  onChoose,
+  fill,
+}: {
+  onChoose: (address: Address) => void
+  fill?: { text: string; n: number }
+}) {
   const [text, setText] = useState('')
   const [found, setFound] = useState<Address[]>([])
   const [open, setOpen] = useState(false)
@@ -39,6 +48,18 @@ export function Search({ onChoose }: { onChoose: (address: Address) => void }) {
     }
   }, [query, searching])
 
+  // Text put in from elsewhere replaces what's typed, as soon as it arrives, then takes the focus.
+  const [filled, setFilled] = useState(fill?.n)
+  if (fill && fill.n !== filled) {
+    setFilled(fill.n)
+    setText(fill.text)
+    setChosen('')
+    setOpen(true)
+  }
+  useEffect(() => {
+    if (fill) input.current?.focus()
+  }, [fill])
+
   const showList = searching && open && found.length > 0
 
   const choose = (address: Address) => {
@@ -66,7 +87,7 @@ export function Search({ onChoose }: { onChoose: (address: Address) => void }) {
   }
 
   return (
-    <form className="search" role="search" onSubmit={(e) => e.preventDefault()}>
+    <form id="search" className="search" role="search" onSubmit={(e) => e.preventDefault()}>
       <label htmlFor={`${id}-input`}>Postcode or address</label>
       <input
         ref={input}

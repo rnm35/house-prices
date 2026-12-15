@@ -24,7 +24,7 @@ export function SalesMap({ home, sales, map }: { home: HomeAnswer; sales: Sale[]
         radius: 7,
         color: '#ffffff',
         weight: 2,
-        fillColor: '#1f5f99',
+        fillColor: '#8f560e',
         fillOpacity: 0.9,
       })
         .bindTooltip(`${titleCase(s.address)}: ${pounds(s.price)}, ${month(s.date)}`)

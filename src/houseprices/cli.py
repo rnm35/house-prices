@@ -151,6 +151,10 @@ def main() -> None:
     n.add_argument("--period", choices=list(DEVELOPMENT), default=list(DEVELOPMENT)[-1])
     n.add_argument("--most", type=int, default=4_200_000, help="sales read per batch")
     n.add_argument("--no-swap", action="store_true", help="leave the new tables for swap-in")
+    dm = commands.add_parser("district-map", help="the home page's map of prices by district")
+    dm.add_argument("sales", type=Path)
+    dm.add_argument("postcodes", type=Path)
+    dm.add_argument("--out", type=Path, default=Path("site/public/districts.json"))
     commands.add_parser("swap-in", help="put tables from load-country --no-swap in use")
     commands.add_parser("ask-setup", help='build what "Ask the data" may read, and its login')
     for name, what in (("eval-ask", "questions"), ("eval-listings", "listings")):
@@ -211,6 +215,11 @@ def main() -> None:
         from .serving import ask_setup
 
         ask_setup()
+        return
+    if args.command == "district-map":
+        from .district_map import write
+
+        print(json.dumps(write(args.sales, args.postcodes, args.out)))
         return
     if args.command == "swap-in":
         from .serving import swap_in
