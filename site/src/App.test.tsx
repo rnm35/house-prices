@@ -80,7 +80,7 @@ afterEach(() => vi.unstubAllGlobals())
 
 test('says where estimates cover and when they are from', async () => {
   render(<App />)
-  expect(await screen.findByText('Estimates as of 15 August 2026.')).toBeInTheDocument()
+  expect(await screen.findByText('Estimates are of prices on 15 August 2026.')).toBeInTheDocument()
   expect(screen.getByText(/any home in County Durham/)).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'privacy' })).toHaveAttribute('href', '/privacy.html')
 })
@@ -397,4 +397,12 @@ test('a listing is read into details and warning signs, linked to the home', asy
     'href',
     '/?home=7',
   )
+})
+
+test('an example postcode can be searched with one click', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  await user.click(screen.getByRole('button', { name: 'DL14 0JA' }))
+  expect(screen.getByRole('combobox', { name: 'Postcode or address' })).toHaveValue('DL14 0JA')
+  expect(await screen.findByRole('option', { name: /94 Toft Hill/ })).toBeInTheDocument()
 })

@@ -26,9 +26,15 @@ function OtherPage({ path }: { path: string }) {
 
 const GITHUB = 'https://github.com/rnm35/house-prices'
 
+/** Postcodes to try, for visitors who don't have one in mind: a village, a city, London. */
+const EXAMPLES = [
+  ['DL14 0JA', 'County Durham'],
+  ['BS3 5LQ', 'Bristol'],
+  ['SE15 3AX', 'London'],
+] as const
+
 /** What each page is for, shown as cards on the home page. */
 const CARDS = [
-  ['/', 'Find a home', 'An estimate, its likely range, why, and similar sales nearby', false],
   ['/ask', 'Ask the data', 'Questions about sales, answered with the SQL shown', true],
   ['/listing', 'Read a listing', "Warning signs picked out of an agent's description", true],
   ['/scorecard', 'Accuracy', "Checked against each month's new sales, in public", false],
@@ -98,12 +104,32 @@ export default function App() {
             <div className={landing ? 'hero' : undefined}>
               <div>
                 <h1>What would it sell for?</h1>
-                <p className="lede">Estimates for any home in {where}, learned from 30 million past sales.</p>
+                <p className="lede">
+                  Estimates for any home in {where}, from Land Registry sales, checked each month in public.
+                </p>
                 <Search fill={fill} onChoose={(address) => choose(address.id)} />
+                {landing && (
+                  <p className="examples">
+                    Try{' '}
+                    {EXAMPLES.map(([postcode, where], i) => (
+                      <span key={postcode}>
+                        {i > 0 && ' · '}
+                        <button
+                          type="button"
+                          className="link"
+                          onClick={() => setFill((f) => ({ text: postcode, n: (f?.n ?? 0) + 1 }))}
+                        >
+                          {postcode}
+                        </button>{' '}
+                        <span className="small">({where})</span>
+                      </span>
+                    ))}
+                  </p>
+                )}
                 {landing && (
                   <dl className="numbers">
                     <div>
-                      <dt>typical miss</dt>
+                      <dt>typical error, on sales it hadn't seen</dt>
                       <dd>8.8%</dd>
                     </div>
                     <div>
@@ -111,8 +137,8 @@ export default function App() {
                       <dd>80%</dd>
                     </div>
                     <div>
-                      <dt>checked in public</dt>
-                      <dd>Monthly</dd>
+                      <dt>sales learned from</dt>
+                      <dd>30m</dd>
                     </div>
                   </dl>
                 )}
@@ -125,7 +151,7 @@ export default function App() {
               <ul className="cards">
                 {CARDS.map(([href, name, what, ai]) => (
                   <li key={href}>
-                    <a href={href === '/' ? '#search' : href}>
+                    <a href={href}>
                       <strong>
                         {name}
                         {ai && <span className="tag">AI</span>}
@@ -144,7 +170,7 @@ export default function App() {
         <p className="credit">
           Built by Manraj Sandhu · <a href={GITHUB}>Code on GitHub</a> · <a href={`${GITHUB}#readme`}>How it's built</a>
         </p>
-        {about && <p>Estimates as of {day(about.as_of)}.</p>}
+        {about && <p>Estimates are of prices on {day(about.as_of)}.</p>}
         <p>
           Not a valuation or advice. <a href="/scorecard">How accurate it has been</a>. No cookies, no tracking:{' '}
           <a href="/privacy.html">privacy</a>.

@@ -1050,6 +1050,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "numpy" },
+    { name = "pillow" },
     { name = "polars" },
     { name = "scikit-learn" },
     { name = "scipy" },
@@ -1092,6 +1093,7 @@ viewer = [
 [package.metadata]
 requires-dist = [
     { name = "numpy", specifier = ">=2.0" },
+    { name = "pillow", specifier = ">=13" },
     { name = "polars", specifier = ">=1.20" },
     { name = "scikit-learn", specifier = ">=1.6" },
     { name = "scipy", specifier = ">=1.18.1" },

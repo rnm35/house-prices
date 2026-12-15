@@ -51,3 +51,43 @@ def write(sales_file: Path, postcodes_file: Path, out: Path) -> dict:
     answer = {**period, "width": WIDTH, "height": height, "bands": bands, "districts": rows}
     out.write_text(json.dumps(answer, separators=(",", ":")), encoding="utf-8")
     return {**period, "districts": len(rows), "bands": bands, "bytes": out.stat().st_size}
+
+
+SHADES = ["#f6d9a8", "#efa83f", "#c97f17", "#8f560e", "#4a2905"]  # as on the site
+
+
+def preview(map_file: Path, out: Path, fonts: Path = Path("C:/Windows/Fonts")) -> None:
+    """The picture shown when the site's link is shared (1200 x 630): headline beside map."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    data = json.loads(map_file.read_text(encoding="utf-8"))
+
+    def font(name: str, size: int):
+        try:
+            return ImageFont.truetype(str(fonts / name), size)
+        except OSError:
+            return ImageFont.load_default(size)
+
+    image = Image.new("RGB", (1200, 630), "#f4f6f8")
+    draw = ImageDraw.Draw(image)
+    scale = 570 / data["height"]
+    left = 1200 - 40 - data["width"] * scale
+    for _, x, y, median, _ in data["districts"]:
+        shade = sum(median > b for b in data["bands"])
+        cx, cy, r = left + x * scale, 30 + y * scale, 3.2
+        draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=SHADES[shade])
+    ink, muted, accent = "#1d2733", "#56616e", "#8f560e"
+    draw.text((70, 70), "House prices", font=font("segoeuib.ttf", 34), fill=accent)
+    draw.multiline_text(
+        (70, 150), "What would\nit sell for?", font=font("segoeuib.ttf", 76), fill=ink, spacing=8
+    )
+    draw.multiline_text(
+        (70, 355),
+        "Estimates for any home in England\nand Wales, from Land Registry sales,\n"
+        "checked each month in public.",
+        font=font("segoeui.ttf", 32),
+        fill=muted,
+        spacing=10,
+    )
+    draw.text((70, 530), "houseprices.manrajsandhu.dev", font=font("segoeuib.ttf", 30), fill=accent)
+    image.save(out, optimize=True)

@@ -52,7 +52,7 @@ export function DistrictMap({ onChoose }: { onChoose: (district: string) => void
 
   const byPrice = [...districts].sort((a, b) => b.median - a.median)
   const named = (list: District[]) => list.map((d) => `${d.name} (${roughly(d.median)})`).join(', ')
-  const period = `${month(data.from)} to ${month(data.to)}`
+  const period = `in the year to ${month(data.to)}`
 
   return (
     <figure className="district-map">

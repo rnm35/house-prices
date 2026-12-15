@@ -43,7 +43,7 @@ test('the map sums up its prices in words for screen readers', async () => {
   )
   render(<DistrictMap onChoose={() => {}} />)
   expect(
-    await screen.findByText(/Median sale price by postcode district, October 2025 to October 2026/),
+    await screen.findByText(/Median sale price by postcode district, in the year to October 2026/),
   ).toBeInTheDocument()
   expect(
     screen.getByText(/Dearest: SW3 \(£1,650,000\), DH5 \(£128,000\), CF43 \(£120,000\)\. Cheapest: TS1 \(£75,000\)/),

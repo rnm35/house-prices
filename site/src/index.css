@@ -95,7 +95,16 @@ main h1 {
 .hero {
   display: grid;
   gap: 1rem 2.5rem;
-  align-items: center;
+  align-items: start;
+}
+
+.hero .district-map {
+  margin-top: 1.5rem;
+}
+
+.examples {
+  margin: -0.5rem 0 0;
+  color: var(--muted);
 }
 
 @media (min-width: 52rem) {
@@ -108,7 +117,7 @@ main h1 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5rem;
-  margin: 1.25rem 0 0;
+  margin: 1.5rem 0 0;
 }
 
 .numbers div {
