@@ -24,7 +24,7 @@ could reach, what stops them, and what was changed as a result.
 | Size of requests | Requests could be up to 30 MB (the server's default), read in full before the length check. | **Fixed**: 64 KB at most |
 | Map tiles | Any tile in the world could be asked for, and each one outside Great Britain went to Ordnance Survey (a miss isn't kept), using up the allowance. | **Fixed**: only tiles over Great Britain are fetched, at the free zoom levels |
 | Response headers | Content Security Policy allowed only this site already. | **Tightened**: added `base-uri 'none'`, `form-action 'self'`, `object-src 'none'`, `Cross-Origin-Opener-Policy` and a `Permissions-Policy` turning off camera, microphone, location and payments |
-| Who a visitor is, for the 5-an-hour limit | Taken from the first address in `X-Forwarded-For`, which the visitor can write themselves, so one person can get past the hourly limit. The 20-a-day limit for everyone still holds, so the cost is capped either way. Which entry Cloud Run adds needs checking against real traffic before changing it: the wrong one would put every visitor under one shared limit. | **Open** |
+| Who a visitor is, for the 5-an-hour limit | Taken from the first address in `X-Forwarded-For`, which the visitor can write themselves: on the live site, a request with a new made-up address got a fresh hour's allowance. (The 20-a-day limit for everyone held throughout.) | **Fixed**: the entry Google's front end adds is used, counted from the end of the list; `Ai:ProxyHops` allows for a load balancer in front. Only the number of entries is logged, to check this against real traffic without keeping addresses |
 | Text from the AI on the page | Answers and quotes are shown as text by React; nothing is inserted as HTML, and links are built only from the site's own ids. | Sound |
 | Pasted listings | Treated as untrusted: the model is told so, has no tools, and must answer in a fixed JSON shape; unknown flags are dropped. | Sound |
 | Keys | All in Secret Manager, given to the service as settings; the Ordnance Survey key is sent as a header so it stays out of logged addresses; none reach the browser. | Sound |
@@ -33,7 +33,6 @@ could reach, what stops them, and what was changed as a result.
 
 ## Still open
 
-- The visitor address, above.
 - The AI's SQL can still be slow on purpose for up to 8 seconds, up to 6 times a question. With
   20 questions a day that is at most 16 minutes of one database connection, which the database
   can bear; raising the daily limit a lot would mean revisiting this.

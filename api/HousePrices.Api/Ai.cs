@@ -8,14 +8,36 @@ namespace HousePrices.Api;
 /// many times a day, across all visitors, they may be used. Each costs money, so a public site
 /// needs a limit; past it they say "try again tomorrow".
 /// </summary>
-public sealed record AiSettings(string Model, int DailyLimit, int PerVisitorHourly)
+public sealed record AiSettings(string Model, int DailyLimit, int PerVisitorHourly, int ProxyHops = 0)
 {
     public const string DefaultModel = "claude-haiku-5-5";
 
     public static AiSettings From(IConfiguration config) => new(
         config["Ai:Model"] is { Length: > 0 } model ? model : DefaultModel,
         int.TryParse(config["Ai:DailyLimit"], out var daily) ? daily : 20,
-        int.TryParse(config["Ai:PerVisitorHourly"], out var hourly) ? hourly : 5);
+        int.TryParse(config["Ai:PerVisitorHourly"], out var hourly) ? hourly : 5,
+        int.TryParse(config["Ai:ProxyHops"], out var hops) ? Math.Max(0, hops) : 0);
+}
+
+/// <summary>
+/// Who a visitor is, for the hourly limit: their address as Google's front end saw it.
+/// X-Forwarded-For is a list that anyone can start: a visitor can send their own made-up
+/// addresses, and each proxy on the way adds the address it was reached from at the end. So
+/// the trustworthy entry is counted from the end: the last one, or before it one for each proxy
+/// of our own in between (none on Cloud Run reached directly; one behind a load balancer).
+/// </summary>
+public static class VisitorAddress
+{
+    public static string Of(string? forwardedFor, string? connectedFrom, int proxyHops)
+    {
+        var entries = (forwardedFor ?? "").Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+        var at = entries.Length - 1 - proxyHops;
+        return at >= 0 ? entries[at] : connectedFrom ?? "";
+    }
+
+    /// <summary>How many entries the header had: logged, so the setting can be checked without logging addresses.</summary>
+    public static int Entries(string? forwardedFor) =>
+        (forwardedFor ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).Length;
 }
 
 /// <summary>

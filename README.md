@@ -36,7 +36,7 @@ A Keras neural network makes the estimates; it beat scikit-learn's gradient-boos
 | Ask the data | 99 of 100 test questions answered right, about $0.0003 each | [AI features](docs/ai.md) |
 | Read a listing | 100 of 100 invented listings read right | [AI features](docs/ai.md) |
 | Load (one PC, not the live site) | Over 400 requests a second from memory, no errors; cold from a hard disk, about 20 | [load test](docs/load-test.md) |
-| Security review | 4 problems fixed, 1 left open | [security](docs/security.md) |
+| Security review | 5 problems fixed | [security](docs/security.md) |
 | Accessibility (WCAG 2.2 AA) | 4 problems fixed | [accessibility](docs/accessibility.md) |
 
 ## Limits

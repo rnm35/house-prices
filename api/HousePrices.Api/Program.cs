@@ -60,7 +60,7 @@ builder.Services.AddRateLimiter(o =>
 {
     o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
     o.AddPolicy("ai", context => RateLimitPartition.GetFixedWindowLimiter(
-        Visitor(context), _ => new FixedWindowRateLimiterOptions
+        Visitor(context, ai), _ => new FixedWindowRateLimiterOptions
         {
             PermitLimit = Math.Max(1, ai.PerVisitorHourly),
             Window = TimeSpan.FromHours(1),
@@ -235,10 +235,15 @@ async Task<IResult> UseAi(IAiUsage usage, CancellationToken cancel, Func<Cancell
     }
 }
 
-// The visitor's address: Cloud Run puts it first in X-Forwarded-For.
-static string Visitor(HttpContext context) =>
-    context.Request.Headers["X-Forwarded-For"].ToString().Split(',')[0].Trim() is { Length: > 0 } forwarded
-        ? forwarded : context.Connection.RemoteIpAddress?.ToString() ?? "";
+// The visitor's address, as Google's front end saw it (see VisitorAddress). Only the number of
+// entries is logged, never the addresses: enough to check Ai:ProxyHops against real traffic.
+static string Visitor(HttpContext context, AiSettings ai)
+{
+    var forwarded = context.Request.Headers["X-Forwarded-For"].ToString();
+    context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("HousePrices.Api.Visitors")
+        .LogInformation("AI request: X-Forwarded-For had {Entries} entries", VisitorAddress.Entries(forwarded));
+    return VisitorAddress.Of(forwarded, context.Connection.RemoteIpAddress?.ToString(), ai.ProxyHops);
+}
 
 public sealed record AskRequest(string? Question);
 public sealed record ListingRequest(string? Text);
