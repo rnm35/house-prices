@@ -73,7 +73,7 @@ builder.Services.AddRateLimiter(o =>
 builder.Services.AddMemoryCache(o => o.SizeLimit = 200_000_000);  // bytes of tiles kept
 builder.Services.AddHttpClient<MapTiles>(c => c.Timeout = TimeSpan.FromSeconds(10));
 
-// The site's own files are sent compressed: the map's data shrinks from about 230 KB to under 80 KB.
+// The site's own files are sent compressed: the map's data shrinks from about 230 KB to under 100 KB.
 // Not the API's answers: compressing those buys little, and compressed answers that echo what a
 // visitor sent can leak secrets (BREACH). The site's files hold none.
 builder.Services.AddResponseCompression(o =>
