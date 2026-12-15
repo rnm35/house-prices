@@ -103,6 +103,17 @@ estimates, similar sales by distance, the scorecard's saving, the daily AI limit
 login's limits at the database itself: read-only, 8 seconds, its own schema only. Locally they use
 the PostgreSQL in `.env`, and drop their database when done.
 
+**The whole site is tested in a browser too**, with Playwright, on a desktop and a phone screen:
+searching by postcode, example and keyboard, an estimate with its map and similar sales, the
+price map's hover and tap, Ask the data and Read a listing, and an accessibility check (axe,
+WCAG 2.2 AA) of every page. They run the built site and API on the same small database; the AI,
+map tiles and scorecard are stood in for in the browser, so CI spends nothing. After each deploy,
+the search-to-estimate test runs again on the live site.
+
+```
+cd site && npm run build && npx playwright install chromium && npm run e2e
+```
+
 Working out every home's facts at once would take far more memory than a normal PC has. So
 `load-country` first works out the two things that need the whole country: price levels for each
 postcode area, and the recent sales that nearby homes are compared with. Then it goes through 22

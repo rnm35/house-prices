@@ -21,6 +21,12 @@ keys, the map and the sales table are named regions that can be focused and scro
 has a caption, errors use `role="alert"` and results `role="status"`, and all text passed the
 contrast check.
 
+**Now checked on every push.** The browser tests (`site/e2e`, `npm run e2e`) run axe against
+WCAG 2.2 A and AA on the home page, an estimate, Ask the data, Read a listing and the scorecard,
+and fail the build on anything it finds. They also find a home with the keyboard alone and check
+that each page fits a phone's width. All passed when added (December 2026). axe catches roughly
+a third to a half of problems, so the manual checks above still matter.
+
 ## What was fixed
 
 | Problem | WCAG | Fix |

@@ -12,6 +12,8 @@ from typing import Any
 from .serving import SWAP, _prepare, schema
 
 SECTORS = ["DL14 0", "SE15 3"]  # a County Durham village and a part of London with many flats
+# The home page's example postcodes in these sectors, which the browser tests click.
+EXAMPLES = ["DL14 0JA", "SE15 3AX"]
 
 
 def _dsn(database: str) -> str:
@@ -52,7 +54,7 @@ def build(
             args,
         ).fetchall()
         where = columns.index("postcode")
-        kept = {
+        kept = set(EXAMPLES) | {
             code
             for sector in sectors
             for code in sorted({h[where] for h in homes if h[where][:-2] == sector})[:postcodes]
